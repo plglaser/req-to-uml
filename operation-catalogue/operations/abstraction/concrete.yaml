@@ -1,0 +1,41 @@
+id: ABS-CONCRETE
+family: ABS
+name: Make class concrete
+target: CLS
+definition: Permit direct instantiation of an abstract class.
+applies_when: The target is abstract and all mandatory features can be realized.
+requirement: "Every account must belong to one of the two declared account types."
+format: plantuml
+before: |-
+  abstract class Account
+  Account <|-- Savings
+  Account <|-- Checking
+variants:
+  - id: ABS-CONCRETE-V01
+    effect: preserving
+    name: Keeps subtype membership mandatory
+    before: |-
+      abstract class Account
+      Account <|-- Savings
+      Account <|-- Checking
+      note top of Account
+        Savings, Checking
+        {complete, disjoint}
+      end note
+    after: |-
+      Account <|-- Savings
+      Account <|-- Checking
+      note top of Account
+        Savings, Checking
+        {complete, disjoint}
+      end note
+    highlight: ["Account"]
+    rationale: "The separate coverage rule still requires every account to have a subtype."
+  - id: ABS-CONCRETE-I01
+    effect: violating
+    name: Allows instances without a required subtype
+    after: |-
+      Account <|-- Savings
+      Account <|-- Checking
+    highlight: ["Account"]
+    rationale: "An account can now exist without either type."

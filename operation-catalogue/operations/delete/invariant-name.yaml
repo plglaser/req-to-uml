@@ -1,0 +1,28 @@
+id: DEL-INV-NAME
+family: DEL
+name: Delete invariant name
+target: INV
+definition: Clear the name while retaining the predicate.
+applies_when: The invariant has an optional identifier.
+scope: extended
+limitations:
+  violating: The identifier is administrative. A structural violation requires a change to the rule
+    itself.
+requirement: "Each customer owns at most five accounts."
+format: plantuml
+before: |-
+  Customer "1" - "0..*" Account
+  note bottom of Customer
+    OwnerLimit
+    {count(accounts) ≤ 5}
+  end note
+variants:
+  - id: DEL-INV-NAME-V01
+    effect: preserving
+    name: Preserves the predicate
+    after: |-
+      Customer "1" - "0..*" Account
+      note bottom of Customer
+        {count(accounts) ≤ 5}
+      end note
+    rationale: "The rule still limits each customer to five accounts."

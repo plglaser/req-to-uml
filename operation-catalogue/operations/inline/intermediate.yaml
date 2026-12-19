@@ -1,0 +1,41 @@
+id: INL-MIDDLE
+family: INL
+name: Remove intermediate class
+target: CLS
+definition: Bypass an intermediate superclass and redistribute its features.
+applies_when: The intermediate class has an ancestor and at least one descendant.
+requirement: "Every employee has a name. Artists are the only creative employees and must also have an award count."
+format: plantuml
+before: |-
+  class Employee {
+    name
+  }
+  abstract class CreativeEmployee {
+    awardCount
+  }
+  Employee <|-- CreativeEmployee
+  CreativeEmployee <|-- Artist
+variants:
+  - id: INL-MIDDLE-V01
+    effect: preserving
+    name: Retains required inherited attributes
+    after: |-
+      class Employee {
+        name
+      }
+      class Artist {
+        awardCount
+      }
+      Employee <|-- Artist
+    highlight: ["awardCount", "link(Employee,Artist)"]
+    rationale: "If Artist is the only concrete kind of creative employee, every award count is retained."
+  - id: INL-MIDDLE-I01
+    effect: violating
+    name: Loses a required inherited attribute
+    after: |-
+      class Employee {
+        name
+      }
+      Employee <|-- Artist
+    highlight: ["link(Employee,Artist)"]
+    rationale: "The number of awards for an artist is lost."

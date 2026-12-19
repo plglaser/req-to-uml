@@ -1,0 +1,32 @@
+id: REP-BOUND-INV
+family: REP
+name: End bound to invariant
+target: END
+definition: Replace an end bound with a predicate over linked instances.
+applies_when: An explicit invariant can count links at the chosen end.
+scope: extended
+requirement: "Each customer must have between one and five accounts."
+format: plantuml
+before: |-
+  Customer "1" - "1..5" Account
+variants:
+  - id: REP-BOUND-INV-V01
+    effect: preserving
+    name: Preserves both bounds for each instance
+    after: |-
+      Customer "1" - "0..*" Account
+      note bottom of Customer
+        {1 ≤ count(accounts) ≤ 5}
+      end note
+    highlight: ["{1 ≤ count(accounts) ≤ 5}"]
+    rationale: "The rule enforces both bounds for each customer."
+  - id: REP-BOUND-INV-I01
+    effect: violating
+    name: Omits the required minimum
+    after: |-
+      Customer "1" - "0..*" Account
+      note bottom of Customer
+        {count(accounts) ≤ 5}
+      end note
+    highlight: ["{count(accounts) ≤ 5}"]
+    rationale: "Zero accounts now satisfies the rule."

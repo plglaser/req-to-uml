@@ -1,0 +1,34 @@
+id: ADD-ACL
+family: ADD
+name: Add association class
+target: ACL
+definition: Create an association class with its two ends.
+applies_when: Two participants can be related by a new association class.
+requirement: "A school may let students bookmark courses. A student must be able to enroll without any bookmarks."
+format: plantuml
+before: |-
+  class Student
+  class Course
+variants:
+  - id: ADD-ACL-V01
+    effect: preserving
+    name: Keeps participation optional
+    after: |-
+      Student "0..*" - "0..*" Course
+      class Bookmark {
+        note : String [0..1]
+      }
+      (Student, Course) .. Bookmark
+    highlight: ["Bookmark", "note : String [0..1]"]
+    rationale: "The minimum of zero lets a student enroll without bookmarking a course."
+  - id: ADD-ACL-I01
+    effect: violating
+    name: Makes optional participation mandatory
+    after: |-
+      Student "0..*" - "1..*" Course
+      class Bookmark {
+        note : String [0..1]
+      }
+      (Student, Course) .. Bookmark
+    highlight: ["Bookmark", "1..*"]
+    rationale: "A new student with no bookmarks is excluded."

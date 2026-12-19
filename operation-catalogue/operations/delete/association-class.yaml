@@ -1,0 +1,41 @@
+id: DEL-ACL
+family: DEL
+name: Delete association class
+target: ACL
+definition: Remove the association class including its link.
+applies_when: The link and its features can be removed together.
+requirement: "Each teaching assignment records hours. Teachers may also bookmark schools."
+format: plantuml
+before: |-
+  skinparam nodesep 48
+  Teacher "0..*" - "0..*" School
+  class TeacherAssignment {
+    hours
+  }
+  (Teacher, School) .. TeacherAssignment
+  Teacher "0..*" - "0..*" School
+  class SchoolBookmark {
+    savedOn : Date
+  }
+  (Teacher, School) .. SchoolBookmark
+variants:
+  - id: DEL-ACL-V01
+    effect: preserving
+    name: Removes an optional relationship
+    after: |-
+      Teacher "0..*" - "0..*" School
+      class TeacherAssignment {
+        hours
+      }
+      (Teacher, School) .. TeacherAssignment
+    rationale: "The assignment and its hours remain available."
+  - id: DEL-ACL-I01
+    effect: violating
+    name: Loses required link attributes
+    after: |-
+      Teacher "0..*" - "0..*" School
+      class SchoolBookmark {
+        savedOn : Date
+      }
+      (Teacher, School) .. SchoolBookmark
+    rationale: "There is no longer a place for hours per teacher and school."

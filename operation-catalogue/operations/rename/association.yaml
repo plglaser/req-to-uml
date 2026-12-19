@@ -1,0 +1,25 @@
+id: REN-ASSOC
+family: REN
+name: Rename association
+target: ASC
+definition: Rename the whole association.
+applies_when: The target has a name and a distinct replacement is available. Update references consistently.
+requirement: "Each account has exactly one customer as its owner. The Customer–Account link records ownership."
+format: plantuml
+before: |-
+  Customer "1" - "0..*" Account : owns
+variants:
+  - id: REN-ASSOC-V01
+    effect: preserving
+    name: Names the same relationship
+    after: |-
+      Customer "1" - "0..*" Account : holds
+    highlight: ["holds"]
+    rationale: "An account holder is its owner in this bank."
+  - id: REN-ASSOC-I01
+    effect: violating
+    name: Names a different relationship
+    after: |-
+      Customer "1" - "0..*" Account : audits
+    highlight: ["audits"]
+    rationale: "An auditor can inspect an account without owning it."

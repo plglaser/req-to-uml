@@ -1,0 +1,34 @@
+id: REV-NAV
+family: REV
+name: Reverse navigation
+target: ASC
+definition: Swap the navigability of two ends with opposite known settings.
+applies_when: Exactly one end is navigable and both settings can be changed.
+requirement: "A ticket must identify its passenger. The direction of the route link is unrestricted."
+format: plantuml
+before: |-
+  class Ticket
+  class Passenger
+  Ticket x-> Passenger
+  Ticket x--> Route
+variants:
+  - id: REV-NAV-V01
+    effect: preserving
+    name: Reverses an unrestricted traversal
+    after: |-
+      class Ticket
+      class Passenger
+      Ticket x-> Passenger
+      Ticket <--x Route
+    highlight: ["link(Ticket,Route)"]
+    rationale: "Reversing the route link leaves the required passenger lookup intact."
+  - id: REV-NAV-I01
+    effect: violating
+    name: Reverses a required traversal
+    after: |-
+      class Ticket
+      class Passenger
+      Ticket <-x Passenger
+      Ticket x--> Route
+    highlight: ["link(Ticket,Passenger)"]
+    rationale: "A ticket no longer leads to its passenger."

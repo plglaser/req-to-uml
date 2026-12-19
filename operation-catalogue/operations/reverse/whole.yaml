@@ -1,0 +1,28 @@
+id: REV-WHOLE
+family: REV
+name: Reverse whole and part
+target: ASC
+definition: Transfer the whole designation to the opposite end.
+applies_when: Both opposite ends admit whole ownership and the new direction is well formed.
+requirement: "A device owns its serial plate. A shared grouping of devices can be read in either direction and carries no lifetime constraint."
+format: plantuml
+before: |-
+  Device "1" *- "1" SerialPlate
+  Device o-- DeviceGroup
+variants:
+  - id: REV-WHOLE-V01
+    effect: preserving
+    name: Preserves sharing without exclusive ownership
+    after: |-
+      Device "1" *- "1" SerialPlate
+      Device --o DeviceGroup
+    highlight: ["link(Device,DeviceGroup)"]
+    rationale: "Neither participant acquires exclusive ownership."
+  - id: REV-WHOLE-I01
+    effect: violating
+    name: Reverses required ownership
+    after: |-
+      Device "1" -* "1" SerialPlate
+      Device o-- DeviceGroup
+    highlight: ["link(Device,SerialPlate)"]
+    rationale: "Removing the plate could now destroy the device."

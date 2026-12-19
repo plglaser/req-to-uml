@@ -1,0 +1,27 @@
+id: EXT-LINK
+family: EXT
+name: Extract linking class
+target: ASC
+definition: Replace a direct association with a linking class and two associations.
+applies_when: Identify both ends, their bounds and any uniqueness or link identity requirements.
+requirement: "Each customer owns one to five accounts. Each account has exactly one customer as its owner."
+format: plantuml
+before: |-
+  Customer "1" - "1..5" Account
+variants:
+  - id: EXT-LINK-V01
+    effect: preserving
+    name: Requires both participants on every link
+    after: |-
+      Customer "1" - "1..5" Ownership
+      Ownership "1" - "1" Account
+    highlight: ["Ownership"]
+    rationale: "Following an account’s single ownership record always leads to one customer."
+  - id: EXT-LINK-I01
+    effect: violating
+    name: Allows a link to lack a required participant
+    after: |-
+      Customer "0..1" - "1..5" Ownership
+      Ownership "1" - "1" Account
+    highlight: ["Ownership", "0..1"]
+    rationale: "An ownership record can lack a customer. Its account then has no owner."

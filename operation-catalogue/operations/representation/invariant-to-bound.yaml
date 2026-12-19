@@ -1,0 +1,35 @@
+id: REP-INV-BOUND
+family: REP
+name: Invariant to end bound
+target: INV
+definition: Encode a cardinality predicate as an end bound.
+applies_when: The predicate counts linked instances.
+scope: extended
+requirement: "Student customers may have at most five accounts. Other customers may have more."
+format: plantuml
+before: |-
+  skinparam nodesep 48
+  StudentCustomer - "0..*" Account
+  Account "0..*" - OtherCustomer
+  note bottom of StudentCustomer
+    {count(accounts) ≤ 5}
+  end note
+variants:
+  - id: REP-INV-BOUND-V01
+    effect: preserving
+    name: Restricts the bound to the intended subtype
+    after: |-
+      skinparam nodesep 48
+      StudentCustomer - "0..5" Account
+      Account "0..*" - OtherCustomer
+    highlight: ["0..5"]
+    rationale: "Only the students are subject to the limit."
+  - id: REP-INV-BOUND-I01
+    effect: violating
+    name: Applies the bound outside its intended scope
+    after: |-
+      skinparam nodesep 48
+      StudentCustomer - "0..5" Account
+      Account "0..5" - OtherCustomer
+    highlight: ["0..5"]
+    rationale: "An ordinary customer with six accounts is excluded."

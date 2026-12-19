@@ -1,0 +1,32 @@
+id: DEL-INV
+family: DEL
+name: Delete invariant
+target: INV
+definition: Remove an invariant from its context.
+applies_when: An explicit invariant already constrains that context.
+scope: extended
+requirement: "No customer may have more than five accounts."
+format: plantuml
+before: |-
+  Customer "1" - "0..*" Account
+  note bottom of Customer
+    {count(accounts) ≤ 5}
+  end note
+variants:
+  - id: DEL-INV-V01
+    effect: preserving
+    name: Removes a redundant restriction
+    before: |-
+      Customer "1" - "0..5" Account
+      note bottom of Customer
+        {count(accounts) ≤ 5}
+      end note
+    after: |-
+      Customer "1" - "0..5" Account
+    rationale: "The association still blocks a sixth account."
+  - id: DEL-INV-I01
+    effect: violating
+    name: Loses a required restriction
+    after: |-
+      Customer "1" - "0..*" Account
+    rationale: "A customer can now own six accounts."

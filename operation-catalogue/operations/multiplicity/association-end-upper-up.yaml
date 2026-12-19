@@ -1,0 +1,25 @@
+id: MUL-END-HIGH-UP
+family: MUL
+name: Increase end maximum
+target: END
+definition: Raise the maximum number of linked instances or make it unlimited.
+applies_when: The current maximum is finite. The new maximum is larger or unlimited.
+requirement: A workshop must accept bookings for one, two or three participants. The organizer may also accept groups of four. Empty bookings and groups larger than four are forbidden.
+format: plantuml
+before: |-
+  Booking "0..*" - "1..3" Participant
+variants:
+  - id: MUL-END-HIGH-UP-V01
+    effect: preserving
+    name: Admits an optional count
+    after: |-
+      Booking "0..*" - "1..4" Participant
+    highlight: ["1..4"]
+    rationale: Groups of four can now book. A group of five still exceeds the maximum.
+  - id: MUL-END-HIGH-UP-I01
+    effect: violating
+    name: Admits a forbidden count
+    after: |-
+      Booking "0..*" - "1..5" Participant
+    highlight: ["1..5"]
+    rationale: A group of five can now book despite the four-person limit.

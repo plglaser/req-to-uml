@@ -1,0 +1,46 @@
+id: EXT-SUPER
+family: EXT
+name: Extract superclass
+target: CLS
+definition: Factor shared features into a new superclass.
+applies_when: The proposed parent can be inserted without cycles or duplicate inherited features.
+requirement: Students and teachers must have names. Teachers must have a staff number. Students can enroll without one.
+format: plantuml
+before: |-
+  class Student {
+    name
+  }
+  class Teacher {
+    name
+    staffNumber
+  }
+variants:
+  - id: EXT-SUPER-V01
+    effect: preserving
+    name: Generalizes only shared attributes
+    after: |-
+      abstract class Person {
+        name
+      }
+      class Student
+      class Teacher {
+        staffNumber
+      }
+      Person <|-- Student
+      Person <|-- Teacher
+    highlight: [Person, name]
+    rationale: Both classes inherit name from Person. Only Teacher requires a staff number.
+  - id: EXT-SUPER-I01
+    effect: violating
+    name: Extends a requirement to other subtypes
+    after: |-
+      abstract class Person {
+        name
+        staffNumber
+      }
+      class Student
+      class Teacher
+      Person <|-- Student
+      Person <|-- Teacher
+    highlight: [Person, name, staffNumber]
+    rationale: Student now inherits the mandatory staffNumber field. A student without one cannot enroll.

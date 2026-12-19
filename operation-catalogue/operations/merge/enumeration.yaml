@@ -1,0 +1,58 @@
+id: MRG-ENUM
+family: MRG
+name: Merge enumerations
+target: ENU
+definition: Unify value domains and update typed uses.
+applies_when: All typed uses can reference the combined domain.
+requirement: "An order is either paid or unpaid and independently either sent or pending. Each field must accept only its own values."
+format: plantuml
+before: |-
+  class Order {
+    payment : Payment
+    delivery : Delivery
+  }
+  enum Payment <<enumeration>> {
+    Paid
+    Unpaid
+  }
+  enum Delivery <<enumeration>> {
+    Sent
+    Pending
+  }
+variants:
+  - id: MRG-ENUM-V01
+    effect: preserving
+    name: Restricts each attribute to its original domain
+    after: |-
+      class Order {
+        payment : Status
+        delivery : Status
+      }
+      enum Status <<enumeration>> {
+        Paid
+        Unpaid
+        Sent
+        Pending
+      }
+      note bottom of Order
+        {payment is Paid or Unpaid}
+        {delivery is Sent or Pending}
+      end note
+    highlight: ["Status"]
+    rationale: "Payment still accepts only Paid or Unpaid."
+  - id: MRG-ENUM-I01
+    effect: violating
+    name: Admits values from another domain
+    after: |-
+      class Order {
+        payment : Status
+        delivery : Status
+      }
+      enum Status <<enumeration>> {
+        Paid
+        Unpaid
+        Sent
+        Pending
+      }
+    highlight: ["Status"]
+    rationale: "A payment could now be marked Sent."

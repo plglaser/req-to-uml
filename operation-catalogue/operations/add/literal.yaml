@@ -1,0 +1,45 @@
+id: ADD-LIT
+family: ADD
+name: Add literal
+target: LIT
+definition: Introduce a distinct literal in an enumeration.
+applies_when: The enumeration admits a distinct new literal.
+requirement: "The system may support more genres, but a review is either open or closed."
+format: plantuml
+before: |-
+  enum Genre <<enumeration>> {
+    Horror
+  }
+  enum ReviewState <<enumeration>> {
+    Open
+    Closed
+  }
+variants:
+  - id: ADD-LIT-V01
+    effect: preserving
+    name: Extends an open value domain
+    after: |-
+      enum Genre <<enumeration>> {
+        Horror
+        Documentary
+      }
+      enum ReviewState <<enumeration>> {
+        Open
+        Closed
+      }
+    highlight: ["Documentary"]
+    rationale: "The genre list is open to additional choices."
+  - id: ADD-LIT-I01
+    effect: violating
+    name: Extends a closed value domain
+    after: |-
+      enum Genre <<enumeration>> {
+        Horror
+      }
+      enum ReviewState <<enumeration>> {
+        Open
+        Closed
+        Pending
+      }
+    highlight: ["Pending"]
+    rationale: "Pending introduces a third state where exactly two are allowed."

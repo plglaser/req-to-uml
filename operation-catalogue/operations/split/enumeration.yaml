@@ -1,0 +1,62 @@
+id: SPL-ENUM
+family: SPL
+name: Split enumeration
+target: ENU
+definition: Partition a value domain into separately typed domains.
+applies_when: Each old literal has a defined destination and consumers can be updated.
+requirement: "A shipment travels by exactly one of road, rail, air or sea."
+format: plantuml
+before: |-
+  class Shipment {
+    mode : Mode
+  }
+  enum Mode <<enumeration>> {
+    Road
+    Rail
+    Air
+    Sea
+  }
+variants:
+  - id: SPL-ENUM-V01
+    effect: preserving
+    name: Retains every required option
+    after: |-
+      skinparam nodesep 24
+      class Shipment {
+        land : Land [0..1]
+        other : Other [0..1]
+      }
+      enum Land <<enumeration>> {
+        Road
+        Rail
+      }
+      enum Other <<enumeration>> {
+        Air
+        Sea
+      }
+      note bottom of Shipment
+        {Exactly one of land or other}
+      end note
+    highlight: ["Land", "Other"]
+    rationale: "All four choices remain available exactly once."
+  - id: SPL-ENUM-I01
+    effect: violating
+    name: Omits a required option
+    after: |-
+      skinparam nodesep 24
+      class Shipment {
+        land : Land [0..1]
+        other : Other [0..1]
+      }
+      enum Land <<enumeration>> {
+        Road
+        Rail
+      }
+      enum Other <<enumeration>> {
+        Air
+      }
+      note bottom of Shipment
+        {Exactly one of land or other}
+      end note
+    highlight: ["Land", "Other"]
+    rationale: "A shipment by sea cannot be recorded."

@@ -1,0 +1,28 @@
+id: REV-ROLES
+family: REV
+name: Exchange participant roles
+target: ASC
+definition: Exchange the domain roles of two participants while retaining association identity.
+applies_when: Both role assignments remain type-correct and the links have identifiable participants.
+requirement: "Friendship between customers is mutual. Customers borrow from the bank, which lends to them."
+format: plantuml
+before: |-
+  Customer "friendA" -- "friendB" Customer : friends
+  Customer "borrower" -- "lender" Bank : loan
+variants:
+  - id: REV-ROLES-V01
+    effect: preserving
+    name: Swaps roles in a symmetric relationship
+    after: |-
+      Customer "friendB" -- "friendA" Customer : friends
+      Customer "borrower" -- "lender" Bank : loan
+    highlight: ["friendA", "friendB"]
+    rationale: "The same two people are still friends."
+  - id: REV-ROLES-I01
+    effect: violating
+    name: Swaps roles in an asymmetric relationship
+    after: |-
+      Customer "friendA" -- "friendB" Customer : friends
+      Customer "lender" -- "borrower" Bank : loan
+    highlight: ["borrower", "lender"]
+    rationale: "The model now says the bank owes money to the customer."

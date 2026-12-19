@@ -1,0 +1,30 @@
+id: REN-INV
+family: REN
+name: Rename invariant
+target: INV
+definition: Rename a named invariant without editing its predicate.
+applies_when: The target has a name and a distinct replacement is available. Update references consistently.
+scope: extended
+limitations:
+  violating: Changing the predicate would be CON-EDIT. An identifier change alone has no violating
+    case here.
+requirement: "A customer can own at most five accounts."
+format: plantuml
+before: |-
+  Customer "1" - "0..*" Account
+  note bottom of Customer
+    OwnerLimit
+    {count(accounts) ≤ 5}
+  end note
+variants:
+  - id: REN-INV-V01
+    effect: preserving
+    name: Preserves the predicate
+    after: |-
+      Customer "1" - "0..*" Account
+      note bottom of Customer
+        OwnershipLimit
+        {count(accounts) ≤ 5}
+      end note
+    highlight: ["OwnershipLimit"]
+    rationale: "Only the rule’s name changes. The limit stays at five."

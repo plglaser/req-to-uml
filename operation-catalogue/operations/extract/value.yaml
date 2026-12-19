@@ -1,0 +1,36 @@
+id: EXT-VALUE
+family: EXT
+name: Extract value class
+target: CLS
+definition: Group attributes in a separate value class with an ownership path.
+applies_when: The source class owns the fields and a new value type name is available.
+requirement: "Every customer has both a first name and a last name."
+format: plantuml
+before: |-
+  class Customer {
+    firstName
+    lastName
+  }
+variants:
+  - id: EXT-VALUE-V01
+    effect: preserving
+    name: Requires a value object for each owner
+    after: |-
+      class CustomerName {
+        firstName
+        lastName
+      }
+      Customer "1" *- "1" CustomerName
+    highlight: ["CustomerName"]
+    rationale: "The two fields move together and every customer has one name object."
+  - id: EXT-VALUE-I01
+    effect: violating
+    name: Makes a required value object optional
+    after: |-
+      class CustomerName {
+        firstName
+        lastName
+      }
+      Customer "1" *- "0..1" CustomerName
+    highlight: ["CustomerName", "0..1"]
+    rationale: "A customer can now exist without either name."

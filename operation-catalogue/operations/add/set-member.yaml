@@ -1,0 +1,51 @@
+id: ADD-MEMBER
+family: ADD
+name: Add generalization to set
+target: SET
+definition: Include a generalization in an existing set.
+applies_when: An additional subtype edge shares the general classifier of the set.
+requirement: "A tutor may also be a student."
+format: plantuml
+before: |-
+  Person <|-- Student
+  Person <|-- Staff
+  Person <|-- Tutor
+  note top of Person
+    Student, Staff
+    {incomplete, overlapping}
+  end note
+variants:
+  - id: ADD-MEMBER-V01
+    effect: preserving
+    name: Allows the new subtype to overlap
+    after: |-
+      Person <|-- Student
+      Person <|-- Staff
+      Person <|-- Tutor
+      note top of Person
+        Student, Staff, Tutor
+        {incomplete, overlapping}
+      end note
+    highlight: ["Student, Staff, Tutor"]
+    rationale: "The set still permits both roles."
+  - id: ADD-MEMBER-I01
+    effect: violating
+    name: Forbids a permitted subtype overlap
+    before: |-
+      Person <|-- Student
+      Person <|-- Staff
+      Person <|-- Tutor
+      note top of Person
+        Student, Staff
+        {incomplete, disjoint}
+      end note
+    after: |-
+      Person <|-- Student
+      Person <|-- Staff
+      Person <|-- Tutor
+      note top of Person
+        Student, Staff, Tutor
+        {incomplete, disjoint}
+      end note
+    highlight: ["Student, Staff, Tutor"]
+    rationale: "Tutors can no longer enroll as students."

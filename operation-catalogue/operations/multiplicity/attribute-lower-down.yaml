@@ -1,0 +1,31 @@
+id: MUL-ATTR-LOW-DOWN
+family: MUL
+name: Decrease attribute minimum
+target: ATT
+definition: Lower the minimum number of values.
+applies_when: The current minimum is positive. The new minimum is nonnegative and smaller.
+requirement: The directory must support contacts with two, three or four email addresses. Support for a single address is optional. The directory must reject contacts with no addresses or more than four.
+format: plantuml
+before: |-
+  class Contact {
+    email : String [2..4]
+  }
+variants:
+  - id: MUL-ATTR-LOW-DOWN-V01
+    effect: preserving
+    name: Admits an optional count
+    after: |-
+      class Contact {
+        email : String [1..4]
+      }
+    highlight: ["email : String [1..4]"]
+    rationale: The directory now accepts a single address. Every contact still has at least one address.
+  - id: MUL-ATTR-LOW-DOWN-I01
+    effect: violating
+    name: Admits a forbidden count
+    after: |-
+      class Contact {
+        email : String [0..4]
+      }
+    highlight: ["email : String [0..4]"]
+    rationale: A contact can now have no email address.

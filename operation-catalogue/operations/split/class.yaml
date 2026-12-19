@@ -1,0 +1,40 @@
+id: SPL-CLS
+family: SPL
+name: Split class
+target: CLS
+definition: Partition a concept into separately related concepts.
+applies_when: One concept contains two coherent groups of facts.
+requirement: "Every membership identifies exactly one person."
+format: plantuml
+before: |-
+  class Member {
+    name
+    memberSince
+  }
+variants:
+  - id: SPL-CLS-V01
+    effect: preserving
+    name: Links the new classes one to one
+    after: |-
+      class Membership {
+        memberSince
+      }
+      class Person {
+        name
+      }
+      Membership "1" - "1" Person
+    highlight: ["Membership", "Person"]
+    rationale: "Each membership still identifies a single person."
+  - id: SPL-CLS-I01
+    effect: violating
+    name: Allows multiple matches where one is required
+    after: |-
+      class Membership {
+        memberSince
+      }
+      class Person {
+        name
+      }
+      Membership "1" - "1..*" Person
+    highlight: ["Membership", "Person", "1..*"]
+    rationale: "The same membership can now name two people."

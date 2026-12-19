@@ -1,0 +1,25 @@
+id: DEL-CLS
+family: DEL
+name: Delete class
+target: CLS
+definition: Remove a class and record all dependent removals.
+applies_when: All incident references and lost members are accounted for.
+requirement: "Each account must have an owner. Draft reports are optional."
+format: plantuml
+before: |-
+  Customer "1" - "0..*" Account : owns
+  class ReportDraft
+variants:
+  - id: DEL-CLS-V01
+    effect: preserving
+    name: Removes an optional concept
+    after: |-
+      Customer "1" - "0..*" Account : owns
+    rationale: "Removing the unused draft leaves ownership intact."
+  - id: DEL-CLS-I01
+    effect: violating
+    name: Removes a required concept
+    after: |-
+      class Customer
+      class ReportDraft
+    rationale: "The bank can no longer represent an account or its owner."

@@ -1,0 +1,40 @@
+id: END-RETARGET
+family: END
+name: Retarget association end
+target: END
+definition: Replace the classifier at one identified association end.
+applies_when: Identify the end even when multiple links have the same endpoints.
+requirement: "Any customer may own an account, including individuals."
+format: plantuml
+before: |-
+  skinparam nodesep 68
+  abstract class Customer
+  Customer <|-- RegisteredCustomer
+  RegisteredCustomer <|-- Individual
+  RegisteredCustomer <|-- CorporateCustomer
+  Account - "owner 1" Customer
+variants:
+  - id: END-RETARGET-V01
+    effect: preserving
+    name: Retains all eligible participants
+    after: |-
+      skinparam nodesep 68
+      abstract class Customer
+      Customer <|-- RegisteredCustomer
+      RegisteredCustomer <|-- Individual
+      RegisteredCustomer <|-- CorporateCustomer
+      Account - "owner 1" RegisteredCustomer
+    highlight: ["link(Account,RegisteredCustomer)"]
+    rationale: "Every customer is already required to be registered, so no owner is excluded."
+  - id: END-RETARGET-I01
+    effect: violating
+    name: Excludes an eligible participant
+    after: |-
+      skinparam nodesep 68
+      abstract class Customer
+      Customer <|-- RegisteredCustomer
+      RegisteredCustomer <|-- Individual
+      RegisteredCustomer <|-- CorporateCustomer
+      Account - "owner 1" CorporateCustomer
+    highlight: ["link(Account,CorporateCustomer)"]
+    rationale: "An individual customer can no longer own an account."

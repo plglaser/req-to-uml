@@ -1,0 +1,25 @@
+id: REN-CLS
+family: REN
+name: Rename class
+target: CLS
+definition: Give an existing class a new name. Update every reference to it without changing its attributes or relationships.
+applies_when: The target has a name and a distinct replacement is available. Update references consistently.
+requirement: "A bank manages any number of customers."
+format: plantuml
+before: |-
+  Bank "1" - "0..*" Customer : manages
+variants:
+  - id: REN-CLS-V01
+    effect: preserving
+    name: Names the same concept
+    after: |-
+      Bank "1" - "0..*" Client : manages
+    highlight: ["Client"]
+    rationale: "The bank uses client and customer for the same people. Every customer is still represented."
+  - id: REN-CLS-I01
+    effect: violating
+    name: Names a different concept
+    after: |-
+      Bank "1" - "0..*" Supplier : manages
+    highlight: ["Supplier"]
+    rationale: "A supplier provides goods or services. The bank has lost its only way to represent customers."

@@ -1,0 +1,31 @@
+id: MUL-ATTR-HIGH-UP
+family: MUL
+name: Increase attribute maximum
+target: ATT
+definition: Raise the maximum number of values or make it unlimited.
+applies_when: The current maximum is finite. The new maximum is larger or unlimited.
+requirement: The directory must support contacts with one, two or three email addresses. Support for a fourth address is optional. The directory must reject contacts with no addresses or more than four.
+format: plantuml
+before: |-
+  class Contact {
+    email : String [1..3]
+  }
+variants:
+  - id: MUL-ATTR-HIGH-UP-V01
+    effect: preserving
+    name: Admits an optional count
+    after: |-
+      class Contact {
+        email : String [1..4]
+      }
+    highlight: ["email : String [1..4]"]
+    rationale: The directory now accepts a fourth address and still rejects a fifth.
+  - id: MUL-ATTR-HIGH-UP-I01
+    effect: violating
+    name: Admits a forbidden count
+    after: |-
+      class Contact {
+        email : String [1..5]
+      }
+    highlight: ["email : String [1..5]"]
+    rationale: A contact can now have five addresses, exceeding the limit of four.

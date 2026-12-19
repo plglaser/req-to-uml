@@ -1,0 +1,45 @@
+id: CON-EDIT
+family: CON
+name: Change invariant predicate
+target: INV
+definition: Replace a predicate in the same context and compare its truth conditions.
+applies_when: Both predicates type-check in the same static context.
+scope: extended
+requirement: "A customer may have one to five accounts inclusive."
+format: plantuml
+before: |-
+  Customer "1" - "0..*" Account
+  note bottom of Customer
+    {1 ≤ count(accounts) ≤ 5}
+  end note
+variants:
+  - id: CON-EDIT-V01
+    effect: preserving
+    name: Preserves all and only permitted states
+    after: |-
+      Customer "1" - "0..*" Account
+      note bottom of Customer
+        {0 < count(accounts) < 6}
+      end note
+    highlight: ["{0 < count(accounts) < 6}"]
+    rationale: "For whole numbers this still permits exactly one through five."
+  - id: CON-EDIT-I01
+    effect: violating
+    name: Admits a forbidden state
+    after: |-
+      Customer "1" - "0..*" Account
+      note bottom of Customer
+        {0 ≤ count(accounts) ≤ 5}
+      end note
+    highlight: ["{0 ≤ count(accounts) ≤ 5}"]
+    rationale: "A customer with no accounts is now permitted."
+  - id: CON-EDIT-I02
+    effect: violating
+    name: Excludes a permitted state
+    after: |-
+      Customer "1" - "0..*" Account
+      note bottom of Customer
+        {1 ≤ count(accounts) ≤ 4}
+      end note
+    highlight: ["{1 ≤ count(accounts) ≤ 4}"]
+    rationale: "A customer with five accounts is now excluded."

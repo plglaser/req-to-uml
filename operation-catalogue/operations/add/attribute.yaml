@@ -1,0 +1,36 @@
+id: ADD-ATTR
+family: ADD
+name: Add attribute
+target: ATT
+definition: Declare a new attribute on a class and specify its type and multiplicity.
+applies_when: An owner exists and the new property is distinct.
+requirement: "Customers can register with just a first and last name. A middle name is optional. The bank must never store birth dates."
+format: plantuml
+before: |-
+  class Customer {
+    firstName : String
+    lastName : String
+  }
+variants:
+  - id: ADD-ATTR-V01
+    effect: preserving
+    name: Records optional information
+    after: |-
+      class Customer {
+        firstName : String
+        lastName : String
+        middleName : String [0..1]
+      }
+    highlight: ["middleName : String [0..1]"]
+    rationale: "A customer can still register without a middle name."
+  - id: ADD-ATTR-I01
+    effect: violating
+    name: Records forbidden information
+    after: |-
+      class Customer {
+        firstName : String
+        lastName : String
+        dateOfBirth : Date
+      }
+    highlight: ["dateOfBirth : Date"]
+    rationale: "The new field stores prohibited information."

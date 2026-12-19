@@ -1,0 +1,35 @@
+id: EXT-MIDDLE
+family: EXT
+name: Insert intermediate class
+target: GEN
+definition: Insert an intermediate superclass into a hierarchy.
+applies_when: An existing inheritance path can be subdivided.
+requirement: "Every account is either a savings or a checking account."
+format: plantuml
+before: |-
+  abstract class Account
+  Account <|-- SavingsAccount
+  Account <|-- CheckingAccount
+variants:
+  - id: EXT-MIDDLE-V01
+    effect: preserving
+    name: Prevents direct instances of the new class
+    after: |-
+      abstract class Account
+      abstract class DepositAccount
+      Account <|-- DepositAccount
+      Account <|-- CheckingAccount
+      DepositAccount <|-- SavingsAccount
+    highlight: ["DepositAccount"]
+    rationale: "No one can create a deposit account without a concrete subtype."
+  - id: EXT-MIDDLE-I01
+    effect: violating
+    name: Allows direct instances of the new class
+    after: |-
+      abstract class Account
+      class DepositAccount
+      Account <|-- DepositAccount
+      Account <|-- CheckingAccount
+      DepositAccount <|-- SavingsAccount
+    highlight: ["DepositAccount"]
+    rationale: "A direct instance of DepositAccount would be neither savings nor checking."

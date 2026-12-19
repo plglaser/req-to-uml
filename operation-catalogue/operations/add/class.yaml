@@ -1,0 +1,27 @@
+id: ADD-CLS
+family: ADD
+name: Add class
+target: CLS
+definition: Introduce a distinct class with a name that is available in the model.
+applies_when: A fresh classifier name is available.
+requirement: "The billing system may store receipts but must never represent biometric profiles."
+format: plantuml
+before: |-
+  class Invoice
+variants:
+  - id: ADD-CLS-V01
+    effect: preserving
+    name: Introduces an optional concept
+    after: |-
+      class Invoice
+      class Receipt
+    highlight: ["Receipt"]
+    rationale: "Receipts are permitted and no invoice is required to have one."
+  - id: ADD-CLS-I01
+    effect: violating
+    name: Introduces a forbidden concept
+    after: |-
+      class Invoice
+      class BiometricProfile
+    highlight: ["BiometricProfile"]
+    rationale: "Even an unused profile class violates the explicit ban."

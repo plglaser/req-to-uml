@@ -1,0 +1,42 @@
+id: ABS-ABSTRACT
+family: ABS
+name: Make class abstract
+target: CLS
+definition: Prohibit direct instantiation of a concrete class.
+applies_when: The target is concrete and has no incompatible references.
+requirement: "Every account is either savings or checking. Both kinds must be available."
+format: plantuml
+before: |-
+  Account <|-- Savings
+  Account <|-- Checking
+  note top of Account
+    Savings, Checking
+    {complete, disjoint}
+  end note
+variants:
+  - id: ABS-ABSTRACT-V01
+    effect: preserving
+    name: Keeps all required types instantiable
+    after: |-
+      abstract class Account
+      Account <|-- Savings
+      Account <|-- Checking
+      note top of Account
+        Savings, Checking
+        {complete, disjoint}
+      end note
+    highlight: ["Account"]
+    rationale: "Every permitted account still has a concrete type."
+  - id: ABS-ABSTRACT-I01
+    effect: violating
+    name: Prevents instantiation of a required type
+    after: |-
+      abstract class Savings
+      Account <|-- Savings
+      Account <|-- Checking
+      note top of Account
+        Savings, Checking
+        {complete, disjoint}
+      end note
+    highlight: ["Savings"]
+    rationale: "Savings is abstract and has no subclasses. The bank cannot create a savings account."

@@ -1,0 +1,33 @@
+id: REP-ASSOC-ACL
+family: REP
+name: Association to association class
+target: ASC
+definition: Reify an existing association as an association class.
+applies_when: An association can be extended with class features.
+requirement: "Students may enroll in courses but may also enroll in none."
+format: plantuml
+before: |-
+  Student "0..*" - "0..*" Course
+variants:
+  - id: REP-ASSOC-ACL-V01
+    effect: preserving
+    name: Keeps participation optional
+    after: |-
+      Student "0..*" - "0..*" Course
+      class Enrollment {
+        note : String [0..1]
+      }
+      (Student, Course) .. Enrollment
+    highlight: ["Enrollment"]
+    rationale: "A student can still have no courses."
+  - id: REP-ASSOC-ACL-I01
+    effect: violating
+    name: Makes optional participation mandatory
+    after: |-
+      Student "0..*" - "1..*" Course
+      class Enrollment {
+        note : String [0..1]
+      }
+      (Student, Course) .. Enrollment
+    highlight: ["Enrollment", "1..*"]
+    rationale: "A new student with no courses is excluded."

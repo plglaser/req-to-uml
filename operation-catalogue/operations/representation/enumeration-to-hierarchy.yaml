@@ -1,0 +1,41 @@
+id: REP-ENUM-HIER
+family: REP
+name: Enumeration to hierarchy
+target: ENU
+definition: Represent literal choices as specializations.
+applies_when: Each literal can correspond to a concrete subtype.
+requirement: "Each film must have exactly one genre, either horror or drama."
+format: plantuml
+before: |-
+  class Film {
+    genre : Genre
+  }
+  enum Genre <<enumeration>> {
+    Horror
+    Drama
+  }
+variants:
+  - id: REP-ENUM-HIER-V01
+    effect: preserving
+    name: Requires exactly one subtype
+    after: |-
+      Film <|-- Horror
+      Film <|-- Drama
+      note top of Film
+        Horror, Drama
+        {complete, disjoint}
+      end note
+    highlight: ["Horror", "Drama", "{complete, disjoint}"]
+    rationale: "Each film belongs to exactly one subtype."
+  - id: REP-ENUM-HIER-I01
+    effect: violating
+    name: Allows mutually exclusive subtypes to overlap
+    after: |-
+      Film <|-- Horror
+      Film <|-- Drama
+      note top of Film
+        Horror, Drama
+        {complete, overlapping}
+      end note
+    highlight: ["Horror", "Drama", "{complete, overlapping}"]
+    rationale: "A film can now have two genres."

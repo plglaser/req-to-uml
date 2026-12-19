@@ -1,0 +1,34 @@
+id: SPL-ATTR
+family: SPL
+name: Split attribute
+target: ATT
+definition: Decompose one property into multiple coordinated properties.
+applies_when: The source value has an explicit component interpretation.
+requirement: "A timestamp must retain its date and time down to the minute."
+format: plantuml
+before: |-
+  class Event {
+    timestamp : DateTime
+  }
+variants:
+  - id: SPL-ATTR-V01
+    effect: preserving
+    name: Allows reconstruction of the original value
+    after: |-
+      class Event {
+        date : Date
+        hour : Integer
+        minute : Integer
+      }
+    highlight: ["date : Date", "hour : Integer", "minute : Integer"]
+    rationale: "The original minute can be reconstructed."
+  - id: SPL-ATTR-I01
+    effect: violating
+    name: Discards a required component
+    after: |-
+      class Event {
+        date : Date
+        hour : Integer
+      }
+    highlight: ["date : Date", "hour : Integer"]
+    rationale: "09:05 and 09:55 become indistinguishable."

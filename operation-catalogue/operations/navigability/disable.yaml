@@ -1,0 +1,31 @@
+id: NAV-DISABLE
+family: NAV
+name: Disable navigation
+target: END
+definition: Make a known navigable end non-navigable.
+applies_when: The end is explicitly navigable and can be marked non-navigable.
+requirement: "Staff must be able to reach a passenger from a ticket. Reverse navigation is optional."
+format: plantuml
+before: |-
+  class Ticket
+  class Passenger
+  Ticket <-> Passenger
+variants:
+  - id: NAV-DISABLE-V01
+    effect: preserving
+    name: Removes an optional traversal
+    after: |-
+      class Ticket
+      class Passenger
+      Ticket x-> Passenger
+    highlight: ["link(Ticket,Passenger)"]
+    rationale: "A ticket still leads to its passenger."
+  - id: NAV-DISABLE-I01
+    effect: violating
+    name: Removes a required traversal
+    after: |-
+      class Ticket
+      class Passenger
+      Ticket <-x Passenger
+    highlight: ["link(Ticket,Passenger)"]
+    rationale: "Starting at a ticket no longer leads to its passenger."

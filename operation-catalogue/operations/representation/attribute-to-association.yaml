@@ -1,0 +1,28 @@
+id: REP-ATTR-ASSOC
+family: REP
+name: Attribute to association
+target: ATT
+definition: Replace a typed attribute by an explicit association.
+applies_when: The attribute refers to a classifier.
+requirement: "Each department must have exactly one manager."
+format: plantuml
+before: |-
+  class Department {
+    manager : Person
+  }
+  class Person
+variants:
+  - id: REP-ATTR-ASSOC-V01
+    effect: preserving
+    name: Keeps a required reference mandatory
+    after: |-
+      Department "0..*" - "1" Person : managed by
+    highlight: ["managed by", "1"]
+    rationale: "The mandatory end still identifies one manager."
+  - id: REP-ATTR-ASSOC-I01
+    effect: violating
+    name: Makes a required reference optional
+    after: |-
+      Department "0..*" - "0..1" Person : managed by
+    highlight: ["managed by", "0..1"]
+    rationale: "A department could have no manager."

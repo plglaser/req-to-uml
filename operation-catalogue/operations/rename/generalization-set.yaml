@@ -1,0 +1,32 @@
+id: REN-SET
+family: REN
+name: Rename generalization set
+target: SET
+definition: Rename a named generalization set.
+applies_when: The target has a name and a distinct replacement is available. Update references consistently.
+limitations:
+  violating: A pure identifier change cannot falsify a structural requirement under this policy.
+requirement: "Each account is either a savings account or a checking account, never both."
+format: plantuml
+before: |-
+  Account <|-- Savings
+  Account <|-- Checking
+  note top of Account
+    AccountKinds
+    Savings, Checking
+    {complete, disjoint}
+  end note
+variants:
+  - id: REN-SET-V01
+    effect: preserving
+    name: Preserves the classification rules
+    after: |-
+      Account <|-- Savings
+      Account <|-- Checking
+      note top of Account
+        AccountTypes
+        Savings, Checking
+        {complete, disjoint}
+      end note
+    highlight: ["AccountTypes"]
+    rationale: "The set still covers both types and excludes overlap."

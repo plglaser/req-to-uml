@@ -1,0 +1,45 @@
+id: REP-HIER-ENUM
+family: REP
+name: Hierarchy to enumeration
+target: CLS
+definition: Encode subtype choices as an enumeration.
+applies_when: The subtype population can be described by a value domain.
+requirement: "A person can study, work, do both or do neither."
+format: plantuml
+before: |-
+  Person <|-- Student
+  Person <|-- Employee
+  note top of Person
+    Student, Employee
+    {incomplete, overlapping}
+  end note
+variants:
+  - id: REP-HIER-ENUM-V01
+    effect: preserving
+    name: Retains every permitted subtype combination
+    after: |-
+      class Person {
+        role : Role
+      }
+      enum Role <<enumeration>> {
+        Neither
+        Student
+        Employee
+        Both
+      }
+    highlight: ["Both", "Role"]
+    rationale: "The four choices preserve every combination of roles."
+  - id: REP-HIER-ENUM-I01
+    effect: violating
+    name: Forbids a permitted subtype overlap
+    after: |-
+      class Person {
+        role : Role
+      }
+      enum Role <<enumeration>> {
+        Neither
+        Student
+        Employee
+      }
+    highlight: ["Role"]
+    rationale: "There is no choice for a working student."

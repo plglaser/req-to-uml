@@ -1,0 +1,33 @@
+id: DEL-ASSOC
+family: DEL
+name: Delete association
+target: ASC
+definition: Remove a binary association including both ends.
+applies_when: The association and its ends are identified independently of parallel links.
+requirement: "Each student belongs to one class. The student’s school must be the school of that class."
+format: plantuml
+before: |-
+  skinparam ranksep 65
+  Student "0..*" - "1" Class
+  Class "0..*" -- "1" School
+  Student "0..*" -- "1" School : school
+  note top of Student
+    {school = class.school}
+  end note
+variants:
+  - id: DEL-ASSOC-V01
+    effect: preserving
+    name: Preserves the link through another path
+    after: |-
+      skinparam ranksep 65
+      Student "0..*" - "1" Class
+      Class "0..*" -- "1" School
+    rationale: "Following the class still identifies the school."
+  - id: DEL-ASSOC-I01
+    effect: violating
+    name: Loses a required relationship
+    after: |-
+      skinparam ranksep 65
+      Student "0..*" -- "1" School : school
+      Class "0..*" -- "1" School
+    rationale: "Knowing the school does not identify the student’s class."

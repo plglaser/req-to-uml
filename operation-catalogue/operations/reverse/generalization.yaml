@@ -1,0 +1,38 @@
+id: REV-GEN
+family: REV
+name: Reverse generalization
+target: GEN
+definition: Exchange the general and specific classifiers.
+applies_when: The reversed edge is acyclic and leaves inherited features well formed.
+requirement: "All savings accounts are accounts. A checking account must be able to exist without being a savings account."
+format: plantuml
+before: |-
+  Account <|-- Savings
+  Account <|-- Checking
+variants:
+  - id: REV-GEN-V01
+    effect: preserving
+    name: Relates classes with identical instances
+    requirement: "This bank offers only savings accounts. Every savings account is an account and vice versa."
+    before: |-
+      Account <|-- Savings
+      note top of Account
+        {Account and Savings
+        have identical members}
+      end note
+    after: |-
+      Savings <|-- Account
+      note top of Account
+        {Account and Savings
+        have identical members}
+      end note
+    highlight: ["link(Savings,Account)"]
+    rationale: "If the bank offers only savings accounts, both classes still contain the same objects."
+  - id: REV-GEN-I01
+    effect: violating
+    name: Misclassifies instances of the former superclass
+    after: |-
+      Savings <|-- Account
+      Account <|-- Checking
+    highlight: ["link(Savings,Account)"]
+    rationale: "Every checking account is now classified as a savings account."

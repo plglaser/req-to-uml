@@ -1,0 +1,36 @@
+id: DEL-ENUM
+family: DEL
+name: Delete enumeration
+target: ENU
+definition: Remove an enumeration and account for all typed uses.
+applies_when: No unresolved typed uses or literal references will remain.
+requirement: "An exchange must publish its supported currency codes. Print formats are optional."
+format: plantuml
+before: |-
+  enum CurrencyCode <<enumeration>> {
+    EUR
+    USD
+  }
+  enum PrintFormat <<enumeration>> {
+    PDF
+    Paper
+  }
+variants:
+  - id: DEL-ENUM-V01
+    effect: preserving
+    name: Removes an optional value domain
+    after: |-
+      enum CurrencyCode <<enumeration>> {
+        EUR
+        USD
+      }
+    rationale: "No currency information is lost."
+  - id: DEL-ENUM-I01
+    effect: violating
+    name: Removes a required value domain
+    after: |-
+      enum PrintFormat <<enumeration>> {
+        PDF
+        Paper
+      }
+    rationale: "The exchange no longer publishes a currency domain."

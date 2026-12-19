@@ -1,0 +1,46 @@
+id: MOV-LIT
+family: MOV
+name: Move literal
+target: LIT
+definition: Transfer a literal between enumeration domains.
+applies_when: The source owns the literal and the destination admits it without collision.
+requirement: "A traffic signal must support red. Amber is optional."
+format: plantuml
+before: |-
+  enum Signal <<enumeration>> {
+    Red
+    Green
+    Amber
+  }
+  enum Warning <<enumeration>> {
+    Blue
+  }
+variants:
+  - id: MOV-LIT-V01
+    effect: preserving
+    name: Transfers an optional value
+    after: |-
+      enum Signal <<enumeration>> {
+        Red
+        Green
+      }
+      enum Warning <<enumeration>> {
+        Blue
+        Amber
+      }
+    highlight: ["Amber"]
+    rationale: "Red remains available to traffic signals."
+  - id: MOV-LIT-I01
+    effect: violating
+    name: Transfers a required value
+    after: |-
+      enum Signal <<enumeration>> {
+        Green
+        Amber
+      }
+      enum Warning <<enumeration>> {
+        Blue
+        Red
+      }
+    highlight: ["Red"]
+    rationale: "A warning may be red but a traffic signal no longer can."

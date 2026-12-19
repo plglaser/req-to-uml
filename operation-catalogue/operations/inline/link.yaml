@@ -1,0 +1,41 @@
+id: INL-LINK
+family: INL
+name: Inline linking class
+target: CLS
+definition: Contract a linking class into a direct association.
+applies_when: Each link object identifies two participants and a direct relationship is expressible.
+requirement: Record which schools each teacher works at. A teacher has at most one assignment per school.
+format: plantuml
+before: |-
+  Teacher "1" - "0..*" Assignment
+  Assignment "0..*" - "1" School
+  note bottom of Assignment
+    {At most one assignment
+    per teacher–school pair}
+  end note
+variants:
+  - id: INL-LINK-V01
+    effect: preserving
+    name: Retains all required link information
+    after: |-
+      Teacher "0..*" - "0..*" School : works at
+    highlight: [works at]
+    rationale: Each assignment records just one teacher–school pair. The direct link preserves every pair.
+  - id: INL-LINK-I01
+    effect: violating
+    name: Loses required link attributes
+    requirement: Record which schools each teacher works at and their weekly hours at each school. A teacher has at most one assignment per school.
+    before: |-
+      class Assignment {
+        weeklyHours
+      }
+      Teacher "1" - "0..*" Assignment
+      Assignment "0..*" - "1" School
+      note bottom of Assignment
+        {At most one assignment
+        per teacher–school pair}
+      end note
+    after: |-
+      Teacher "0..*" - "0..*" School : works at
+    highlight: [works at]
+    rationale: The direct link shows where a teacher works. It cannot distinguish 10 hours a week at a school from 20.

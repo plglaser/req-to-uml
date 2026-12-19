@@ -1,0 +1,34 @@
+id: REP-ASSOC-ATTR
+family: REP
+name: Association to attribute
+target: ASC
+definition: Encode an association as a typed attribute.
+applies_when: A typed reference can express the intended target.
+requirement: "Every account has one owner. A customer may own at most five accounts."
+format: plantuml
+before: |-
+  Customer "1" - "0..5" Account
+variants:
+  - id: REP-ASSOC-ATTR-V01
+    effect: preserving
+    name: Preserves the inverse multiplicity
+    after: |-
+      class Account {
+        owner : Customer
+      }
+      class Customer
+      note bottom of Customer
+        {At most five accounts per owner}
+      end note
+    highlight: ["owner : Customer"]
+    rationale: "The reference identifies the owner and the rule preserves the inverse limit."
+  - id: REP-ASSOC-ATTR-I01
+    effect: violating
+    name: Loses a required inverse bound
+    after: |-
+      class Account {
+        owner : Customer
+      }
+      class Customer
+    highlight: ["owner : Customer"]
+    rationale: "Six accounts could refer to the same customer."

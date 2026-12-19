@@ -1,0 +1,53 @@
+id: DEL-MEMBER
+family: DEL
+name: Remove generalization from set
+target: SET
+definition: Exclude a generalization from a set but retain the edge.
+applies_when: The set can retain its other members.
+requirement: "A savings account cannot also be a checking account."
+format: plantuml
+before: |-
+  Account <|-- Savings
+  Account <|-- Checking
+  Account <|-- Credit
+  note top of Account
+    Savings, Checking, Credit
+    {incomplete, disjoint}
+  end note
+variants:
+  - id: DEL-MEMBER-V01
+    effect: preserving
+    name: Keeps mutually exclusive subtypes disjoint
+    before: |-
+      Account <|-- Savings
+      Account <|-- Checking
+      Account <|-- Credit
+      note top of Account
+        Savings, Checking, Credit
+        {incomplete, overlapping}
+        {Savings and Checking never overlap}
+      end note
+    after: |-
+      Account <|-- Savings
+      Account <|-- Checking
+      Account <|-- Credit
+      note top of Account
+        Checking, Credit
+        {incomplete, overlapping}
+        {Savings and Checking never overlap}
+      end note
+    highlight: ["Checking, Credit"]
+    rationale: "The separate rule still prevents overlap."
+  - id: DEL-MEMBER-I01
+    effect: violating
+    name: Allows a forbidden subtype overlap
+    after: |-
+      Account <|-- Savings
+      Account <|-- Checking
+      Account <|-- Credit
+      note top of Account
+        Checking, Credit
+        {incomplete, disjoint}
+      end note
+    highlight: ["Checking, Credit"]
+    rationale: "Savings is no longer subject to the exclusion."

@@ -1,0 +1,25 @@
+id: DEL-ROLE
+family: DEL
+name: Clear role name
+target: END
+definition: Clear the role name while retaining the end.
+applies_when: The end has a name and the link remains structurally well formed without it.
+requirement: "A family record distinguishes a parent from a child."
+format: plantuml
+before: |-
+  Person "parent 0..*" -- "0..*" Person
+variants:
+  - id: DEL-ROLE-V01
+    effect: preserving
+    name: Keeps participant roles distinguishable
+    before: |-
+      Person "parent 0..*" -- "0..*" Person : isParentOf >
+    after: |-
+      Person "0..*" -- "0..*" Person : isParentOf >
+    rationale: "Read isParentOf in the direction of the triangle. The first person is still the parent."
+  - id: DEL-ROLE-I01
+    effect: violating
+    name: Makes participant roles indistinguishable
+    after: |-
+      Person "0..*" -- "0..*" Person
+    rationale: "With equal bounds and no other labels, either person could be the parent."

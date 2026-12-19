@@ -1,0 +1,49 @@
+id: GEN-COVER
+family: GEN
+name: Change set coverage
+target: SET
+definition: Change whether every instance of the parent must belong to at least one subtype in the set.
+applies_when: The set and all its members are known.
+requirement: "Every account is savings or checking."
+format: plantuml
+before: |-
+  Account <|-- Savings
+  Account <|-- Checking
+  note top of Account
+    Savings, Checking
+    {complete, disjoint}
+  end note
+variants:
+  - id: GEN-COVER-V01
+    effect: preserving
+    name: Keeps every instance in a listed subtype
+    before: |-
+      Account <|-- Savings
+      Account <|-- Checking
+      note top of Account
+        Savings, Checking
+        {complete, disjoint}
+        {Each account is Savings or Checking}
+      end note
+    after: |-
+      Account <|-- Savings
+      Account <|-- Checking
+      note top of Account
+        Savings, Checking
+        {incomplete, disjoint}
+        {Each account is Savings or Checking}
+      end note
+    highlight: ["{incomplete, disjoint}"]
+    rationale: "The rule still excludes accounts of neither type."
+  - id: GEN-COVER-I01
+    effect: violating
+    name: Allows instances outside all listed subtypes
+    after: |-
+      Account <|-- Savings
+      Account <|-- Checking
+      note top of Account
+        Savings, Checking
+        {incomplete, disjoint}
+      end note
+    highlight: ["{incomplete, disjoint}"]
+    rationale: "An account can now belong to neither type."

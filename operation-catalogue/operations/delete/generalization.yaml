@@ -1,0 +1,40 @@
+id: DEL-GEN
+family: DEL
+name: Delete generalization
+target: GEN
+definition: Remove one subtype edge.
+applies_when: Removing the edge leaves references and specialization sets well formed.
+requirement: "Students are people and inherit a name from Person."
+format: plantuml
+before: |-
+  class Person {
+    name
+  }
+  Person <|-- Student
+variants:
+  - id: DEL-GEN-V01
+    effect: preserving
+    name: Retains an alternative inheritance path
+    before: |-
+      class Person {
+        name
+      }
+      Person <|-- Learner
+      Learner <|-- Student
+      Person <|-- Student
+    after: |-
+      class Person {
+        name
+      }
+      Person <|-- Learner
+      Learner <|-- Student
+    rationale: "The name still reaches Student through Learner."
+  - id: DEL-GEN-I01
+    effect: violating
+    name: Loses required inheritance
+    after: |-
+      class Person {
+        name
+      }
+      class Student
+    rationale: "A student loses the inherited name."

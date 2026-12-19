@@ -1,0 +1,43 @@
+id: REN-ENUM
+family: REN
+name: Rename enumeration
+target: ENU
+definition: Rename the enumeration and update its type references.
+applies_when: The target has a name and a distinct replacement is available. Update references consistently.
+requirement: "Each film has a genre."
+format: plantuml
+before: |-
+  class Film {
+    category : Genre
+  }
+  enum Genre <<enumeration>> {
+    Horror
+    Drama
+  }
+variants:
+  - id: REN-ENUM-V01
+    effect: preserving
+    name: Names the same value domain
+    after: |-
+      class Film {
+        category : FilmGenre
+      }
+      enum FilmGenre <<enumeration>> {
+        Horror
+        Drama
+      }
+    highlight: ["FilmGenre", "category : FilmGenre"]
+    rationale: "The type still classifies films."
+  - id: REN-ENUM-I01
+    effect: violating
+    name: Names a different value domain
+    after: |-
+      class Film {
+        category : ViewerPreference
+      }
+      enum ViewerPreference <<enumeration>> {
+        Horror
+        Drama
+      }
+    highlight: ["ViewerPreference", "category : ViewerPreference"]
+    rationale: "What a viewer likes is a different fact from the genre of a film."

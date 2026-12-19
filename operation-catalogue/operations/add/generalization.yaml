@@ -1,0 +1,33 @@
+id: ADD-GEN
+family: ADD
+name: Add generalization
+target: GEN
+definition: Make one class a subtype of another so that it inherits the parent’s features.
+applies_when: The classifiers are distinct and the new edge creates no inheritance cycle.
+requirement: "Every student is a person. Employment is optional."
+format: plantuml
+before: |-
+  Person <|-- Learner
+  Person <|-- Employee
+  Learner <|-- Student
+variants:
+  - id: ADD-GEN-V01
+    effect: preserving
+    name: Restates an inherited subtype relationship
+    after: |-
+      Person <|-- Learner
+      Person <|-- Employee
+      Learner <|-- Student
+      Person <|-- Student
+    highlight: ["link(Person,Student)"]
+    rationale: "The new direct path repeats an existing inheritance fact."
+  - id: ADD-GEN-I01
+    effect: violating
+    name: Asserts a false subtype relationship
+    after: |-
+      Person <|-- Learner
+      Person <|-- Employee
+      Learner <|-- Student
+      Employee <|-- Student
+    highlight: ["link(Employee,Student)"]
+    rationale: "An unemployed student would now count as an employee."

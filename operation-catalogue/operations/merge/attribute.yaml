@@ -1,0 +1,38 @@
+id: MRG-ATTR
+family: MRG
+name: Merge attributes
+target: ATT
+definition: Combine properties into a single encoding.
+applies_when: The source values admit a common representation.
+requirement: "Recover both the region code and the local code from each identifier. Both codes are variable-length strings of digits."
+format: plantuml
+before: |-
+  class Customer {
+    regionCode : String
+    localCode : String
+  }
+variants:
+  - id: MRG-ATTR-V01
+    effect: preserving
+    name: Preserves component boundaries
+    after: |-
+      class Customer {
+        identifier : String
+      }
+      note bottom of Customer
+        {regionCode + "-" + localCode}
+      end note
+    highlight: ["identifier : String"]
+    rationale: "The separator distinguishes 12-34 from 1-234. Both codes can be recovered."
+  - id: MRG-ATTR-I01
+    effect: violating
+    name: Makes component boundaries ambiguous
+    after: |-
+      class Customer {
+        identifier : String
+      }
+      note bottom of Customer
+        {regionCode + localCode}
+      end note
+    highlight: ["identifier : String"]
+    rationale: "The identifier 1234 could mean region 12 and local code 34, or region 1 and local code 234."

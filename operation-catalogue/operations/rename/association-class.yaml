@@ -1,0 +1,37 @@
+id: REN-ACL
+family: REN
+name: Rename association class
+target: ACL
+definition: Change the name shared by the association and its class, updating all references.
+applies_when: The target has a name and a distinct replacement is available. Update references consistently.
+requirement: "The school records the hours each teacher is assigned to teach there."
+format: plantuml
+before: |-
+  Teacher "0..*" - "0..*" School
+  class TeacherAssignment {
+    hours
+  }
+  (Teacher, School) .. TeacherAssignment
+variants:
+  - id: REN-ACL-V01
+    effect: preserving
+    name: Names the same kind of link
+    after: |-
+      Teacher "0..*" - "0..*" School
+      class TeachingAssignment {
+        hours
+      }
+      (Teacher, School) .. TeachingAssignment
+    highlight: ["TeachingAssignment"]
+    rationale: "Hours still belong to a teaching assignment."
+  - id: REN-ACL-I01
+    effect: violating
+    name: Names a different kind of link
+    after: |-
+      Teacher "0..*" - "0..*" School
+      class JobApplication {
+        hours
+      }
+      (Teacher, School) .. JobApplication
+    highlight: ["JobApplication"]
+    rationale: "Applying for a job does not mean the teacher has been assigned hours."

@@ -1,0 +1,50 @@
+id: GEN-DISJOINT
+family: GEN
+name: Change set disjointness
+target: SET
+definition: Change whether an instance may belong to several subtypes in the same set.
+applies_when: The generalization set has at least two members.
+requirement: "An account cannot be both savings and checking."
+format: plantuml
+before: |-
+  Account <|-- Savings
+  Account <|-- Checking
+  note top of Account
+    Savings, Checking
+    {incomplete, disjoint}
+    {Savings and Checking never overlap}
+  end note
+variants:
+  - id: GEN-DISJOINT-V01
+    effect: preserving
+    name: Keeps mutually exclusive subtypes disjoint
+    after: |-
+      Account <|-- Savings
+      Account <|-- Checking
+      note top of Account
+        Savings, Checking
+        {incomplete, overlapping}
+        {Savings and Checking never overlap}
+      end note
+    highlight: ["{incomplete, overlapping}"]
+    rationale: "The independent rule still prevents dual membership."
+  - id: GEN-DISJOINT-I01
+    effect: violating
+    name: Forbids a permitted subtype overlap
+    requirement: "A person may study and work at the same time."
+    before: |-
+      Person <|-- Student
+      Person <|-- Employee
+      note top of Person
+        Student, Employee
+        {incomplete, overlapping}
+      end note
+    after: |-
+      Person <|-- Student
+      Person <|-- Employee
+      note top of Person
+        Student, Employee
+        {incomplete, disjoint}
+      end note
+    highlight: ["{incomplete, disjoint}"]
+    rationale: "A working student is excluded."

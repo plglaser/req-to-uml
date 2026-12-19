@@ -1,0 +1,51 @@
+id: SPL-ASSOC
+family: SPL
+name: Split association
+target: ASC
+definition: Partition a relationship into several distinct relationships.
+applies_when: One relationship can be partitioned using a known criterion.
+requirement: "Each account is either savings or checking and has one owner. A customer may own at most five accounts in total."
+format: plantuml
+before: |-
+  Customer "1" - "0..5" Account
+  note top of Account
+    Savings, Checking
+    {complete, disjoint}
+  end note
+  Account <|-- Savings
+  Account <|-- Checking
+variants:
+  - id: SPL-ASSOC-V01
+    effect: preserving
+    name: Preserves the combined upper bound
+    after: |-
+      skinparam ranksep 42
+      Customer "1" -- "0..5" Savings
+      Customer "1" -- "0..5" Checking
+      Savings --|> Account
+      Checking --|> Account
+      note bottom of Account
+        Savings, Checking
+        {complete, disjoint}
+      end note
+      note top of Customer
+        {Savings and checking accounts
+        together total at most five}
+      end note
+    highlight: ["link(Customer,Savings)", "link(Customer,Checking)"]
+    rationale: "The total still includes both types."
+  - id: SPL-ASSOC-I01
+    effect: violating
+    name: Loses the combined upper bound
+    after: |-
+      skinparam ranksep 42
+      Customer "1" -- "0..5" Savings
+      Customer "1" -- "0..5" Checking
+      Savings --|> Account
+      Checking --|> Account
+      note bottom of Account
+        Savings, Checking
+        {complete, disjoint}
+      end note
+    highlight: ["link(Customer,Savings)", "link(Customer,Checking)"]
+    rationale: "Three savings and three checking accounts pass both limits."

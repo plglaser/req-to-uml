@@ -1,0 +1,31 @@
+id: GEN-PARENT
+family: GEN
+name: Change superclass
+target: GEN
+definition: Change the superclass of an existing generalization while keeping the subclass.
+applies_when: The new parent creates no cycle, feature conflict or ill-formed set.
+requirement: "Students must be people. All students at this school are registered, so the school may classify them as registered people."
+format: plantuml
+before: |-
+  Person <|-- RegisteredPerson
+  class Record
+  Person <|-- Student
+variants:
+  - id: GEN-PARENT-V01
+    effect: preserving
+    name: Retains the required ancestor
+    after: |-
+      Person <|-- RegisteredPerson
+      class Record
+      RegisteredPerson <|-- Student
+    highlight: ["link(RegisteredPerson,Student)"]
+    rationale: "RegisteredPerson specializes Person and every student is registered."
+  - id: GEN-PARENT-I01
+    effect: violating
+    name: Loses the required ancestor
+    after: |-
+      Person <|-- RegisteredPerson
+      class Record
+      Record <|-- Student
+    highlight: ["link(Record,Student)"]
+    rationale: "Record has no connection to Person, so students lose that ancestry."

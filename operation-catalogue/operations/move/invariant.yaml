@@ -1,0 +1,54 @@
+id: MOV-INV
+family: MOV
+name: Move invariant
+target: INV
+definition: Change the context of a predicate that remains well typed.
+applies_when: The predicate type-checks in both contexts.
+scope: extended
+requirement: "Every account must have a nonnegative balance."
+format: plantuml
+before: |-
+  abstract class Account {
+    balance : Decimal
+  }
+  Account <|-- Savings
+  Account <|-- Checking
+  note bottom of Account
+    {balance ≥ 0}
+  end note
+variants:
+  - id: MOV-INV-V01
+    effect: preserving
+    name: Covers the same instances
+    before: |-
+      abstract class Account {
+        balance : Decimal
+      }
+      Account <|-- Savings
+      note bottom of Account
+        {balance ≥ 0}
+      end note
+    after: |-
+      abstract class Account {
+        balance : Decimal
+      }
+      Account <|-- Savings
+      note bottom of Savings
+        {balance ≥ 0}
+      end note
+    highlight: ["{balance ≥ 0}"]
+    rationale: "Account is abstract and Savings is its only concrete subtype. The rule still covers every account."
+  - id: MOV-INV-I01
+    effect: violating
+    name: Exempts instances subject to the rule
+    after: |-
+      abstract class Account {
+        balance : Decimal
+      }
+      Account <|-- Savings
+      Account <|-- Checking
+      note bottom of Savings
+        {balance ≥ 0}
+      end note
+    highlight: ["{balance ≥ 0}"]
+    rationale: "A checking account could now have a negative balance."

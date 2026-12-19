@@ -1,0 +1,42 @@
+id: INL-VALUE
+family: INL
+name: Inline value class
+target: CLS
+definition: Absorb a value object into its owner.
+applies_when: The owner can receive the value fields without a naming conflict.
+requirement: "Store a private street and city for each customer. Address records have no separate identity."
+format: plantuml
+before: |-
+  class Address {
+    street
+    city
+  }
+  Customer "1" - "1" Address
+variants:
+  - id: INL-VALUE-V01
+    effect: preserving
+    name: Preserves values owned by one instance
+    after: |-
+      class Customer {
+        street
+        city
+      }
+    highlight: ["street", "city"]
+    rationale: "With one exclusive address per customer there is no shared identity to preserve."
+  - id: INL-VALUE-I01
+    effect: violating
+    name: Loses shared object identity
+    requirement: "Every customer has an address. Customers may share one address record and must see changes to that record together."
+    before: |-
+      class Address {
+        street
+        city
+      }
+      Customer "1..*" - "1" Address
+    after: |-
+      class Customer {
+        street
+        city
+      }
+    highlight: ["street", "city"]
+    rationale: "Updating one copy no longer updates the shared address."

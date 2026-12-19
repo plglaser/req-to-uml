@@ -1,0 +1,36 @@
+id: ADD-SET
+family: ADD
+name: Add generalization set
+target: SET
+definition: Group existing generalizations sharing a general classifier.
+applies_when: Existing subtype edges share one parent.
+requirement: "A person may study and work at the same time, or do neither."
+format: plantuml
+before: |-
+  Person <|-- Student
+  Person <|-- Employee
+variants:
+  - id: ADD-SET-V01
+    effect: preserving
+    name: Allows membership in both subtypes or neither
+    after: |-
+      Person <|-- Student
+      Person <|-- Employee
+      note top of Person
+        Student, Employee
+        {incomplete, overlapping}
+      end note
+    highlight: ["{incomplete, overlapping}"]
+    rationale: "The set allows both roles and also allows neither."
+  - id: ADD-SET-I01
+    effect: violating
+    name: Forbids a permitted subtype overlap
+    after: |-
+      Person <|-- Student
+      Person <|-- Employee
+      note top of Person
+        Student, Employee
+        {incomplete, disjoint}
+      end note
+    highlight: ["{incomplete, disjoint}"]
+    rationale: "A working student cannot hold both roles."

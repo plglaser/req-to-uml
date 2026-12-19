@@ -1,0 +1,28 @@
+id: REN-ROLE
+family: REN
+name: Rename role
+target: END
+definition: Rename the role at one identified end.
+applies_when: The target has a name and a distinct replacement is available. Update references consistently.
+requirement: "Each game area has one enemy designated as its boss."
+format: plantuml
+before: |-
+  skinparam nodesep 148
+  GameArea "0..*" - "boss 1" Enemy
+variants:
+  - id: REN-ROLE-V01
+    effect: preserving
+    name: Names the same participant role
+    after: |-
+      skinparam nodesep 148
+      GameArea "0..*" - "areaBoss 1" Enemy
+    highlight: ["areaBoss 1"]
+    rationale: "The role still identifies the boss of the area."
+  - id: REN-ROLE-I01
+    effect: violating
+    name: Names a different participant role
+    after: |-
+      skinparam nodesep 148
+      GameArea "0..*" - "firstOpponent 1" Enemy
+    highlight: ["firstOpponent 1"]
+    rationale: "The first enemy encountered may be different from the boss."

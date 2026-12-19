@@ -1,0 +1,33 @@
+id: ADD-ENUM
+family: ADD
+name: Add enumeration
+target: ENU
+definition: Declare a new enumeration.
+applies_when: The new type name is available.
+requirement: "A reporting schema may define print formats. It must never define risk classifications."
+format: plantuml
+before: |-
+  class Report
+variants:
+  - id: ADD-ENUM-V01
+    effect: preserving
+    name: Introduces a permitted value domain
+    after: |-
+      class Report
+      enum PrintFormat <<enumeration>> {
+        PDF
+        Paper
+      }
+    highlight: ["PrintFormat"]
+    rationale: "The new type lists permitted formats."
+  - id: ADD-ENUM-I01
+    effect: violating
+    name: Introduces a forbidden value domain
+    after: |-
+      class Report
+      enum RiskTier <<enumeration>> {
+        Low
+        High
+      }
+    highlight: ["RiskTier"]
+    rationale: "The schema now defines a prohibited classification."

@@ -1,0 +1,44 @@
+id: MRG-CLS
+family: MRG
+name: Merge classes
+target: CLS
+definition: Combine concepts and reconcile identities and references.
+applies_when: Identities and all references can be mapped to the new class.
+requirement: "Every customer has a private profile with an email address. A customer may hold multiple accounts, each with its own number."
+format: plantuml
+before: |-
+  class Profile {
+    email
+  }
+  class Account {
+    accountNumber
+  }
+  Customer "1" *- "1" Profile
+  Customer "1" - "0..*" Account
+variants:
+  - id: MRG-CLS-V01
+    effect: preserving
+    name: Combines objects paired one to one
+    after: |-
+      class Customer {
+        email
+      }
+      class Account {
+        accountNumber
+      }
+      Customer "1" - "0..*" Account
+    highlight: ["email"]
+    rationale: "Each profile belongs to just one customer, so its fields still identify the same person."
+  - id: MRG-CLS-I01
+    effect: violating
+    name: Collapses distinct object identities
+    after: |-
+      class Customer {
+        accountNumber
+      }
+      class Profile {
+        email
+      }
+      Customer "1" *- "1" Profile
+    highlight: ["accountNumber"]
+    rationale: "A second account cannot be recorded separately."

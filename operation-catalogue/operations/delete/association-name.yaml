@@ -1,0 +1,29 @@
+id: DEL-NAME
+family: DEL
+name: Clear association name
+target: ASC
+definition: Clear the name while retaining the association.
+applies_when: The relationship has a label and remains structurally well formed without it.
+requirement: "Each flight has one departure airport and one arrival airport. The other link identifies arrival when departure is known."
+format: plantuml
+before: |-
+  Flight -- "1" Airport : departsFrom
+  Flight -- "1" Airport
+variants:
+  - id: DEL-NAME-V01
+    effect: preserving
+    name: Keeps parallel relationships distinguishable
+    before: |-
+      Flight -- "departure 1" Airport : departsFrom
+      Flight -- "1" Airport
+    after: |-
+      Flight -- "departure 1" Airport
+      Flight -- "1" Airport
+    rationale: "The role identifies which airport the flight leaves."
+  - id: DEL-NAME-I01
+    effect: violating
+    name: Makes parallel relationships indistinguishable
+    after: |-
+      Flight -- "1" Airport
+      Flight -- "1" Airport
+    rationale: "After the last distinguishing name is removed, the two ends cannot be told apart."

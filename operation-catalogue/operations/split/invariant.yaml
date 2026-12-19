@@ -1,0 +1,46 @@
+id: SPL-INV
+family: SPL
+name: Split invariant
+target: INV
+definition: Replace a single predicate with multiple obligations.
+applies_when: The context supports multiple well-typed predicates.
+scope: extended
+requirement: "A customer must supply at least one contact method."
+format: plantuml
+before: |-
+  class Customer {
+    email : String [0..1]
+    phone : String [0..1]
+  }
+  note bottom of Customer
+    {email present OR phone present}
+  end note
+variants:
+  - id: SPL-INV-V01
+    effect: preserving
+    name: Preserves the choice between alternatives
+    after: |-
+      class Customer {
+        email : String [0..1]
+        phone : String [0..1]
+      }
+      note bottom of Customer
+        {If email is absent, require phone}
+        {If phone is absent, require email}
+      end note
+    highlight: ["{If email is absent, require phone}", "{If phone is absent, require email}"]
+    rationale: "Either method still suffices."
+  - id: SPL-INV-I01
+    effect: violating
+    name: Requires all alternatives at once
+    after: |-
+      class Customer {
+        email : String [0..1]
+        phone : String [0..1]
+      }
+      note bottom of Customer
+        {Email required}
+        {Phone required}
+      end note
+    highlight: ["{Email required}", "{Phone required}"]
+    rationale: "Customers who have only a phone are excluded."

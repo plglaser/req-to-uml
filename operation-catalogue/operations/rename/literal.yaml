@@ -1,0 +1,34 @@
+id: REN-LIT
+family: REN
+name: Rename literal
+target: LIT
+definition: Rename one literal and update references within its domain.
+applies_when: The target has a name and a distinct replacement is available. Update references consistently.
+requirement: "Horror must be available as a film genre."
+format: plantuml
+before: |-
+  enum Genre <<enumeration>> {
+    Horror
+    Drama
+  }
+variants:
+  - id: REN-LIT-V01
+    effect: preserving
+    name: Names the same value
+    after: |-
+      enum Genre <<enumeration>> {
+        HorrorFilm
+        Drama
+      }
+    highlight: ["HorrorFilm"]
+    rationale: "Both names refer to the same category."
+  - id: REN-LIT-I01
+    effect: violating
+    name: Names a different value
+    after: |-
+      enum Genre <<enumeration>> {
+        Documentary
+        Drama
+      }
+    highlight: ["Documentary"]
+    rationale: "Horror can no longer be selected."

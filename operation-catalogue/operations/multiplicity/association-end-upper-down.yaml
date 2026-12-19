@@ -1,0 +1,25 @@
+id: MUL-END-HIGH-DOWN
+family: MUL
+name: Decrease end maximum
+target: END
+definition: Lower the maximum number of linked instances at one end.
+applies_when: The new maximum is smaller than the current maximum and at least as large as the minimum.
+requirement: A workshop must accept bookings for one, two or three participants. The organizer may also accept groups of four. Empty bookings and groups larger than four are forbidden.
+format: plantuml
+before: |-
+  Booking "0..*" - "1..4" Participant
+variants:
+  - id: MUL-END-HIGH-DOWN-V01
+    effect: preserving
+    name: Excludes only an optional count
+    after: |-
+      Booking "0..*" - "1..3" Participant
+    highlight: ["1..3"]
+    rationale: Only the optional group of four is excluded. Bookings for one, two and three participants remain possible.
+  - id: MUL-END-HIGH-DOWN-I01
+    effect: violating
+    name: Excludes a required count
+    after: |-
+      Booking "0..*" - "1..2" Participant
+    highlight: ["1..2"]
+    rationale: Three participants can no longer share a booking because the new maximum is two.

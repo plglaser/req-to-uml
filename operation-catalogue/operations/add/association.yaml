@@ -1,0 +1,26 @@
+id: ADD-ASSOC
+family: ADD
+name: Add association
+target: ASC
+definition: Introduce a relationship with both ends and their bounds.
+applies_when: Both participant types exist and both ends can be specified.
+requirement: "Students can study alone. If the school records mentoring, each student may have at most one mentor."
+format: plantuml
+before: |-
+  class Student
+  class Mentor
+variants:
+  - id: ADD-ASSOC-V01
+    effect: preserving
+    name: Keeps participation optional
+    after: |-
+      Student "0..*" - "0..1" Mentor
+    highlight: ["0..1"]
+    rationale: "Zero mentors is permitted."
+  - id: ADD-ASSOC-I01
+    effect: violating
+    name: Makes optional participation mandatory
+    after: |-
+      Student "0..*" - "1" Mentor
+    highlight: ["1"]
+    rationale: "A student who studies alone cannot be represented."

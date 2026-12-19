@@ -1,0 +1,30 @@
+id: DEL-ATTR
+family: DEL
+name: Delete attribute
+target: ATT
+definition: Remove a declared attribute.
+applies_when: A declared field exists and its uses can be resolved.
+requirement: "Store the exact current balance. A rounded display string is optional."
+format: plantuml
+before: |-
+  class Account {
+    balance : Decimal
+    formattedBalance : String [0..1]
+  }
+variants:
+  - id: DEL-ATTR-V01
+    effect: preserving
+    name: Removes a derivable value
+    after: |-
+      class Account {
+        balance : Decimal
+      }
+    rationale: "The display string can be generated from the balance."
+  - id: DEL-ATTR-I01
+    effect: violating
+    name: Loses a required value
+    after: |-
+      class Account {
+        formattedBalance : String [0..1]
+      }
+    rationale: "A rounded display string cannot recover the exact current balance."

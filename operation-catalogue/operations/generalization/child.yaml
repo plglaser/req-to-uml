@@ -1,0 +1,41 @@
+id: GEN-CHILD
+family: GEN
+name: Change subclass
+target: GEN
+definition: Change which class inherits from the parent in an existing generalization.
+applies_when: The new subtype edge is acyclic and no membership or feature conflict follows.
+requirement: "Students and teachers are people."
+format: plantuml
+before: |-
+  class Student
+  Person <|-- Member
+  Member <|-- Teacher
+  Person <|-- Student
+variants:
+  - id: GEN-CHILD-V01
+    effect: preserving
+    name: Retains the original subtype relationship
+    before: |-
+      class Student
+      Person <|-- Member
+      Member <|-- Teacher
+      Member <|-- Student
+      Person <|-- Student
+    after: |-
+      class Student
+      Person <|-- Member
+      Member <|-- Teacher
+      Member <|-- Student
+      Person <|-- Teacher
+    highlight: ["link(Person,Teacher)"]
+    rationale: "Student and Teacher still inherit from Person through Member. Neither needs the direct path."
+  - id: GEN-CHILD-I01
+    effect: violating
+    name: Loses a required subtype relationship
+    after: |-
+      class Student
+      Person <|-- Member
+      Member <|-- Teacher
+      Person <|-- Teacher
+    highlight: ["link(Person,Teacher)"]
+    rationale: "A student is no longer guaranteed to be a person."

@@ -1,0 +1,25 @@
+id: REL-KIND
+family: REL
+name: Change aggregation kind
+target: END
+definition: Set aggregation at one end to none, shared or composite.
+applies_when: The whole end is known and the new kind respects UML ownership rules.
+requirement: "Players may join several teams at once. An omitted team count places no additional restriction on membership."
+format: plantuml
+before: |-
+  Team - "0..*" Player
+variants:
+  - id: REL-KIND-V01
+    effect: preserving
+    name: Allows parts to be shared
+    after: |-
+      Team o- "0..*" Player
+    highlight: ["link(Team,Player)"]
+    rationale: "Two teams can still share a player."
+  - id: REL-KIND-I01
+    effect: violating
+    name: Imposes exclusive ownership
+    after: |-
+      Team *- "0..*" Player
+    highlight: ["link(Team,Player)"]
+    rationale: "A part cannot have two composite owners at the same time."

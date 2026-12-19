@@ -1,0 +1,34 @@
+id: REP-ACL-ASSOC
+family: REP
+name: Association class to association
+target: ACL
+definition: Replace an association class by an ordinary association.
+applies_when: The two participants can be related directly.
+requirement: "Record which teachers teach at each school."
+format: plantuml
+before: |-
+  Teacher "0..*" - "0..*" School
+  class TeachingAssignment
+  (Teacher, School) .. TeachingAssignment
+variants:
+  - id: REP-ACL-ASSOC-V01
+    effect: preserving
+    name: Retains all required link information
+    after: |-
+      Teacher "0..*" - "0..*" School : teaches at
+    highlight: ["teaches at"]
+    rationale: "Each pair still identifies the same teaching relationship."
+  - id: REP-ACL-ASSOC-I01
+    effect: violating
+    name: Loses required link attributes
+    requirement: "Record each school where a teacher teaches and how many hours the teacher works there."
+    before: |-
+      Teacher "0..*" - "0..*" School
+      class TeachingAssignment {
+        hours
+      }
+      (Teacher, School) .. TeachingAssignment
+    after: |-
+      Teacher "0..*" - "0..*" School : teaches at
+    highlight: ["teaches at"]
+    rationale: "The school can no longer recover the hours for each teacher."

@@ -1,0 +1,32 @@
+id: ADD-INV
+family: ADD
+name: Add invariant
+target: INV
+definition: State a predicate over a specified context.
+applies_when: The predicate is meaningful and well typed in the target context.
+scope: extended
+requirement: "A customer may own any number of accounts from one to five inclusive."
+format: plantuml
+before: |-
+  Customer "1" - "1..5" Account
+variants:
+  - id: ADD-INV-V01
+    effect: preserving
+    name: Restates an existing restriction
+    after: |-
+      Customer "1" - "1..5" Account
+      note bottom of Customer
+        {count(accounts) ≤ 5}
+      end note
+    highlight: ["{count(accounts) ≤ 5}"]
+    rationale: "The association already enforces this limit."
+  - id: ADD-INV-I01
+    effect: violating
+    name: Excludes a permitted state
+    after: |-
+      Customer "1" - "1..5" Account
+      note bottom of Customer
+        {count(accounts) ≤ 4}
+      end note
+    highlight: ["{count(accounts) ≤ 4}"]
+    rationale: "A customer with five accounts is wrongly excluded."

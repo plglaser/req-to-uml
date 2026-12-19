@@ -1,0 +1,31 @@
+id: NAV-ENABLE
+family: NAV
+name: Enable navigation
+target: END
+definition: Make a known non-navigable end navigable.
+applies_when: The end is explicitly non-navigable and its ownership permits navigation.
+requirement: "Staff may find tickets from a passenger. A public ticket must not expose the passenger."
+format: plantuml
+before: |-
+  class Ticket
+  class Passenger
+  Ticket x-x Passenger
+variants:
+  - id: NAV-ENABLE-V01
+    effect: preserving
+    name: Enables a permitted traversal
+    after: |-
+      class Ticket
+      class Passenger
+      Ticket <-x Passenger
+    highlight: ["link(Ticket,Passenger)"]
+    rationale: "The permitted lookup becomes available."
+  - id: NAV-ENABLE-I01
+    effect: violating
+    name: Enables a forbidden traversal
+    after: |-
+      class Ticket
+      class Passenger
+      Ticket x-> Passenger
+    highlight: ["link(Ticket,Passenger)"]
+    rationale: "A public ticket now exposes its passenger."

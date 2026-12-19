@@ -1,0 +1,37 @@
+id: MRG-ASSOC
+family: MRG
+name: Merge associations
+target: ASC
+definition: Combine multiple relationships into one.
+applies_when: Both relationships admit a shared participant representation.
+requirement: "Identify exactly one departure airport and one different arrival airport for each flight."
+format: plantuml
+before: |-
+  Flight -- "1" Airport : departsFrom
+  Flight -- "1" Airport : arrivesAt
+  note top of Flight
+    {Airports must differ}
+  end note
+variants:
+  - id: MRG-ASSOC-V01
+    effect: preserving
+    name: Keeps roles distinguishable
+    after: |-
+      Flight "0..*" - "2" Airport
+      class Stop {
+        role
+      }
+      (Flight, Airport) .. Stop
+      note top of Flight
+        {One departure and
+        one arrival per flight}
+      end note
+    highlight: ["Stop", "role"]
+    rationale: "The role tells us which airport the flight leaves."
+  - id: MRG-ASSOC-I01
+    effect: violating
+    name: Makes roles indistinguishable
+    after: |-
+      Flight "0..*" - "2" Airport
+    highlight: ["2"]
+    rationale: "The return flight has the same pair. Its direction cannot be recovered."

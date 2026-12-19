@@ -1,0 +1,37 @@
+id: INL-SUPER
+family: INL
+name: Inline superclass
+target: CLS
+definition: Distribute inherited features and remove the superclass.
+applies_when: Child classes can receive inherited fields and all parent references can be resolved.
+requirement: "Students and teachers must each have a name."
+format: plantuml
+before: |-
+  abstract class Person {
+    name
+  }
+  Person <|-- Student
+  Person <|-- Teacher
+variants:
+  - id: INL-SUPER-V01
+    effect: preserving
+    name: Distributes attributes to all required subtypes
+    after: |-
+      class Student {
+        name
+      }
+      class Teacher {
+        name
+      }
+    highlight: ["name"]
+    rationale: "Both concrete subtypes retain the inherited field when Person is removed."
+  - id: INL-SUPER-I01
+    effect: violating
+    name: Omits a required attribute from a subtype
+    after: |-
+      class Student
+      class Teacher {
+        name
+      }
+    highlight: ["name"]
+    rationale: "The student’s name disappears with the superclass."

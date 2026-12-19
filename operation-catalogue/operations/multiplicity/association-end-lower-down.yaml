@@ -1,0 +1,25 @@
+id: MUL-END-LOW-DOWN
+family: MUL
+name: Decrease end minimum
+target: END
+definition: Lower the minimum number of linked instances at one end.
+applies_when: The current minimum is positive. The new minimum is nonnegative and smaller.
+requirement: A workshop must accept bookings for two, three or four participants. The organizer may also accept solo bookings. Empty bookings and groups larger than four are forbidden.
+format: plantuml
+before: |-
+  Booking "0..*" - "2..4" Participant
+variants:
+  - id: MUL-END-LOW-DOWN-V01
+    effect: preserving
+    name: Admits an optional count
+    after: |-
+      Booking "0..*" - "1..4" Participant
+    highlight: ["1..4"]
+    rationale: Solo bookings become possible. Each booking still needs at least one participant.
+  - id: MUL-END-LOW-DOWN-I01
+    effect: violating
+    name: Admits a forbidden count
+    after: |-
+      Booking "0..*" - "0..4" Participant
+    highlight: ["0..4"]
+    rationale: A booking can now exist without any participants.

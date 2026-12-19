@@ -1,0 +1,25 @@
+id: ADD-NAME
+family: ADD
+name: Name an association
+target: ASC
+definition: Name a previously unnamed association.
+applies_when: An unnamed association has an identifiable meaning.
+requirement: "Each account has exactly one customer as its owner. The Customer–Account link records ownership."
+format: plantuml
+before: |-
+  Customer "1" - "0..*" Account
+variants:
+  - id: ADD-NAME-V01
+    effect: preserving
+    name: Names the intended relationship
+    after: |-
+      Customer "1" - "0..*" Account : owns
+    highlight: ["owns"]
+    rationale: "The label states what the existing ownership link means."
+  - id: ADD-NAME-I01
+    effect: violating
+    name: Names a conflicting relationship
+    after: |-
+      Customer "1" - "0..*" Account : audits
+    highlight: ["audits"]
+    rationale: "An audit does not establish who owns the account."

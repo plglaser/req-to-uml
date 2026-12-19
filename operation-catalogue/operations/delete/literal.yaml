@@ -1,0 +1,33 @@
+id: DEL-LIT
+family: DEL
+name: Delete literal
+target: LIT
+definition: Remove one literal from the domain.
+applies_when: The literal exists and remaining references are valid.
+requirement: "Horror must be available. Documentary is optional."
+format: plantuml
+before: |-
+  enum Genre <<enumeration>> {
+    Horror
+    Documentary
+    Drama
+  }
+variants:
+  - id: DEL-LIT-V01
+    effect: preserving
+    name: Removes an optional value
+    after: |-
+      enum Genre <<enumeration>> {
+        Horror
+        Drama
+      }
+    rationale: "Only an optional choice disappears."
+  - id: DEL-LIT-I01
+    effect: violating
+    name: Removes a required value
+    after: |-
+      enum Genre <<enumeration>> {
+        Documentary
+        Drama
+      }
+    rationale: "A horror film can no longer be classified correctly."

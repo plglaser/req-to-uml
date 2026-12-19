@@ -1,0 +1,36 @@
+id: MRG-INV
+family: MRG
+name: Merge invariants
+target: INV
+definition: Combine multiple obligations into a single predicate.
+applies_when: The obligations have a common context.
+scope: extended
+requirement: "Each customer owns between one and five accounts."
+format: plantuml
+before: |-
+  Customer "1" - "0..*" Account
+  note bottom of Customer
+    {count(accounts) ≥ 1}
+    {count(accounts) ≤ 5}
+  end note
+variants:
+  - id: MRG-INV-V01
+    effect: preserving
+    name: Requires all original conditions
+    after: |-
+      Customer "1" - "0..*" Account
+      note bottom of Customer
+        {1 ≤ count(accounts) ≤ 5}
+      end note
+    highlight: ["{1 ≤ count(accounts) ≤ 5}"]
+    rationale: "Both bounds must still hold."
+  - id: MRG-INV-I01
+    effect: violating
+    name: Accepts any one of the original conditions
+    after: |-
+      Customer "1" - "0..*" Account
+      note bottom of Customer
+        {count(accounts) ≥ 1 OR count(accounts) ≤ 5}
+      end note
+    highlight: ["{count(accounts) ≥ 1 OR count(accounts) ≤ 5}"]
+    rationale: "Six accounts satisfy the first condition and pass the combined rule."

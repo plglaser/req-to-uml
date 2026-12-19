@@ -1,0 +1,46 @@
+id: MOV-ATTR
+family: MOV
+name: Move attribute
+target: ATT
+definition: Change the owner of an attribute while retaining its name and type.
+applies_when: Both owners exist and the destination has no feature conflict.
+requirement: "Every account has a current balance."
+format: plantuml
+before: |-
+  class Account {
+    balance
+  }
+  class AccountDetails
+  class SavingsAccount
+  Account "1" *- "1" AccountDetails
+  Account <|-- SavingsAccount
+  Account <|-- CheckingAccount
+variants:
+  - id: MOV-ATTR-V01
+    effect: preserving
+    name: Retains a value for every instance
+    after: |-
+      class Account
+      class AccountDetails {
+        balance
+      }
+      class SavingsAccount
+      Account "1" *- "1" AccountDetails
+      Account <|-- SavingsAccount
+      Account <|-- CheckingAccount
+    highlight: ["balance"]
+    rationale: "Every account has exactly one private details record, so its balance remains available."
+  - id: MOV-ATTR-I01
+    effect: violating
+    name: Limits the value to a subset of instances
+    after: |-
+      class Account
+      class AccountDetails
+      class SavingsAccount {
+        balance
+      }
+      Account "1" *- "1" AccountDetails
+      Account <|-- SavingsAccount
+      Account <|-- CheckingAccount
+    highlight: ["balance"]
+    rationale: "Checking accounts lose their balance."

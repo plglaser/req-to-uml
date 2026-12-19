@@ -1,0 +1,31 @@
+id: ADD-SET-NAME
+family: ADD
+name: Add set name
+target: SET
+definition: Name a previously unnamed set.
+applies_when: The specialization set is unnamed.
+limitations:
+  violating: Changing the set name alone cannot change which accounts belong to the set.
+requirement: "Every account is either savings or checking, never both."
+format: plantuml
+before: |-
+  Account <|-- Savings
+  Account <|-- Checking
+  note top of Account
+    Savings, Checking
+    {complete, disjoint}
+  end note
+variants:
+  - id: ADD-SET-NAME-V01
+    effect: preserving
+    name: Preserves the classification rules
+    after: |-
+      Account <|-- Savings
+      Account <|-- Checking
+      note top of Account
+        AccountKinds
+        Savings, Checking
+        {complete, disjoint}
+      end note
+    highlight: ["AccountKinds"]
+    rationale: "Only the name changes. The set still requires exactly one account type."
