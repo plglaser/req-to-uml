@@ -5,33 +5,94 @@ import { url, useData, short, type Catalogue, type Operation, type Cell } from '
 import { Loading, SearchBox } from '../../ui-shared/ui';
 import { FamilySymbol } from './FamilySymbol';
 
-const detail = (op: string, q = '') => url('catalogue', { op, ...(q && { q }) });
 const kinds = [
-  ['atomic', 'Atomic edits'],
-  ['composite', 'Composite transformations'],
+  ['atomic', 'Atomic operations'],
+  ['composite', 'Composite operations'],
 ];
 const count = (ops: Operation[]) => ops.reduce((n, o) => n + o.variants.length, 0);
-const ordered = (data: Catalogue) => data.coverage[0].operations.map((r) => data.operations[r.operation_id]);
 const quantity = (n: number, noun: string) => n + ' ' + noun + (n === 1 ? '' : 's');
+const detail = (op: string) => url('catalogue', { op });
+
+function groupsFor(data: Catalogue, rows: Operation[], byConstruct: boolean) {
+  return kinds.map(([kind, label]) => {
+    const ops = rows.filter((o) => data.families[o.family].kind === kind);
+    const entries = byConstruct
+      ? Object.entries(data.targets)
+      : Object.entries(data.families).map(([id, f]) => [id, f.name]);
+    const groups = entries
+      .map(([id, name]) => {
+        const members = ops.filter((o) => (byConstruct ? o.target : o.family) === id);
+        if (byConstruct && kind === 'atomic') {
+          members.sort((a, b) => a.order! - b.order!);
+        }
+        const sections = new Map<string, Operation[]>();
+        for (const op of members) {
+          const heading = byConstruct ? (op.property ?? data.families[op.family].name) : '';
+          if (!sections.has(heading)) sections.set(heading, []);
+          sections.get(heading)!.push(op);
+        }
+        return { id, name, key: kind + '-' + id, members, sections: [...sections] };
+      })
+      .filter((group) => group.members.length);
+    return { kind, label, groups, total: ops.length };
+  });
+}
+
+function ViewSwitch({ byConstruct, change }: { byConstruct: boolean; change: (value: string) => void }) {
+  return (
+    <div className="catalogue-switch" role="group" aria-label="Group operations">
+      <button aria-pressed={!byConstruct} onClick={() => change('family')}>
+        By family
+      </button>
+      <button aria-pressed={byConstruct} onClick={() => change('construct')}>
+        By construct
+      </button>
+    </div>
+  );
+}
 
 export function CataloguePage() {
   const { data, error } = useData<Catalogue>('operations');
   const [params, setParams] = useSearchParams();
   if (!data) return <Loading error={error} />;
-  const rows = ordered(data);
-  const active = rows.find((o) => o.id === params.get('op'));
+  const all = Object.values(data.operations);
+  const active = all.find((o) => o.id === params.get('op'));
+  const byConstruct = params.get('view') === 'construct';
+  const scope = active?.scope ?? (params.get('scope') === 'extended' ? 'extended' : 'core');
+  const rows = all.filter((o) => o.scope === scope);
   const search = params.get('q') ?? '';
+  const state = {
+    page: 'catalogue',
+    view: byConstruct ? 'construct' : 'family',
+    scope,
+    q: search,
+    op: active?.id ?? '',
+  };
+  function route(changes: Partial<typeof state>) {
+    return new URLSearchParams(Object.entries({ ...state, ...changes }).filter(([, value]) => value));
+  }
+  const link = (op = '') => '?' + route({ op });
+  const switcher = <ViewSwitch byConstruct={byConstruct} change={(view) => setParams(route({ view }))} />;
+  const groups = groupsFor(data, rows, byConstruct);
   if (active) {
     return (
       <div className="container-width operation-layout">
-        <OperationMenu data={data} rows={rows} active={active} search={search} />
+        <OperationMenu
+          groups={groups}
+          active={active}
+          link={link}
+          byConstruct={byConstruct}
+          back={search ? 'Search results' : byConstruct ? 'All constructs' : 'All families'}
+        >
+          {switcher}
+        </OperationMenu>
         <OperationPage key={active.id} op={active} data={data} />
       </div>
     );
   }
   const query = search.trim().toLowerCase();
   const matches = rows.filter((o) =>
-    [o.id, o.name, data.targets[o.target], data.families[o.family].name]
+    [o.id, o.name, data.targets[o.target], o.property, data.families[o.family].name]
       .join(' ')
       .toLowerCase()
       .includes(query),
@@ -42,25 +103,35 @@ export function CataloguePage() {
         <div>
           <h1>Operation catalogue</h1>
           <p>
-            {rows.length} operations on UML class diagrams across {Object.keys(data.families).length} families
-            with {count(rows)} variants
+            {scope === 'core'
+              ? 'Structural edits to UML class diagrams, including multiplicities and inheritance.'
+              : 'Operations involving generalization sets and explicit predicates.'}
           </p>
         </div>
-        {/* Keep the controlled input in sync with keystrokes while the router updates the query. */}
         <SearchBox
           label="Search operations"
           value={search}
-          onChange={(q) =>
-            setParams({ page: 'catalogue', ...(q && { q }) }, { replace: true, flushSync: true })
-          }
+          onChange={(q) => setParams(route({ q }), { replace: true, flushSync: true })}
         />
+      </div>
+      <div className="row catalogue-controls">
+        {switcher}
+        <div className="catalogue-switch" role="group" aria-label="Scope">
+          {(['core', 'extended'] as const).map((s) => (
+            <button key={s} aria-pressed={scope === s} onClick={() => setParams(route({ scope: s }))}>
+              {s === 'core' ? 'Core' : 'Extended'} <span>{all.filter((o) => o.scope === s).length}</span>
+            </button>
+          ))}
+        </div>
       </div>
       {query ? (
         <section>
           <h2 aria-live="polite">{quantity(matches.length, 'matching operation')}</h2>
-          {!matches.length && <p>Try a different name, operation ID, family or target.</p>}
+          {!matches.length && (
+            <p>Try the other scope or search by name, ID, family, construct or property.</p>
+          )}
           {matches.map((o) => (
-            <Link key={o.id} to={detail(o.id, search)} className="search-result">
+            <Link key={o.id} to={link(o.id)} className="search-result">
               <div>
                 <strong>{o.name}</strong> <code>{o.id}</code>
                 <p>{o.definition}</p>
@@ -70,28 +141,49 @@ export function CataloguePage() {
           ))}
         </section>
       ) : (
-        kinds.map(([key, label]) => (
-          <section key={key}>
-            <h2>{label}</h2>
-            <div className="family-list">
-              {Object.entries(data.families)
-                .filter(([, f]) => f.kind === key)
-                .map(([id, f]) => {
-                  const ops = rows.filter((o) => o.family === id);
-                  return (
-                    <Link key={id} className="family-link" to={detail(ops[0].id)}>
-                      <FamilySymbol id={id} />
-                      <div>
-                        <strong>{f.name}</strong>
-                        <span>
-                          {quantity(ops.length, 'operation')}, {quantity(count(ops), 'variant')}
-                        </span>
-                      </div>
-                      <ChevronRight size={16} />
-                    </Link>
-                  );
-                })}
-            </div>
+        groups.map(({ kind, label, groups, total }) => (
+          <section key={kind}>
+            <h2>
+              {label} <span>{total}</span>
+            </h2>
+            {byConstruct ? (
+              <div className="construct-list">
+                {groups.map((group) => (
+                  <div key={group.key} className="construct">
+                    <h3>{group.name}</h3>
+                    <dl>
+                      {group.sections.map(([heading, ops]) => (
+                        <div key={heading}>
+                          <dt>{heading}</dt>
+                          <dd>
+                            {ops.map((op) => (
+                              <Link key={op.id} to={link(op.id)}>
+                                {op.name}
+                              </Link>
+                            ))}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="family-list">
+                {groups.map(({ id, name, members }) => (
+                  <Link key={id} className="family-link" to={link(members[0].id)}>
+                    <FamilySymbol id={id} />
+                    <div>
+                      <strong>{name}</strong>
+                      <span>
+                        {quantity(members.length, 'operation')}, {quantity(count(members), 'example')}
+                      </span>
+                    </div>
+                    <ChevronRight size={16} />
+                  </Link>
+                ))}
+              </div>
+            )}
           </section>
         ))
       )}
@@ -100,70 +192,79 @@ export function CataloguePage() {
 }
 
 function OperationMenu({
-  data,
-  rows,
+  groups,
   active,
-  search,
+  link,
+  byConstruct,
+  back,
+  children,
 }: {
-  data: Catalogue;
-  rows: Operation[];
+  groups: ReturnType<typeof groupsFor>;
   active: Operation;
-  search: string;
+  link: (id?: string) => string;
+  byConstruct: boolean;
+  back: string;
+  children: React.ReactNode;
 }) {
   const navigate = useNavigate();
-  const ops = rows.filter((o) => o.family === active.family);
+  const all = groups.flatMap((section) => section.groups);
+  const current = all.find((group) => group.members.includes(active))!;
   return (
     <aside className="operation-menu" aria-label="Browse operations">
-      <Link to={url('catalogue', search ? { q: search } : {})} className="return-link">
+      <Link to={link()} className="return-link">
         <ArrowLeft size={15} />
-        {search ? 'Search results' : 'All families'}
+        {back}
       </Link>
+      {children}
       <label className="family-picker">
         <select
-          aria-label="Family"
-          value={active.family}
-          onChange={(e) => navigate(detail(rows.find((o) => o.family === e.target.value)!.id, search))}
+          aria-label={byConstruct ? 'Construct' : 'Family'}
+          value={current.key}
+          onChange={(e) => navigate(link(all.find((g) => g.key === e.target.value)!.members[0].id))}
         >
-          {kinds.map(([key, label]) => (
-            <optgroup key={key} label={label}>
-              {Object.entries(data.families)
-                .filter(([, f]) => f.kind === key)
-                .map(([id, f]) => (
-                  <option key={id} value={id}>
-                    {f.name}
-                  </option>
-                ))}
+          {groups.map(({ kind, label, groups }) => (
+            <optgroup key={kind} label={label}>
+              {groups.map((g) => (
+                <option key={g.key} value={g.key}>
+                  {g.name}
+                </option>
+              ))}
             </optgroup>
           ))}
         </select>
         <ChevronDown size={16} />
       </label>
       <div className="operation-list">
-        {ops.map((o) => (
-          <Link key={o.id} to={detail(o.id, search)} aria-current={active === o ? 'page' : undefined}>
-            {o.name}
-          </Link>
+        {current.sections.map(([heading, ops]) => (
+          <div key={heading}>
+            {heading && <h3>{heading}</h3>}
+            {ops.map((o) => (
+              <Link key={o.id} to={link(o.id)} aria-current={active === o ? 'page' : undefined}>
+                {o.name}
+              </Link>
+            ))}
+          </div>
         ))}
       </div>
       <label className="operation-picker">
-        {data.families[active.family].name}
+        {current.name}
         <ChevronDown size={16} />
         <select
           aria-label="Browse operations"
           value={active.id}
-          onChange={(e) => navigate(detail(e.target.value, search))}
+          onChange={(e) => navigate(link(e.target.value))}
         >
-          {Object.entries(data.families).map(([id, f]) => (
-            <optgroup key={id} label={f.name}>
-              {rows
-                .filter((o) => o.family === id)
-                .map((o) => (
+          {groups.flatMap(({ label, groups }) =>
+            groups.map((group) => (
+              <optgroup key={group.key} label={group.name + ' · ' + label}>
+                {group.members.map((o) => (
                   <option key={o.id} value={o.id}>
                     {o.name}
                   </option>
                 ))}
-            </optgroup>
-          ))}
+              </optgroup>
+            )),
+          )}
         </select>
       </label>
     </aside>
@@ -184,7 +285,8 @@ function OperationPage({ op, data }: { op: Operation; data: Catalogue }) {
         <code>{op.id}</code>
         <span>{data.families[op.family].kind === 'atomic' ? 'Atomic' : 'Composite'}</span>
         <span>{data.targets[op.target]}</span>
-        {op.scope === 'extended' && <span>Extended scope</span>}
+        {op.property && <span>{op.property}</span>}
+        <span>{op.scope === 'extended' ? 'Extended' : 'Core'}</span>
       </div>
       <h1>{op.name}</h1>
       <p className="definition">{op.definition}</p>
@@ -275,7 +377,9 @@ export function Coverage() {
   const [params, set] = useSearchParams();
   if (!data) return <Loading error={error} />;
   const family = params.get('family') || '';
-  const rows = ordered(data).filter((o) => !family || o.family === family);
+  const rows = data.coverage[0].operations
+    .map((r) => data.operations[r.operation_id])
+    .filter((o) => !family || o.family === family);
   const cases = data.coverage.map((c) => ({
     name: c.case,
     rows: c.operations.filter((r) => !family || r.family === family),

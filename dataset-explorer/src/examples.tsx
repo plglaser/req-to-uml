@@ -118,7 +118,6 @@ function PlantUmlExamples({ op }: { op: Operation }) {
           )}
         </div>
       )}
-      <h2 className="variations">Variations</h2>
       {Array.from({ length: Math.max(valid.length, invalid.length) }, (_, index) => (
         <div className="example-pair" key={index}>
           {[valid[index], invalid[index]].map((v) => {
@@ -159,7 +158,7 @@ function PlantUmlExamples({ op }: { op: Operation }) {
                   <p>{v.rationale}</p>
                   {index === 0 && limitation && (
                     <div className="limitation">
-                      <strong>{validExample ? 'No invalid variant' : 'No valid variant'}</strong>
+                      <strong>{validExample ? 'Invalid — N/A' : 'Valid — N/A'}</strong>
                       <p>{limitation}</p>
                     </div>
                   )}

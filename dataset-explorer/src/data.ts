@@ -14,7 +14,9 @@ export type Operation = {
   name: string;
   family: string;
   target: string;
-  scope?: string;
+  scope: 'core' | 'extended';
+  property?: string;
+  order?: number;
   definition: string;
   applies_when: string;
   format?: 'plantuml' | 'fragment';

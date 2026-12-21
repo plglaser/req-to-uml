@@ -613,3 +613,103 @@ main :is(.operation, .wide, .workspace) h1 {
     min-height: 90px;
   }
 }
+
+.catalogue-controls {
+  margin-top: 26px;
+}
+.catalogue-switch {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+}
+.catalogue-switch button {
+  background: transparent;
+  border: none;
+  color: var(--color-muted);
+  font-size: 13px;
+  padding: 6px 12px;
+}
+.catalogue-switch button:hover {
+  color: var(--color-accent);
+}
+.catalogue-switch button[aria-pressed='true'] {
+  background: white;
+  color: var(--color-accent);
+  box-shadow: 0 1px 3px #1c232e24;
+}
+.catalogue-switch span,
+.catalogue h2 span {
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-muted);
+}
+.catalogue h2 span {
+  margin-left: 6px;
+}
+.construct,
+.construct dl > div {
+  display: grid;
+  align-items: baseline;
+  column-gap: 22px;
+}
+.construct {
+  grid-template-columns: 19% 1fr;
+  border-top: 1px solid var(--color-line);
+  padding: 12px 0;
+}
+.construct dl > div {
+  grid-template-columns: 22% 1fr;
+  padding: 6px 0;
+}
+.construct dt {
+  color: var(--color-muted);
+}
+.construct dd {
+  display: flex;
+  gap: 6px 22px;
+  flex-wrap: wrap;
+}
+.operation-menu .catalogue-switch {
+  margin-top: 18px;
+}
+.operation-list h3 {
+  color: var(--color-muted);
+  padding: 10px 12px 4px;
+  font-size: 13px;
+}
+@media (max-width: 940px) {
+  .operation-menu {
+    flex-wrap: wrap;
+  }
+  .operation-menu .catalogue-switch {
+    margin: 0;
+  }
+}
+@media (max-width: 740px) {
+  .construct {
+    display: block;
+  }
+  .construct dl > div {
+    grid-template-columns: 30% 1fr;
+    column-gap: 12px;
+  }
+  .construct dd {
+    gap: 5px 16px;
+  }
+  .operation-menu .catalogue-switch {
+    order: 1;
+    flex-basis: 100%;
+  }
+  .operation-menu .catalogue-switch button {
+    flex: 1;
+  }
+}
+.starting-point + .example-pair {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--color-line);
+}
