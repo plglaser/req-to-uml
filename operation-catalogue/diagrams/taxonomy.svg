@@ -18,14 +18,14 @@
     <path stroke-linejoin="round" d="M294 649 H327 V687 H360" stroke="#A5B6C7" />
     <path stroke-linejoin="round" d="M702 687 H736 V662 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M702 687 H736 V713 H770" stroke="#D47D67" />
-    <path stroke-linejoin="round" d="M294 649 H327 V786 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 786 H736 V786 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M294 649 H327 V884 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 884 H736 V859 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M702 884 H736 V910 H770" stroke="#D47D67" />
-    <path stroke-linejoin="round" d="M294 649 H327 V1008 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 1008 H736 V983 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M702 1008 H736 V1034 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 649 H327 V811 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 811 H736 V786 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 811 H736 V837 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 649 H327 V935 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 935 H736 V910 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 935 H736 V961 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 649 H327 V1034 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 1034 H736 V1034 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M294 649 H327 V1107 H360" stroke="#A5B6C7" />
     <path stroke-linejoin="round" d="M702 1107 H736 V1107 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M46 44 H19 V2019 H46" stroke="#A5B6C7" />
@@ -56,14 +56,14 @@
     <path stroke-linejoin="round" d="M294 2019 H327 V2243 H360" stroke="#A5B6C7" />
     <path stroke-linejoin="round" d="M702 2243 H736 V2218 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M702 2243 H736 V2269 H770" stroke="#D47D67" />
-    <path stroke-linejoin="round" d="M294 2019 H327 V2342 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 2342 H736 V2342 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M294 2019 H327 V2440 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 2440 H736 V2415 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M702 2440 H736 V2466 H770" stroke="#D47D67" />
-    <path stroke-linejoin="round" d="M294 2019 H327 V2564 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 2564 H736 V2539 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M702 2564 H736 V2590 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 2019 H327 V2367 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 2367 H736 V2342 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 2367 H736 V2393 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 2019 H327 V2491 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 2491 H736 V2466 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 2491 H736 V2517 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 2019 H327 V2590 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 2590 H736 V2590 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M294 2019 H327 V2688 H360" stroke="#A5B6C7" />
     <path stroke-linejoin="round" d="M702 2688 H736 V2663 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M702 2688 H736 V2714 H770" stroke="#D47D67" />
@@ -97,14 +97,14 @@
     <path stroke-linejoin="round" d="M294 3699 H327 V3923 H360" stroke="#A5B6C7" />
     <path stroke-linejoin="round" d="M702 3923 H736 V3898 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M702 3923 H736 V3949 H770" stroke="#D47D67" />
-    <path stroke-linejoin="round" d="M294 3699 H327 V4022 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 4022 H736 V4022 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M294 3699 H327 V4120 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 4120 H736 V4095 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M702 4120 H736 V4146 H770" stroke="#D47D67" />
-    <path stroke-linejoin="round" d="M294 3699 H327 V4244 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 4244 H736 V4219 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M702 4244 H736 V4270 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 3699 H327 V4047 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 4047 H736 V4022 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 4047 H736 V4073 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 3699 H327 V4171 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 4171 H736 V4146 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 4171 H736 V4197 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 3699 H327 V4270 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 4270 H736 V4270 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M294 3699 H327 V4368 H360" stroke="#A5B6C7" />
     <path stroke-linejoin="round" d="M702 4368 H736 V4343 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M702 4368 H736 V4394 H770" stroke="#D47D67" />
@@ -395,54 +395,54 @@
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="718.1" fill="#A63824">Invalid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="718.44" fill="#162F46">Names a different kind of link</text>
-  <g id="REN-SET">
-    <title>Rename a named generalization set.</title>
-    <rect stroke-width="1.5" x="360" y="750" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  <g id="REN-ENUM">
+    <title>Rename the enumeration and update its type references.</title>
+    <rect stroke-width="1.5" x="360" y="775" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="775.42" fill="#50677E">REN-SET</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="803.78" fill="#162F46">Rename generalization set</text>
-  <g id="REN-SET-V01">
-    <title>REN-SET-V01   /   Each account is either a savings account or a checking account, never both.  The set still covers both types and excludes overlap.</title>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="800.42" fill="#50677E">REN-ENUM</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="828.78" fill="#162F46">Rename enumeration</text>
+  <g id="REN-ENUM-V01">
+    <title>REN-ENUM-V01   /   Each film has a genre.  The type still classifies films.</title>
     <rect stroke-width="1.5" x="770" y="765" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="791.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="791.44" fill="#162F46">Preserves the classification rules</text>
-  <g id="REN-ENUM">
-    <title>Rename the enumeration and update its type references.</title>
-    <rect stroke-width="1.5" x="360" y="848" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
-  </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="873.42" fill="#50677E">REN-ENUM</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="901.78" fill="#162F46">Rename enumeration</text>
-  <g id="REN-ENUM-V01">
-    <title>REN-ENUM-V01   /   Each film has a genre.  The type still classifies films.</title>
-    <rect stroke-width="1.5" x="770" y="838" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
-  </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="864.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="864.44" fill="#162F46">Names the same value domain</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="791.44" fill="#162F46">Names the same value domain</text>
   <g id="REN-ENUM-I01">
     <title>REN-ENUM-I01   /   Each film has a genre.  What a viewer likes is a different fact from the genre of a film.</title>
-    <rect stroke-width="1.5" x="770" y="889" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+    <rect stroke-width="1.5" x="770" y="816" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="915.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="915.44" fill="#162F46">Names a different value domain</text>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="842.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="842.44" fill="#162F46">Names a different value domain</text>
   <g id="REN-LIT">
     <title>Rename one literal and update references within its domain.</title>
-    <rect stroke-width="1.5" x="360" y="972" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+    <rect stroke-width="1.5" x="360" y="899" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="997.42" fill="#50677E">REN-LIT</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1025.78" fill="#162F46">Rename literal</text>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="924.42" fill="#50677E">REN-LIT</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="952.78" fill="#162F46">Rename literal</text>
   <g id="REN-LIT-V01">
     <title>REN-LIT-V01   /   Horror must be available as a film genre.  Both names refer to the same category.</title>
-    <rect stroke-width="1.5" x="770" y="962" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+    <rect stroke-width="1.5" x="770" y="889" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="988.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="988.44" fill="#162F46">Names the same value</text>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="915.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="915.44" fill="#162F46">Names the same value</text>
   <g id="REN-LIT-I01">
     <title>REN-LIT-I01   /   Horror must be available as a film genre.  Horror can no longer be selected.</title>
-    <rect stroke-width="1.5" x="770" y="1013" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+    <rect stroke-width="1.5" x="770" y="940" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1039.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1039.44" fill="#162F46">Names a different value</text>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="966.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="966.44" fill="#162F46">Names a different value</text>
+  <g id="REN-SET">
+    <title>Rename a named generalization set.</title>
+    <rect stroke-width="1.5" x="360" y="998" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1023.42" fill="#50677E">REN-SET (extended)</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1051.78" fill="#162F46">Rename generalization set</text>
+  <g id="REN-SET-V01">
+    <title>REN-SET-V01   /   Each account is either a savings account or a checking account, never both.  The set still covers both types and excludes overlap.</title>
+    <rect stroke-width="1.5" x="770" y="1013" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1039.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1039.44" fill="#162F46">Preserves the classification rules</text>
   <g id="REN-INV">
     <title>Rename a named invariant without editing its predicate.</title>
     <rect stroke-width="1.5" x="360" y="1071" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
@@ -467,13 +467,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1240.42" fill="#50677E">ADD-CLS</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1268.78" fill="#162F46">Add class</text>
   <g id="ADD-CLS-V01">
-    <title>ADD-CLS-V01   /   The billing system may store receipts but must never represent biometric profiles.  Receipts are permitted and no invoice is required to have one.</title>
+    <title>ADD-CLS-V01   /   The billing schema must include invoices and must exclude biometric profiles. The designer may include receipts.  Receipts are permitted and no invoice is required to have one.</title>
     <rect stroke-width="1.5" x="770" y="1205" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1231.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1231.44" fill="#162F46">Introduces an optional concept</text>
   <g id="ADD-CLS-I01">
-    <title>ADD-CLS-I01   /   The billing system may store receipts but must never represent biometric profiles.  Even an unused profile class violates the explicit ban.</title>
+    <title>ADD-CLS-I01   /   The billing schema must include invoices and must exclude biometric profiles. The designer may include receipts.  Even an unused profile class violates the explicit ban.</title>
     <rect stroke-width="1.5" x="770" y="1256" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1282.1" fill="#A63824">Invalid</text>
@@ -485,13 +485,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1364.42" fill="#50677E">ADD-ATTR</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1392.78" fill="#162F46">Add attribute</text>
   <g id="ADD-ATTR-V01">
-    <title>ADD-ATTR-V01   /   Customers can register with just a first and last name. A middle name is optional. The bank must never store birth dates.  A customer can still register without a middle name.</title>
+    <title>ADD-ATTR-V01   /   Registration requires only a first and last name. The bank allows designers to include a middle name field and forbids collecting dates of birth.  A customer can still register without a middle name.</title>
     <rect stroke-width="1.5" x="770" y="1329" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1355.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1355.44" fill="#162F46">Records optional information</text>
   <g id="ADD-ATTR-I01">
-    <title>ADD-ATTR-I01   /   Customers can register with just a first and last name. A middle name is optional. The bank must never store birth dates.  The new field stores prohibited information.</title>
+    <title>ADD-ATTR-I01   /   Registration requires only a first and last name. The bank allows designers to include a middle name field and forbids collecting dates of birth.  Even an optional field allows the bank to record a prohibited birth date.</title>
     <rect stroke-width="1.5" x="770" y="1380" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1406.1" fill="#A63824">Invalid</text>
@@ -503,23 +503,23 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1488.42" fill="#50677E">ADD-ASSOC</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1516.78" fill="#162F46">Add association</text>
   <g id="ADD-ASSOC-V01">
-    <title>ADD-ASSOC-V01   /   Students can study alone. If the school records mentoring, each student may have at most one mentor.  Zero mentors is permitted.</title>
+    <title>ADD-ASSOC-V01   /   The student directory must never record which students rated which courses. The designer may include course bookmarks.  A bookmark reveals no rating history.</title>
     <rect stroke-width="1.5" x="770" y="1453" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1479.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1479.44" fill="#162F46">Keeps participation optional</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1479.44" fill="#162F46">Introduces a permitted relationship</text>
   <g id="ADD-ASSOC-I01">
-    <title>ADD-ASSOC-I01   /   Students can study alone. If the school records mentoring, each student may have at most one mentor.  A student who studies alone cannot be represented.</title>
+    <title>ADD-ASSOC-I01   /   The student directory must never record which students rated which courses. The designer may include course bookmarks.  A single link identifies a student who rated a particular course.</title>
     <rect stroke-width="1.5" x="770" y="1504" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1530.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1530.44" fill="#162F46">Makes optional participation mandatory</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1530.44" fill="#162F46">Introduces a relationship that violates a requirement</text>
   <g id="ADD-NAME">
     <title>Name a previously unnamed association.</title>
     <rect stroke-width="1.5" x="360" y="1587" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1612.42" fill="#50677E">ADD-NAME</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1640.78" fill="#162F46">Name an association</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1640.78" fill="#162F46">Add association name</text>
   <g id="ADD-NAME-V01">
     <title>ADD-NAME-V01   /   Each account has exactly one customer as its owner. The Customer–Account link records ownership.  The label states what the existing ownership link means.</title>
     <rect stroke-width="1.5" x="770" y="1577" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
@@ -537,7 +537,7 @@
     <rect stroke-width="1.5" x="360" y="1711" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1736.42" fill="#50677E">ADD-ROLE</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1764.78" fill="#162F46">Name an association end</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1764.78" fill="#162F46">Add role name</text>
   <g id="ADD-ROLE-V01">
     <title>ADD-ROLE-V01   /   Everyone linked to a company by employment must be an employee of that company.  The role identifies a person who works for the company.</title>
     <rect stroke-width="1.5" x="770" y="1701" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
@@ -557,17 +557,17 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1860.42" fill="#50677E">ADD-ACL</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1888.78" fill="#162F46">Add association class</text>
   <g id="ADD-ACL-V01">
-    <title>ADD-ACL-V01   /   A school may let students bookmark courses. A student must be able to enroll without any bookmarks.  The minimum of zero lets a student enroll without bookmarking a course.</title>
+    <title>ADD-ACL-V01   /   A school can choose whether to track course completions. If it does, every completion must record its date.  Each completed student–course pair has a date.</title>
     <rect stroke-width="1.5" x="770" y="1825" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1851.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1851.44" fill="#162F46">Keeps participation optional</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1851.44" fill="#162F46">Records the required link information</text>
   <g id="ADD-ACL-I01">
-    <title>ADD-ACL-I01   /   A school may let students bookmark courses. A student must be able to enroll without any bookmarks.  A new student with no bookmarks is excluded.</title>
+    <title>ADD-ACL-I01   /   A school can choose whether to track course completions. If it does, every completion must record its date.  A completion with only the comment “passed” leaves its date unknown.</title>
     <rect stroke-width="1.5" x="770" y="1876" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1902.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1902.44" fill="#162F46">Makes optional participation mandatory</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1902.44" fill="#162F46">Omits required link information</text>
   <g id="ADD-GEN">
     <title>Make one class a subtype of another so that it inherits the parent’s features.</title>
     <rect stroke-width="1.5" x="360" y="1959" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
@@ -575,101 +575,101 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1984.42" fill="#50677E">ADD-GEN</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2012.78" fill="#162F46">Add generalization</text>
   <g id="ADD-GEN-V01">
-    <title>ADD-GEN-V01   /   Every student is a person. Employment is optional.  The new direct path repeats an existing inheritance fact.</title>
+    <title>ADD-GEN-V01   /   Every student is a person. Students must be able to study without being employed.  The new direct path repeats an existing inheritance fact.</title>
     <rect stroke-width="1.5" x="770" y="1949" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1975.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1975.44" fill="#162F46">Restates an inherited subtype relationship</text>
   <g id="ADD-GEN-I01">
-    <title>ADD-GEN-I01   /   Every student is a person. Employment is optional.  An unemployed student would now count as an employee.</title>
+    <title>ADD-GEN-I01   /   Every student is a person. Students must be able to study without being employed.  An unemployed student would now count as an employee.</title>
     <rect stroke-width="1.5" x="770" y="2000" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2026.1" fill="#A63824">Invalid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2026.44" fill="#162F46">Asserts a false subtype relationship</text>
-  <g id="ADD-MEMBER">
-    <title>Include a generalization in an existing set.</title>
+  <g id="ADD-ENUM">
+    <title>Declare a new enumeration.</title>
     <rect stroke-width="1.5" x="360" y="2083" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="2108.42" fill="#50677E">ADD-MEMBER</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2136.78" fill="#162F46">Add generalization to set</text>
-  <g id="ADD-MEMBER-V01">
-    <title>ADD-MEMBER-V01   /   A tutor may also be a student.  The set still permits both roles.</title>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="2108.42" fill="#50677E">ADD-ENUM</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2136.78" fill="#162F46">Add enumeration</text>
+  <g id="ADD-ENUM-V01">
+    <title>ADD-ENUM-V01   /   A data exchange accepts new enumeration declarations only when every literal is an approved export format (PDF, CSV or XML).  The new type lists permitted formats.</title>
     <rect stroke-width="1.5" x="770" y="2073" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2099.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2099.44" fill="#162F46">Allows the new subtype to overlap</text>
-  <g id="ADD-MEMBER-I01">
-    <title>ADD-MEMBER-I01   /   A tutor may also be a student.  Tutors can no longer enroll as students.</title>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2099.44" fill="#162F46">Introduces a permitted value domain</text>
+  <g id="ADD-ENUM-I01">
+    <title>ADD-ENUM-I01   /   A data exchange accepts new enumeration declarations only when every literal is an approved export format (PDF, CSV or XML).  DOCX is outside the approved formats, even in a newly declared enumeration.</title>
     <rect stroke-width="1.5" x="770" y="2124" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2150.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2150.44" fill="#162F46">Forbids a permitted subtype overlap</text>
-  <g id="ADD-SET">
-    <title>Group existing generalizations sharing a general classifier.</title>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2150.44" fill="#162F46">Introduces a forbidden value domain</text>
+  <g id="ADD-LIT">
+    <title>Introduce a distinct literal in an enumeration.</title>
     <rect stroke-width="1.5" x="360" y="2207" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="2232.42" fill="#50677E">ADD-SET</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2260.78" fill="#162F46">Add generalization set</text>
-  <g id="ADD-SET-V01">
-    <title>ADD-SET-V01   /   A person may study and work at the same time, or do neither.  The set allows both roles and also allows neither.</title>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="2232.42" fill="#50677E">ADD-LIT</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2260.78" fill="#162F46">Add literal</text>
+  <g id="ADD-LIT-V01">
+    <title>ADD-LIT-V01   /   The system may support more genres, but a review is either open or closed.  The genre list is open to additional choices.</title>
     <rect stroke-width="1.5" x="770" y="2197" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2223.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2223.44" fill="#162F46">Allows membership in both subtypes or neither</text>
-  <g id="ADD-SET-I01">
-    <title>ADD-SET-I01   /   A person may study and work at the same time, or do neither.  A working student cannot hold both roles.</title>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2223.44" fill="#162F46">Extends an open value domain</text>
+  <g id="ADD-LIT-I01">
+    <title>ADD-LIT-I01   /   The system may support more genres, but a review is either open or closed.  Pending introduces a third state where exactly two are allowed.</title>
     <rect stroke-width="1.5" x="770" y="2248" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2274.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2274.44" fill="#162F46">Forbids a permitted subtype overlap</text>
-  <g id="ADD-SET-NAME">
-    <title>Name a previously unnamed set.</title>
-    <rect stroke-width="1.5" x="360" y="2306" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2274.44" fill="#162F46">Extends a closed value domain</text>
+  <g id="ADD-MEMBER">
+    <title>Include a generalization in an existing set.</title>
+    <rect stroke-width="1.5" x="360" y="2331" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="2331.42" fill="#50677E">ADD-SET-NAME</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2359.78" fill="#162F46">Add set name</text>
-  <g id="ADD-SET-NAME-V01">
-    <title>ADD-SET-NAME-V01   /   Every account is either savings or checking, never both.  Only the name changes. The set still requires exactly one account type.</title>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="2356.42" fill="#50677E">ADD-MEMBER (extended)</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2384.78" fill="#162F46">Add generalization to set</text>
+  <g id="ADD-MEMBER-V01">
+    <title>ADD-MEMBER-V01   /   A tutor may also be a student.  The set still permits both roles.</title>
     <rect stroke-width="1.5" x="770" y="2321" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2347.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2347.44" fill="#162F46">Preserves the classification rules</text>
-  <g id="ADD-ENUM">
-    <title>Declare a new enumeration.</title>
-    <rect stroke-width="1.5" x="360" y="2404" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2347.44" fill="#162F46">Allows the new subtype to overlap</text>
+  <g id="ADD-MEMBER-I01">
+    <title>ADD-MEMBER-I01   /   A tutor may also be a student.  Tutors can no longer enroll as students.</title>
+    <rect stroke-width="1.5" x="770" y="2372" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="2429.42" fill="#50677E">ADD-ENUM</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2457.78" fill="#162F46">Add enumeration</text>
-  <g id="ADD-ENUM-V01">
-    <title>ADD-ENUM-V01   /   A reporting schema may define print formats. It must never define risk classifications.  The new type lists permitted formats.</title>
-    <rect stroke-width="1.5" x="770" y="2394" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2398.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2398.44" fill="#162F46">Forbids a permitted subtype overlap</text>
+  <g id="ADD-SET">
+    <title>Group existing generalizations sharing a general classifier.</title>
+    <rect stroke-width="1.5" x="360" y="2455" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2420.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2420.44" fill="#162F46">Introduces a permitted value domain</text>
-  <g id="ADD-ENUM-I01">
-    <title>ADD-ENUM-I01   /   A reporting schema may define print formats. It must never define risk classifications.  The schema now defines a prohibited classification.</title>
-    <rect stroke-width="1.5" x="770" y="2445" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="2480.42" fill="#50677E">ADD-SET (extended)</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2508.78" fill="#162F46">Add generalization set</text>
+  <g id="ADD-SET-V01">
+    <title>ADD-SET-V01   /   A person may study and work at the same time, or do neither.  The set allows both roles and also allows neither.</title>
+    <rect stroke-width="1.5" x="770" y="2445" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2471.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2471.44" fill="#162F46">Introduces a forbidden value domain</text>
-  <g id="ADD-LIT">
-    <title>Introduce a distinct literal in an enumeration.</title>
-    <rect stroke-width="1.5" x="360" y="2528" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2471.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2471.44" fill="#162F46">Allows membership in both subtypes or neither</text>
+  <g id="ADD-SET-I01">
+    <title>ADD-SET-I01   /   A person may study and work at the same time, or do neither.  A working student cannot hold both roles.</title>
+    <rect stroke-width="1.5" x="770" y="2496" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="2553.42" fill="#50677E">ADD-LIT</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2581.78" fill="#162F46">Add literal</text>
-  <g id="ADD-LIT-V01">
-    <title>ADD-LIT-V01   /   The system may support more genres, but a review is either open or closed.  The genre list is open to additional choices.</title>
-    <rect stroke-width="1.5" x="770" y="2518" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2522.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2522.44" fill="#162F46">Forbids a permitted subtype overlap</text>
+  <g id="ADD-SET-NAME">
+    <title>Name a previously unnamed set.</title>
+    <rect stroke-width="1.5" x="360" y="2554" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2544.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2544.44" fill="#162F46">Extends an open value domain</text>
-  <g id="ADD-LIT-I01">
-    <title>ADD-LIT-I01   /   The system may support more genres, but a review is either open or closed.  Pending introduces a third state where exactly two are allowed.</title>
-    <rect stroke-width="1.5" x="770" y="2569" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="2579.42" fill="#50677E">ADD-SET-NAME (extended)</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2607.78" fill="#162F46">Add set name</text>
+  <g id="ADD-SET-NAME-V01">
+    <title>ADD-SET-NAME-V01   /   Every account is either savings or checking, never both.  Only the name changes. The set still requires exactly one account type.</title>
+    <rect stroke-width="1.5" x="770" y="2569" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2595.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2595.44" fill="#162F46">Extends a closed value domain</text>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2595.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2595.44" fill="#162F46">Preserves the classification rules</text>
   <g id="ADD-INV">
     <title>State a predicate over a specified context.</title>
     <rect stroke-width="1.5" x="360" y="2652" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
@@ -712,13 +712,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="2920.42" fill="#50677E">DEL-CLS</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="2948.78" fill="#162F46">Delete class</text>
   <g id="DEL-CLS-V01">
-    <title>DEL-CLS-V01   /   Each account must have an owner. Draft reports are optional.  Removing the unused draft leaves ownership intact.</title>
+    <title>DEL-CLS-V01   /   Record every account and its single customer owner. The bank does not require draft reporting.  Removing the unused draft leaves ownership intact.</title>
     <rect stroke-width="1.5" x="770" y="2885" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2911.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2911.44" fill="#162F46">Removes an optional concept</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="2911.44" fill="#162F46">Removes an extra concept</text>
   <g id="DEL-CLS-I01">
-    <title>DEL-CLS-I01   /   Each account must have an owner. Draft reports are optional.  The bank can no longer represent an account or its owner.</title>
+    <title>DEL-CLS-I01   /   Record every account and its single customer owner. The bank does not require draft reporting.  The bank can no longer represent an account or its owner.</title>
     <rect stroke-width="1.5" x="770" y="2936" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="2962.1" fill="#A63824">Invalid</text>
@@ -730,13 +730,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="3044.42" fill="#50677E">DEL-ATTR</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="3072.78" fill="#162F46">Delete attribute</text>
   <g id="DEL-ATTR-V01">
-    <title>DEL-ATTR-V01   /   Store the exact current balance. A rounded display string is optional.  The display string can be generated from the balance.</title>
+    <title>DEL-ATTR-V01   /   Every customer must have a first and last name. The designer may omit email support.  Both required names remain available.</title>
     <rect stroke-width="1.5" x="770" y="3009" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3035.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3035.44" fill="#162F46">Removes a derivable value</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3035.44" fill="#162F46">Removes extra information</text>
   <g id="DEL-ATTR-I01">
-    <title>DEL-ATTR-I01   /   Store the exact current balance. A rounded display string is optional.  A rounded display string cannot recover the exact current balance.</title>
+    <title>DEL-ATTR-I01   /   Every customer must have a first and last name. The designer may omit email support.  An email address cannot establish the customer’s last name.</title>
     <rect stroke-width="1.5" x="770" y="3060" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3086.1" fill="#A63824">Invalid</text>
@@ -748,23 +748,23 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="3168.42" fill="#50677E">DEL-ASSOC</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="3196.78" fill="#162F46">Delete association</text>
   <g id="DEL-ASSOC-V01">
-    <title>DEL-ASSOC-V01   /   Each student belongs to one class. The student’s school must be the school of that class.  Following the class still identifies the school.</title>
+    <title>DEL-ASSOC-V01   /   Record each student’s single school. The designer may omit the list of schools the student follows.  The attendance link still identifies exactly one school.</title>
     <rect stroke-width="1.5" x="770" y="3133" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3159.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3159.44" fill="#162F46">Preserves the link through another path</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3159.44" fill="#162F46">Removes an extra relationship</text>
   <g id="DEL-ASSOC-I01">
-    <title>DEL-ASSOC-I01   /   Each student belongs to one class. The student’s school must be the school of that class.  Knowing the school does not identify the student’s class.</title>
+    <title>DEL-ASSOC-I01   /   Record each student’s single school. The designer may omit the list of schools the student follows.  Following a school gives no evidence that the student attends it.</title>
     <rect stroke-width="1.5" x="770" y="3184" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3210.1" fill="#A63824">Invalid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3210.44" fill="#162F46">Loses a required relationship</text>
   <g id="DEL-NAME">
-    <title>Clear the name while retaining the association.</title>
+    <title>Delete the name while retaining the association.</title>
     <rect stroke-width="1.5" x="360" y="3267" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="3292.42" fill="#50677E">DEL-NAME</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="3320.78" fill="#162F46">Clear association name</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="3320.78" fill="#162F46">Delete association name</text>
   <g id="DEL-NAME-V01">
     <title>DEL-NAME-V01   /   Each flight has one departure airport and one arrival airport. The other link identifies arrival when departure is known.  The role identifies which airport the flight leaves.</title>
     <rect stroke-width="1.5" x="770" y="3257" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
@@ -778,11 +778,11 @@
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3334.1" fill="#A63824">Invalid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3334.44" fill="#162F46">Makes parallel relationships indistinguishable</text>
   <g id="DEL-ROLE">
-    <title>Clear the role name while retaining the end.</title>
+    <title>Delete the role name while retaining the end.</title>
     <rect stroke-width="1.5" x="360" y="3391" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="3416.42" fill="#50677E">DEL-ROLE</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="3444.78" fill="#162F46">Clear role name</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="3444.78" fill="#162F46">Delete role name</text>
   <g id="DEL-ROLE-V01">
     <title>DEL-ROLE-V01   /   A family record distinguishes a parent from a child.  Read isParentOf in the direction of the triangle. The first person is still the parent.</title>
     <rect stroke-width="1.5" x="770" y="3381" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
@@ -802,13 +802,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="3540.42" fill="#50677E">DEL-ACL</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="3568.78" fill="#162F46">Delete association class</text>
   <g id="DEL-ACL-V01">
-    <title>DEL-ACL-V01   /   Each teaching assignment records hours. Teachers may also bookmark schools.  The assignment and its hours remain available.</title>
+    <title>DEL-ACL-V01   /   Record the hours for each teacher–school assignment. The school leaves bookmark support to the designer.  The assignment and its hours remain available.</title>
     <rect stroke-width="1.5" x="770" y="3505" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3531.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3531.44" fill="#162F46">Removes an optional relationship</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3531.44" fill="#162F46">Removes an extra relationship</text>
   <g id="DEL-ACL-I01">
-    <title>DEL-ACL-I01   /   Each teaching assignment records hours. Teachers may also bookmark schools.  There is no longer a place for hours per teacher and school.</title>
+    <title>DEL-ACL-I01   /   Record the hours for each teacher–school assignment. The school leaves bookmark support to the designer.  There is no longer a place for hours per teacher and school.</title>
     <rect stroke-width="1.5" x="770" y="3556" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3582.1" fill="#A63824">Invalid</text>
@@ -831,90 +831,90 @@
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3706.1" fill="#A63824">Invalid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3706.44" fill="#162F46">Loses required inheritance</text>
-  <g id="DEL-MEMBER">
-    <title>Exclude a generalization from a set but retain the edge.</title>
+  <g id="DEL-ENUM">
+    <title>Remove an enumeration and account for all typed uses.</title>
     <rect stroke-width="1.5" x="360" y="3763" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="3788.42" fill="#50677E">DEL-MEMBER</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="3816.78" fill="#162F46">Remove generalization from set</text>
-  <g id="DEL-MEMBER-V01">
-    <title>DEL-MEMBER-V01   /   A savings account cannot also be a checking account.  The separate rule still prevents overlap.</title>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="3788.42" fill="#50677E">DEL-ENUM</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="3816.78" fill="#162F46">Delete enumeration</text>
+  <g id="DEL-ENUM-V01">
+    <title>DEL-ENUM-V01   /   An exchange must publish its supported currency codes. The exchange leaves the choice of whether to publish print formats to the designer.  No currency information is lost.</title>
     <rect stroke-width="1.5" x="770" y="3753" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3779.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3779.44" fill="#162F46">Keeps mutually exclusive subtypes disjoint</text>
-  <g id="DEL-MEMBER-I01">
-    <title>DEL-MEMBER-I01   /   A savings account cannot also be a checking account.  Savings is no longer subject to the exclusion.</title>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3779.44" fill="#162F46">Removes an optional value domain</text>
+  <g id="DEL-ENUM-I01">
+    <title>DEL-ENUM-I01   /   An exchange must publish its supported currency codes. The exchange leaves the choice of whether to publish print formats to the designer.  The exchange no longer publishes a currency domain.</title>
     <rect stroke-width="1.5" x="770" y="3804" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3830.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3830.44" fill="#162F46">Allows a forbidden subtype overlap</text>
-  <g id="DEL-SET">
-    <title>Dissolve a set while retaining its subtype edges.</title>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3830.44" fill="#162F46">Removes a required value domain</text>
+  <g id="DEL-LIT">
+    <title>Remove one literal from the domain.</title>
     <rect stroke-width="1.5" x="360" y="3887" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="3912.42" fill="#50677E">DEL-SET</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="3940.78" fill="#162F46">Delete generalization set</text>
-  <g id="DEL-SET-V01">
-    <title>DEL-SET-V01   /   An account cannot be both savings and checking.  The rule still excludes dual membership.</title>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="3912.42" fill="#50677E">DEL-LIT</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="3940.78" fill="#162F46">Delete literal</text>
+  <g id="DEL-LIT-V01">
+    <title>DEL-LIT-V01   /   The genre list must include Horror. The designer chooses which additional genres to include.  Only an optional choice disappears.</title>
     <rect stroke-width="1.5" x="770" y="3877" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3903.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3903.44" fill="#162F46">Keeps mutually exclusive subtypes disjoint</text>
-  <g id="DEL-SET-I01">
-    <title>DEL-SET-I01   /   An account cannot be both savings and checking.  Both types can now apply to a single account.</title>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3903.44" fill="#162F46">Removes an optional value</text>
+  <g id="DEL-LIT-I01">
+    <title>DEL-LIT-I01   /   The genre list must include Horror. The designer chooses which additional genres to include.  A horror film can no longer be classified correctly.</title>
     <rect stroke-width="1.5" x="770" y="3928" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="3954.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3954.44" fill="#162F46">Allows a forbidden subtype overlap</text>
-  <g id="DEL-SET-NAME">
-    <title>Clear the name while retaining the set.</title>
-    <rect stroke-width="1.5" x="360" y="3986" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="3954.44" fill="#162F46">Removes a required value</text>
+  <g id="DEL-MEMBER">
+    <title>Exclude a generalization from a set but retain the edge.</title>
+    <rect stroke-width="1.5" x="360" y="4011" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="4011.42" fill="#50677E">DEL-SET-NAME</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="4039.78" fill="#162F46">Delete set name</text>
-  <g id="DEL-SET-NAME-V01">
-    <title>DEL-SET-NAME-V01   /   Every account is either savings or checking, never both.  Only the name changes. The set still requires exactly one account type.</title>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="4036.42" fill="#50677E">DEL-MEMBER (extended)</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="4064.78" fill="#162F46">Remove generalization from set</text>
+  <g id="DEL-MEMBER-V01">
+    <title>DEL-MEMBER-V01   /   A savings account cannot also be a checking account.  The separate rule still prevents overlap.</title>
     <rect stroke-width="1.5" x="770" y="4001" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="4027.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="4027.44" fill="#162F46">Preserves the classification rules</text>
-  <g id="DEL-ENUM">
-    <title>Remove an enumeration and account for all typed uses.</title>
-    <rect stroke-width="1.5" x="360" y="4084" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="4027.44" fill="#162F46">Keeps mutually exclusive subtypes disjoint</text>
+  <g id="DEL-MEMBER-I01">
+    <title>DEL-MEMBER-I01   /   A savings account cannot also be a checking account.  Savings is no longer subject to the exclusion.</title>
+    <rect stroke-width="1.5" x="770" y="4052" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="4109.42" fill="#50677E">DEL-ENUM</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="4137.78" fill="#162F46">Delete enumeration</text>
-  <g id="DEL-ENUM-V01">
-    <title>DEL-ENUM-V01   /   An exchange must publish its supported currency codes. Print formats are optional.  No currency information is lost.</title>
-    <rect stroke-width="1.5" x="770" y="4074" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="4078.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="4078.44" fill="#162F46">Allows a forbidden subtype overlap</text>
+  <g id="DEL-SET">
+    <title>Dissolve a set while retaining its subtype edges.</title>
+    <rect stroke-width="1.5" x="360" y="4135" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="4100.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="4100.44" fill="#162F46">Removes an optional value domain</text>
-  <g id="DEL-ENUM-I01">
-    <title>DEL-ENUM-I01   /   An exchange must publish its supported currency codes. Print formats are optional.  The exchange no longer publishes a currency domain.</title>
-    <rect stroke-width="1.5" x="770" y="4125" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="4160.42" fill="#50677E">DEL-SET (extended)</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="4188.78" fill="#162F46">Delete generalization set</text>
+  <g id="DEL-SET-V01">
+    <title>DEL-SET-V01   /   An account cannot be both savings and checking.  The rule still excludes dual membership.</title>
+    <rect stroke-width="1.5" x="770" y="4125" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="4151.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="4151.44" fill="#162F46">Removes a required value domain</text>
-  <g id="DEL-LIT">
-    <title>Remove one literal from the domain.</title>
-    <rect stroke-width="1.5" x="360" y="4208" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="4151.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="4151.44" fill="#162F46">Keeps mutually exclusive subtypes disjoint</text>
+  <g id="DEL-SET-I01">
+    <title>DEL-SET-I01   /   An account cannot be both savings and checking.  Both types can now apply to a single account.</title>
+    <rect stroke-width="1.5" x="770" y="4176" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="4233.42" fill="#50677E">DEL-LIT</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="4261.78" fill="#162F46">Delete literal</text>
-  <g id="DEL-LIT-V01">
-    <title>DEL-LIT-V01   /   Horror must be available. Documentary is optional.  Only an optional choice disappears.</title>
-    <rect stroke-width="1.5" x="770" y="4198" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="4202.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="4202.44" fill="#162F46">Allows a forbidden subtype overlap</text>
+  <g id="DEL-SET-NAME">
+    <title>Clear the name while retaining the set.</title>
+    <rect stroke-width="1.5" x="360" y="4234" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="4224.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="4224.44" fill="#162F46">Removes an optional value</text>
-  <g id="DEL-LIT-I01">
-    <title>DEL-LIT-I01   /   Horror must be available. Documentary is optional.  A horror film can no longer be classified correctly.</title>
-    <rect stroke-width="1.5" x="770" y="4249" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="4259.42" fill="#50677E">DEL-SET-NAME (extended)</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="4287.78" fill="#162F46">Delete set name</text>
+  <g id="DEL-SET-NAME-V01">
+    <title>DEL-SET-NAME-V01   /   Every account is either savings or checking, never both.  Only the name changes. The set still requires exactly one account type.</title>
+    <rect stroke-width="1.5" x="770" y="4249" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="4275.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="4275.44" fill="#162F46">Removes a required value</text>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="4275.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="4275.44" fill="#162F46">Preserves the classification rules</text>
   <g id="DEL-INV">
     <title>Remove an invariant from its context.</title>
     <rect stroke-width="1.5" x="360" y="4332" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
@@ -975,13 +975,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="4724.42" fill="#50677E">MOV-LIT</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="4752.78" fill="#162F46">Move literal</text>
   <g id="MOV-LIT-V01">
-    <title>MOV-LIT-V01   /   A traffic signal must support red. Amber is optional.  Red remains available to traffic signals.</title>
+    <title>MOV-LIT-V01   /   A traffic signal must support red. The designer may omit support for amber.  Red remains available to traffic signals.</title>
     <rect stroke-width="1.5" x="770" y="4689" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="4715.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="4715.44" fill="#162F46">Transfers an optional value</text>
   <g id="MOV-LIT-I01">
-    <title>MOV-LIT-I01   /   A traffic signal must support red. Amber is optional.  A warning may be red but a traffic signal no longer can.</title>
+    <title>MOV-LIT-I01   /   A traffic signal must support red. The designer may omit support for amber.  A warning may be red but a traffic signal no longer can.</title>
     <rect stroke-width="1.5" x="770" y="4740" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="4766.1" fill="#A63824">Invalid</text>
@@ -1234,13 +1234,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="6566.42" fill="#50677E">NAV-DISABLE</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="6594.78" fill="#162F46">Disable navigation</text>
   <g id="NAV-DISABLE-V01">
-    <title>NAV-DISABLE-V01   /   Staff must be able to reach a passenger from a ticket. Reverse navigation is optional.  A ticket still leads to its passenger.</title>
+    <title>NAV-DISABLE-V01   /   Staff must be able to reach a passenger from a ticket. The designer may omit reverse navigation.  A ticket still leads to its passenger.</title>
     <rect stroke-width="1.5" x="770" y="6531" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="6557.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="6557.44" fill="#162F46">Removes an optional traversal</text>
   <g id="NAV-DISABLE-I01">
-    <title>NAV-DISABLE-I01   /   Staff must be able to reach a passenger from a ticket. Reverse navigation is optional.  Starting at a ticket no longer leads to its passenger.</title>
+    <title>NAV-DISABLE-I01   /   Staff must be able to reach a passenger from a ticket. The designer may omit reverse navigation.  Starting at a ticket no longer leads to its passenger.</title>
     <rect stroke-width="1.5" x="770" y="6582" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="6608.1" fill="#A63824">Invalid</text>
@@ -1308,7 +1308,7 @@
     <title>Change whether every instance of the parent must belong to at least one subtype in the set.</title>
     <rect stroke-width="1.5" x="360" y="7083" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="7108.42" fill="#50677E">GEN-COVER</text>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="7108.42" fill="#50677E">GEN-COVER (extended)</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="7136.78" fill="#162F46">Change set coverage</text>
   <g id="GEN-COVER-V01">
     <title>GEN-COVER-V01   /   Every account is savings or checking.  The rule still excludes accounts of neither type.</title>
@@ -1326,7 +1326,7 @@
     <title>Change whether an instance may belong to several subtypes in the same set.</title>
     <rect stroke-width="1.5" x="360" y="7207" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="7232.42" fill="#50677E">GEN-DISJOINT</text>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="7232.42" fill="#50677E">GEN-DISJOINT (extended)</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="7260.78" fill="#162F46">Change set disjointness</text>
   <g id="GEN-DISJOINT-V01">
     <title>GEN-DISJOINT-V01   /   An account cannot be both savings and checking.  The independent rule still prevents dual membership.</title>
@@ -1352,13 +1352,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="7402.42" fill="#50677E">ABS-ABSTRACT</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="7430.78" fill="#162F46">Make class abstract</text>
   <g id="ABS-ABSTRACT-V01">
-    <title>ABS-ABSTRACT-V01   /   Every account is either savings or checking. Both kinds must be available.  Every permitted account still has a concrete type.</title>
+    <title>ABS-ABSTRACT-V01   /   The bank must support both savings and checking accounts. It need not offer other accounts.  Savings and checking accounts both remain instantiable.</title>
     <rect stroke-width="1.5" x="770" y="7367" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="7393.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="7393.44" fill="#162F46">Keeps all required types instantiable</text>
   <g id="ABS-ABSTRACT-I01">
-    <title>ABS-ABSTRACT-I01   /   Every account is either savings or checking. Both kinds must be available.  Savings is abstract and has no subclasses. The bank cannot create a savings account.</title>
+    <title>ABS-ABSTRACT-I01   /   The bank must support both savings and checking accounts. It need not offer other accounts.  Savings is abstract and has no subclasses. The bank cannot create a savings account.</title>
     <rect stroke-width="1.5" x="770" y="7418" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="7444.1" fill="#A63824">Invalid</text>
@@ -1370,11 +1370,11 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="7526.42" fill="#50677E">ABS-CONCRETE</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="7554.78" fill="#162F46">Make class concrete</text>
   <g id="ABS-CONCRETE-V01">
-    <title>ABS-CONCRETE-V01   /   Every account must belong to one of the two declared account types.  The separate coverage rule still requires every account to have a subtype.</title>
+    <title>ABS-CONCRETE-V01   /   The bank must support savings and checking accounts and may also offer general accounts.  Both required account types remain available.</title>
     <rect stroke-width="1.5" x="770" y="7491" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="7517.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="7517.44" fill="#162F46">Keeps subtype membership mandatory</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="7517.44" fill="#162F46">Permits a general account</text>
   <g id="ABS-CONCRETE-I01">
     <title>ABS-CONCRETE-I01   /   Every account must belong to one of the two declared account types.  An account can now exist without either type.</title>
     <rect stroke-width="1.5" x="770" y="7542" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
@@ -1499,13 +1499,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="8459.42" fill="#50677E">INL-LINK</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="8487.78" fill="#162F46">Inline linking class</text>
   <g id="INL-LINK-V01">
-    <title>INL-LINK-V01   /   Record which schools each teacher works at. A teacher has at most one assignment per school.  Each assignment records just one teacher–school pair. The direct link preserves every pair.</title>
+    <title>INL-LINK-V01   /   Record which schools each teacher works at. Each teacher has at most one assignment in total.  Each assignment records just one teacher–school pair. The direct link preserves every pair.</title>
     <rect stroke-width="1.5" x="770" y="8424" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="8450.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="8450.44" fill="#162F46">Retains all required link information</text>
   <g id="INL-LINK-I01">
-    <title>INL-LINK-I01   /   Record which schools each teacher works at and their weekly hours at each school. A teacher has at most one assignment per school.  The direct link shows where a teacher works. It cannot distinguish 10 hours a week at a school from 20.</title>
+    <title>INL-LINK-I01   /   Record which schools each teacher works at and their weekly hours at each school. Each teacher has at most one assignment in total.  The direct link shows where a teacher works. It cannot distinguish 10 hours a week at a school from 20.</title>
     <rect stroke-width="1.5" x="770" y="8475" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="8501.1" fill="#A63824">Invalid</text>
@@ -1612,13 +1612,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="9249.42" fill="#50677E">SPL-ASSOC</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="9277.78" fill="#162F46">Split association</text>
   <g id="SPL-ASSOC-V01">
-    <title>SPL-ASSOC-V01   /   Each account is either savings or checking and has one owner. A customer may own at most five accounts in total.  The total still includes both types.</title>
+    <title>SPL-ASSOC-V01   /   Record which events each member attends. Members may attend any number of events, online or in person.  Combining the two lists recovers all attended events without limiting either list.</title>
     <rect stroke-width="1.5" x="770" y="9214" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="9240.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="9240.44" fill="#162F46">Preserves the combined upper bound</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="9240.44" fill="#162F46">Preserves all attendance options</text>
   <g id="SPL-ASSOC-I01">
-    <title>SPL-ASSOC-I01   /   Each account is either savings or checking and has one owner. A customer may own at most five accounts in total.  Three savings and three checking accounts pass both limits.</title>
+    <title>SPL-ASSOC-I01   /   Record which events each member attends. Each member can attend at most five events in total.  Three online and three different in-person events exceed the limit of five.</title>
     <rect stroke-width="1.5" x="770" y="9265" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="9291.1" fill="#A63824">Invalid</text>
@@ -1630,13 +1630,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="9373.42" fill="#50677E">SPL-ENUM</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="9401.78" fill="#162F46">Split enumeration</text>
   <g id="SPL-ENUM-V01">
-    <title>SPL-ENUM-V01   /   A shipment travels by exactly one of road, rail, air or sea.  All four choices remain available exactly once.</title>
+    <title>SPL-ENUM-V01   /   Record a shipment’s mode (road or rail) and service (standard or express). Support all four combinations.  The two fields encode all four combinations.</title>
     <rect stroke-width="1.5" x="770" y="9338" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="9364.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="9364.44" fill="#162F46">Retains every required option</text>
   <g id="SPL-ENUM-I01">
-    <title>SPL-ENUM-I01   /   A shipment travels by exactly one of road, rail, air or sea.  A shipment by sea cannot be recorded.</title>
+    <title>SPL-ENUM-I01   /   Record a shipment’s mode (road or rail) and service (standard or express). Support all four combinations.  Neither road nor rail shipments can use express service.</title>
     <rect stroke-width="1.5" x="770" y="9389" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="9415.1" fill="#A63824">Invalid</text>
@@ -1689,17 +1689,17 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="9791.42" fill="#50677E">MRG-ATTR</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="9819.78" fill="#162F46">Merge attributes</text>
   <g id="MRG-ATTR-V01">
-    <title>MRG-ATTR-V01   /   Recover both the region code and the local code from each identifier. Both codes are variable-length strings of digits.  The separator distinguishes 12-34 from 1-234. Both codes can be recovered.</title>
+    <title>MRG-ATTR-V01   /   Every visit has a date and a time of day. Preserve both to the minute.  The timestamp contains both the date and the time of day.</title>
     <rect stroke-width="1.5" x="770" y="9756" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="9782.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="9782.44" fill="#162F46">Preserves component boundaries</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="9782.44" fill="#162F46">Preserves both components</text>
   <g id="MRG-ATTR-I01">
-    <title>MRG-ATTR-I01   /   Recover both the region code and the local code from each identifier. Both codes are variable-length strings of digits.  The identifier 1234 could mean region 12 and local code 34, or region 1 and local code 234.</title>
+    <title>MRG-ATTR-I01   /   Every visit has a date and a time of day. Preserve both to the minute.  Visits at noon and midnight on the same day become indistinguishable.</title>
     <rect stroke-width="1.5" x="770" y="9807" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="9833.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="9833.44" fill="#162F46">Makes component boundaries ambiguous</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="9833.44" fill="#162F46">Loses one component</text>
   <g id="MRG-ASSOC">
     <title>Combine multiple relationships into one.</title>
     <rect stroke-width="1.5" x="360" y="9890" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
@@ -1707,17 +1707,17 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="9915.42" fill="#50677E">MRG-ASSOC</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="9943.78" fill="#162F46">Merge associations</text>
   <g id="MRG-ASSOC-V01">
-    <title>MRG-ASSOC-V01   /   Identify exactly one departure airport and one different arrival airport for each flight.  The role tells us which airport the flight leaves.</title>
+    <title>MRG-ASSOC-V01   /   Record which events each member attends. The organiser does not need the attendance mode.  The combined list still identifies every event the member attends.</title>
     <rect stroke-width="1.5" x="770" y="9880" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="9906.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="9906.44" fill="#162F46">Keeps roles distinguishable</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="9906.44" fill="#162F46">Retains all required information</text>
   <g id="MRG-ASSOC-I01">
-    <title>MRG-ASSOC-I01   /   Identify exactly one departure airport and one different arrival airport for each flight.  The return flight has the same pair. Its direction cannot be recovered.</title>
+    <title>MRG-ASSOC-I01   /   Record online attendance and in-person attendance separately for each member and event.  The link cannot tell an online attendee from an in-person attendee.</title>
     <rect stroke-width="1.5" x="770" y="9931" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="9957.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="9957.44" fill="#162F46">Makes roles indistinguishable</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="9957.44" fill="#162F46">Loses required distinctions</text>
   <g id="MRG-ENUM">
     <title>Unify value domains and update typed uses.</title>
     <rect stroke-width="1.5" x="360" y="10014" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
@@ -1725,17 +1725,17 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="10039.42" fill="#50677E">MRG-ENUM</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="10067.78" fill="#162F46">Merge enumerations</text>
   <g id="MRG-ENUM-V01">
-    <title>MRG-ENUM-V01   /   An order is either paid or unpaid and independently either sent or pending. Each field must accept only its own values.  Payment still accepts only Paid or Unpaid.</title>
+    <title>MRG-ENUM-V01   /   An order is either paid or unpaid and independently either sent or pending. All four combinations must be possible.  Each status encodes one payment and one delivery state.</title>
     <rect stroke-width="1.5" x="770" y="10004" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="10030.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="10030.44" fill="#162F46">Restricts each attribute to its original domain</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="10030.44" fill="#162F46">Represents all combinations</text>
   <g id="MRG-ENUM-I01">
-    <title>MRG-ENUM-I01   /   An order is either paid or unpaid and independently either sent or pending. Each field must accept only its own values.  A payment could now be marked Sent.</title>
+    <title>MRG-ENUM-I01   /   An order is either paid or unpaid and independently either sent or pending. All four combinations must be possible.  An order sent before payment cannot be recorded.</title>
     <rect stroke-width="1.5" x="770" y="10055" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="10081.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="10081.44" fill="#162F46">Admits values from another domain</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="10081.44" fill="#162F46">Loses a required combination</text>
   <g id="MRG-INV">
     <title>Combine multiple obligations into a single predicate.</title>
     <rect stroke-width="1.5" x="360" y="10138" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
@@ -1784,7 +1784,7 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="10457.42" fill="#50677E">REP-LINK-ACL</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="10485.78" fill="#162F46">Linking class to association class</text>
   <g id="REP-LINK-ACL-V01">
-    <title>REP-LINK-ACL-V01   /   A person can join a given club only once. Record the start and end dates of that membership.  The dates remain attached to the same person and club.</title>
+    <title>REP-LINK-ACL-V01   /   A person can have at most one membership in total. Record the start and end dates of that membership.  The dates remain attached to the same person and club.</title>
     <rect stroke-width="1.5" x="770" y="10422" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="10448.1" fill="#08634E">Valid</text>
@@ -1838,7 +1838,7 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="10829.42" fill="#50677E">REP-ASSOC-ATTR</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="10857.78" fill="#162F46">Association to attribute</text>
   <g id="REP-ASSOC-ATTR-V01">
-    <title>REP-ASSOC-ATTR-V01   /   Every account has one owner. A customer may own at most five accounts.  The reference identifies the owner and the rule preserves the inverse limit.</title>
+    <title>REP-ASSOC-ATTR-V01   /   Every account has one owner. A customer may own any number of accounts.  Each account has one owner and any number of accounts can refer to the same customer.</title>
     <rect stroke-width="1.5" x="770" y="10794" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="10820.1" fill="#08634E">Valid</text>
@@ -1874,17 +1874,17 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="11077.42" fill="#50677E">REP-ACL-LINK</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="11105.78" fill="#162F46">Association class to linking class</text>
   <g id="REP-ACL-LINK-V01">
-    <title>REP-ACL-LINK-V01   /   A student may enroll in the same course only once. Each association-class link is unique for its student–course pair.  A duplicate is still rejected.</title>
+    <title>REP-ACL-LINK-V01   /   Each student can enroll in at most one course. Record the date of enrollment.  Each student still has at most one dated enrollment in a single course.</title>
     <rect stroke-width="1.5" x="770" y="11042" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="11068.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="11068.44" fill="#162F46">Enforces uniqueness of each participant pair</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="11068.44" fill="#162F46">Retains the enrollment limit</text>
   <g id="REP-ACL-LINK-I01">
-    <title>REP-ACL-LINK-I01   /   A student may enroll in the same course only once. Each association-class link is unique for its student–course pair.  Two distinct records can enroll the same student twice.</title>
+    <title>REP-ACL-LINK-I01   /   Each student can enroll in at most one course. Record the date of enrollment.  Two records can enroll the same student in two courses.</title>
     <rect stroke-width="1.5" x="770" y="11093" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="11119.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="11119.44" fill="#162F46">Allows duplicate links for the same pair</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="11119.44" fill="#162F46">Allows multiple enrollments</text>
   <g id="REP-ENUM-HIER">
     <title>Represent literal choices as specializations.</title>
     <rect stroke-width="1.5" x="360" y="11176" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
@@ -1892,17 +1892,17 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="11201.42" fill="#50677E">REP-ENUM-HIER</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="11229.78" fill="#162F46">Enumeration to hierarchy</text>
   <g id="REP-ENUM-HIER-V01">
-    <title>REP-ENUM-HIER-V01   /   Each film must have exactly one genre, either horror or drama.  Each film belongs to exactly one subtype.</title>
+    <title>REP-ENUM-HIER-V01   /   A person may study, work, do both or do neither.  A concrete Person can hold neither role, and the two subtypes can overlap.</title>
     <rect stroke-width="1.5" x="770" y="11166" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="11192.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="11192.44" fill="#162F46">Requires exactly one subtype</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="11192.44" fill="#162F46">Retains every permitted role combination</text>
   <g id="REP-ENUM-HIER-I01">
-    <title>REP-ENUM-HIER-I01   /   Each film must have exactly one genre, either horror or drama.  A film can now have two genres.</title>
+    <title>REP-ENUM-HIER-I01   /   A person may study, work, do both or do neither.  A person who neither works nor studies has no concrete type.</title>
     <rect stroke-width="1.5" x="770" y="11217" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="11243.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="11243.44" fill="#162F46">Allows mutually exclusive subtypes to overlap</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="11243.44" fill="#162F46">Excludes a permitted role combination</text>
   <g id="REP-BOUND-INV">
     <title>Replace an end bound with a predicate over linked instances.</title>
     <rect stroke-width="1.5" x="360" y="11300" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
@@ -2005,13 +2005,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="11991.42" fill="#50677E">REV-GEN</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="12019.78" fill="#162F46">Reverse generalization</text>
   <g id="REV-GEN-V01">
-    <title>REV-GEN-V01   /   This bank offers only savings accounts. Every savings account is an account and vice versa.  If the bank offers only savings accounts, both classes still contain the same objects.</title>
+    <title>REV-GEN-V01   /   Both editor roles must inherit a name from User. The application designer chooses which role specializes the other.  Both types still inherit the name directly from User.</title>
     <rect stroke-width="1.5" x="770" y="11956" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="11982.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="11982.44" fill="#162F46">Relates classes with identical instances</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="11982.44" fill="#162F46">Retains both required inheritance paths</text>
   <g id="REV-GEN-I01">
-    <title>REV-GEN-I01   /   All savings accounts are accounts. A checking account must be able to exist without being a savings account.  Every checking account is now classified as a savings account.</title>
+    <title>REV-GEN-I01   /   Every savings account is an account. Checking accounts must be possible without being savings accounts.  Every checking account is now classified as a savings account.</title>
     <rect stroke-width="1.5" x="770" y="12007" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="12033.1" fill="#A63824">Invalid</text>

@@ -2,6 +2,7 @@ id: ADD-SET-NAME
 family: ADD
 name: Add set name
 target: SET
+scope: extended
 definition: Name a previously unnamed set.
 applies_when: The specialization set is unnamed.
 limitations:

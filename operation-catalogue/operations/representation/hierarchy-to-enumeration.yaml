@@ -9,10 +9,6 @@ format: plantuml
 before: |-
   Person <|-- Student
   Person <|-- Employee
-  note top of Person
-    Student, Employee
-    {incomplete, overlapping}
-  end note
 variants:
   - id: REP-HIER-ENUM-V01
     effect: preserving

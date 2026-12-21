@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/split.svg) / [YAML files](../operations/split/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Split operations and variants](../diagrams/split.svg)
 
 ## Split class
 
-[`SPL-CLS`](../operations/split/class.yaml) (Class, composite, core)
+[`SPL-CLS`](../operations/split/class.yaml) (Class, Split, composite, core)
 
 Partition a concept into separately related concepts.
 
@@ -34,7 +34,7 @@ The same membership can now name two people.
 
 ## Split attribute
 
-[`SPL-ATTR`](../operations/split/attribute.yaml) (Attribute, composite, core)
+[`SPL-ATTR`](../operations/split/attribute.yaml) (Attribute, Split, composite, core)
 
 Decompose one property into multiple coordinated properties.
 
@@ -60,37 +60,39 @@ The original minute can be reconstructed.
 
 ## Split association
 
-[`SPL-ASSOC`](../operations/split/association.yaml) (Binary association, composite, core)
+[`SPL-ASSOC`](../operations/split/association.yaml) (Binary association, Split, composite, core)
 
 Partition a relationship into several distinct relationships.
 
-**Requirement** Each account is either savings or checking and has one owner. A customer may own at most five accounts in total.
-
 **Applicability** One relationship can be partitioned using a known criterion.
 
-**Original model**
+### Valid — Preserves all attendance options (`SPL-ASSOC-V01`)
 
-![Original model](examples/SPL-ASSOC-before.svg)
+**Requirement** Record which events each member attends. Members may attend any number of events, online or in person.
 
-### Valid — Preserves the combined upper bound (`SPL-ASSOC-V01`)
+| Original | Modified |
+|---|---|
+| ![Original model](examples/SPL-ASSOC-before.svg) | ![Modified model](examples/SPL-ASSOC-V01-after.svg) |
 
-![Modified model](examples/SPL-ASSOC-V01-after.svg)
-
-The total still includes both types.
+Combining the two lists recovers all attended events without limiting either list.
 
 ### Invalid — Loses the combined upper bound (`SPL-ASSOC-I01`)
 
-![Modified model](examples/SPL-ASSOC-I01-after.svg)
+**Requirement** Record which events each member attends. Each member can attend at most five events in total.
 
-Three savings and three checking accounts pass both limits.
+| Original | Modified |
+|---|---|
+| ![Original model](examples/SPL-ASSOC-I01-before.svg) | ![Modified model](examples/SPL-ASSOC-I01-after.svg) |
+
+Three online and three different in-person events exceed the limit of five.
 
 ## Split enumeration
 
-[`SPL-ENUM`](../operations/split/enumeration.yaml) (Enumeration, composite, core)
+[`SPL-ENUM`](../operations/split/enumeration.yaml) (Enumeration, Split, composite, core)
 
 Partition a value domain into separately typed domains.
 
-**Requirement** A shipment travels by exactly one of road, rail, air or sea.
+**Requirement** Record a shipment’s mode (road or rail) and service (standard or express). Support all four combinations.
 
 **Applicability** Each old literal has a defined destination and consumers can be updated.
 
@@ -102,17 +104,17 @@ Partition a value domain into separately typed domains.
 
 ![Modified model](examples/SPL-ENUM-V01-after.svg)
 
-All four choices remain available exactly once.
+The two fields encode all four combinations.
 
 ### Invalid — Omits a required option (`SPL-ENUM-I01`)
 
 ![Modified model](examples/SPL-ENUM-I01-after.svg)
 
-A shipment by sea cannot be recorded.
+Neither road nor rail shipments can use express service.
 
 ## Split invariant
 
-[`SPL-INV`](../operations/split/invariant.yaml) (Invariant, composite, extended)
+[`SPL-INV`](../operations/split/invariant.yaml) (Invariant, Split, composite, extended)
 
 Replace a single predicate with multiple obligations.
 

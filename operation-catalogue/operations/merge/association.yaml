@@ -4,34 +4,24 @@ name: Merge associations
 target: ASC
 definition: Combine multiple relationships into one.
 applies_when: Both relationships admit a shared participant representation.
-requirement: "Identify exactly one departure airport and one different arrival airport for each flight."
+requirement: "Record which events each member attends. The organiser does not need the attendance mode."
 format: plantuml
 before: |-
-  Flight -- "1" Airport : departsFrom
-  Flight -- "1" Airport : arrivesAt
-  note top of Flight
-    {Airports must differ}
-  end note
+  Member "*" -- "*" Event : online
+  Member "*" -- "*" Event : inPerson
 variants:
   - id: MRG-ASSOC-V01
     effect: preserving
-    name: Keeps roles distinguishable
+    name: Retains all required information
     after: |-
-      Flight "0..*" - "2" Airport
-      class Stop {
-        role
-      }
-      (Flight, Airport) .. Stop
-      note top of Flight
-        {One departure and
-        one arrival per flight}
-      end note
-    highlight: ["Stop", "role"]
-    rationale: "The role tells us which airport the flight leaves."
+      Member "*" -- "*" Event : attends
+    highlight: ["attends"]
+    rationale: "The combined list still identifies every event the member attends."
   - id: MRG-ASSOC-I01
     effect: violating
-    name: Makes roles indistinguishable
+    name: Loses required distinctions
+    requirement: "Record online attendance and in-person attendance separately for each member and event."
     after: |-
-      Flight "0..*" - "2" Airport
-    highlight: ["2"]
-    rationale: "The return flight has the same pair. Its direction cannot be recovered."
+      Member "*" -- "*" Event : attends
+    highlight: ["attends"]
+    rationale: "The link cannot tell an online attendee from an in-person attendee."

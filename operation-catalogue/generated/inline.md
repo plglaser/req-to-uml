@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/inline.svg) / [YAML files](../operations/inline/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Inline operations and variants](../diagrams/inline.svg)
 
 ## Inline linking class
 
-[`INL-LINK`](../operations/inline/link.yaml) (Class, composite, core)
+[`INL-LINK`](../operations/inline/link.yaml) (Class, Inline, composite, core)
 
 Contract a linking class into a direct association.
 
@@ -16,7 +16,7 @@ Contract a linking class into a direct association.
 
 ### Valid — Retains all required link information (`INL-LINK-V01`)
 
-**Requirement** Record which schools each teacher works at. A teacher has at most one assignment per school.
+**Requirement** Record which schools each teacher works at. Each teacher has at most one assignment in total.
 
 | Original | Modified |
 |---|---|
@@ -26,7 +26,7 @@ Each assignment records just one teacher–school pair. The direct link preserve
 
 ### Invalid — Loses required link attributes (`INL-LINK-I01`)
 
-**Requirement** Record which schools each teacher works at and their weekly hours at each school. A teacher has at most one assignment per school.
+**Requirement** Record which schools each teacher works at and their weekly hours at each school. Each teacher has at most one assignment in total.
 
 | Original | Modified |
 |---|---|
@@ -36,7 +36,7 @@ The direct link shows where a teacher works. It cannot distinguish 10 hours a we
 
 ## Remove intermediate class
 
-[`INL-MIDDLE`](../operations/inline/intermediate.yaml) (Class, composite, core)
+[`INL-MIDDLE`](../operations/inline/intermediate.yaml) (Class, Inline, composite, core)
 
 Bypass an intermediate superclass and redistribute its features.
 
@@ -62,7 +62,7 @@ The number of awards for an artist is lost.
 
 ## Inline superclass
 
-[`INL-SUPER`](../operations/inline/superclass.yaml) (Class, composite, core)
+[`INL-SUPER`](../operations/inline/superclass.yaml) (Class, Inline, composite, core)
 
 Distribute inherited features and remove the superclass.
 
@@ -88,7 +88,7 @@ The student’s name disappears with the superclass.
 
 ## Inline value class
 
-[`INL-VALUE`](../operations/inline/value.yaml) (Class, composite, core)
+[`INL-VALUE`](../operations/inline/value.yaml) (Class, Inline, composite, core)
 
 Absorb a value object into its owner.
 

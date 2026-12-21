@@ -11,7 +11,7 @@
 | Semantic variant | Names the same property or names a different property | [Rename attribute](operations/rename/attribute.yaml), including the condition and reason |
 | Application | [BA-M133](../model-variations/BankAccount/models/BA-M133.puml) renames `Account.balance` to `initialBalance` | [BankAccount manifest](../model-variations/BankAccount/manifest.json), requirement BA-R08 |
 
-The opening balance alone cannot tell us the balance after a deposit. [BA-M103](../model-variations/BankAccount/models/BA-M103.puml) uses `accountBalance` for the same current value. Both apply `REN-ATTR`. The [study design](../docs/experimental-design.md) explains how reviewers assess the resulting models.
+The opening balance alone cannot tell us the balance after a deposit. [BA-M103](../model-variations/BankAccount/models/BA-M103.puml) uses `accountBalance` for the same current value. Both apply `REN-ATTR`. The [study design](../docs/PROJECT_OVERVIEW.md) explains how reviewers assess the resulting models.
 
 ## Classifying the edit
 
@@ -32,6 +32,10 @@ Freeze the scoped requirements, modeling policy, synonyms and baseline interpret
 | No demonstrated violation, but ambiguity prevents a complete decision | Undetermined | Record the missing assumption or competing interpretations. |
 
 “Not reviewed” is a workflow state. A technically broken model is a separate construction outcome. A valid parent and valid child give a preserving application. A valid parent and invalid child give a violating application. Invalid to valid is a repair. Invalid to invalid retains invalidity and may change which obligations fail. An undetermined parent prevents a definite transition label.
+
+Catalogue examples use clear requirements and a valid original. Give a valid and invalid result where possible. If one effect is inapplicable, explain why. Reserve undetermined verdicts for review of concrete models.
+
+A borrower who may omit an email address still needs an email field if the system must support recording one. Deleting the field loses that capability. If the specification leaves email support to the designer, either model is valid.
 
 ### Rules for evidence
 

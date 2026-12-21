@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/endpoint.svg) / [YAML files](../operations/endpoint/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Redirect endpoint operations and variants](../diagrams/endpoint.svg)
 
 ## Retarget association end
 
-[`END-RETARGET`](../operations/endpoint/retarget.yaml) (Association end, atomic, core)
+[`END-RETARGET`](../operations/endpoint/retarget.yaml) (Association end, Participant, atomic, core)
 
 Replace the classifier at one identified association end.
 

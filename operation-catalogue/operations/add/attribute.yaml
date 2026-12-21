@@ -4,7 +4,7 @@ name: Add attribute
 target: ATT
 definition: Declare a new attribute on a class and specify its type and multiplicity.
 applies_when: An owner exists and the new property is distinct.
-requirement: "Customers can register with just a first and last name. A middle name is optional. The bank must never store birth dates."
+requirement: "Registration requires only a first and last name. The bank allows designers to include a middle name field and forbids collecting dates of birth."
 format: plantuml
 before: |-
   class Customer {
@@ -30,7 +30,7 @@ variants:
       class Customer {
         firstName : String
         lastName : String
-        dateOfBirth : Date
+        dateOfBirth : Date [0..1]
       }
-    highlight: ["dateOfBirth : Date"]
-    rationale: "The new field stores prohibited information."
+    highlight: ["dateOfBirth : Date [0..1]"]
+    rationale: "Even an optional field allows the bank to record a prohibited birth date."

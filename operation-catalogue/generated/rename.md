@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/rename.svg) / [YAML files](../operations/rename/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Rename operations and variants](../diagrams/rename.svg)
 
 ## Rename class
 
-[`REN-CLS`](../operations/rename/class.yaml) (Class, atomic, core)
+[`REN-CLS`](../operations/rename/class.yaml) (Class, Name, atomic, core)
 
 Give an existing class a new name. Update every reference to it without changing its attributes or relationships.
 
@@ -34,7 +34,7 @@ A supplier provides goods or services. The bank has lost its only way to represe
 
 ## Rename attribute
 
-[`REN-ATTR`](../operations/rename/attribute.yaml) (Attribute, atomic, core)
+[`REN-ATTR`](../operations/rename/attribute.yaml) (Attribute, Name, atomic, core)
 
 Rename an attribute within its owner.
 
@@ -60,7 +60,7 @@ Two accounts open with 100 each. Only one receives a deposit of 20. Both record 
 
 ## Rename association
 
-[`REN-ASSOC`](../operations/rename/association.yaml) (Binary association, atomic, core)
+[`REN-ASSOC`](../operations/rename/association.yaml) (Binary association, Name, atomic, core)
 
 Rename the whole association.
 
@@ -86,7 +86,7 @@ An auditor can inspect an account without owning it.
 
 ## Rename role
 
-[`REN-ROLE`](../operations/rename/role.yaml) (Association end, atomic, core)
+[`REN-ROLE`](../operations/rename/role.yaml) (Association end, Role name, atomic, core)
 
 Rename the role at one identified end.
 
@@ -112,7 +112,7 @@ The first enemy encountered may be different from the boss.
 
 ## Rename association class
 
-[`REN-ACL`](../operations/rename/association-class.yaml) (Association class, atomic, core)
+[`REN-ACL`](../operations/rename/association-class.yaml) (Association class, Name, atomic, core)
 
 Change the name shared by the association and its class, updating all references.
 
@@ -136,31 +136,9 @@ Hours still belong to a teaching assignment.
 
 Applying for a job does not mean the teacher has been assigned hours.
 
-## Rename generalization set
-
-[`REN-SET`](../operations/rename/generalization-set.yaml) (Generalization set, atomic, core)
-
-Rename a named generalization set.
-
-**Requirement** Each account is either a savings account or a checking account, never both.
-
-**Applicability** The target has a name and a distinct replacement is available. Update references consistently.
-
-**Original model**
-
-![Original model](examples/REN-SET-before.svg)
-
-### Valid — Preserves the classification rules (`REN-SET-V01`)
-
-![Modified model](examples/REN-SET-V01-after.svg)
-
-The set still covers both types and excludes overlap.
-
-**No violating variant.** A pure identifier change cannot falsify a structural requirement under this policy.
-
 ## Rename enumeration
 
-[`REN-ENUM`](../operations/rename/enumeration.yaml) (Enumeration, atomic, core)
+[`REN-ENUM`](../operations/rename/enumeration.yaml) (Enumeration, Name, atomic, core)
 
 Rename the enumeration and update its type references.
 
@@ -186,7 +164,7 @@ What a viewer likes is a different fact from the genre of a film.
 
 ## Rename literal
 
-[`REN-LIT`](../operations/rename/literal.yaml) (Enumeration literal, atomic, core)
+[`REN-LIT`](../operations/rename/literal.yaml) (Enumeration literal, Name, atomic, core)
 
 Rename one literal and update references within its domain.
 
@@ -210,9 +188,31 @@ Both names refer to the same category.
 
 Horror can no longer be selected.
 
+## Rename generalization set
+
+[`REN-SET`](../operations/rename/generalization-set.yaml) (Generalization set, Name, atomic, extended)
+
+Rename a named generalization set.
+
+**Requirement** Each account is either a savings account or a checking account, never both.
+
+**Applicability** The target has a name and a distinct replacement is available. Update references consistently.
+
+**Original model**
+
+![Original model](examples/REN-SET-before.svg)
+
+### Valid — Preserves the classification rules (`REN-SET-V01`)
+
+![Modified model](examples/REN-SET-V01-after.svg)
+
+The set still covers both types and excludes overlap.
+
+**Invalid — N/A.** A pure identifier change cannot falsify a structural requirement under this policy.
+
 ## Rename invariant
 
-[`REN-INV`](../operations/rename/invariant.yaml) (Invariant, atomic, extended)
+[`REN-INV`](../operations/rename/invariant.yaml) (Invariant, Name, atomic, extended)
 
 Rename a named invariant without editing its predicate.
 
@@ -230,4 +230,4 @@ Rename a named invariant without editing its predicate.
 
 Only the rule’s name changes. The limit stays at five.
 
-**No violating variant.** Changing the predicate would be CON-EDIT. An identifier change alone has no violating case here.
+**Invalid — N/A.** Changing the predicate would be CON-EDIT. An identifier change alone has no violating case here.

@@ -2,17 +2,17 @@
 
 [All families](coverage.md) / [Tree](../diagrams/delete.svg) / [YAML files](../operations/delete/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Delete operations and variants](../diagrams/delete.svg)
 
 ## Delete class
 
-[`DEL-CLS`](../operations/delete/class.yaml) (Class, atomic, core)
+[`DEL-CLS`](../operations/delete/class.yaml) (Class, Presence, atomic, core)
 
 Remove a class and record all dependent removals.
 
-**Requirement** Each account must have an owner. Draft reports are optional.
+**Requirement** Record every account and its single customer owner. The bank does not require draft reporting.
 
 **Applicability** All incident references and lost members are accounted for.
 
@@ -20,7 +20,7 @@ Remove a class and record all dependent removals.
 
 ![Original model](examples/DEL-CLS-before.svg)
 
-### Valid — Removes an optional concept (`DEL-CLS-V01`)
+### Valid — Removes an extra concept (`DEL-CLS-V01`)
 
 ![Modified model](examples/DEL-CLS-V01-after.svg)
 
@@ -34,11 +34,11 @@ The bank can no longer represent an account or its owner.
 
 ## Delete attribute
 
-[`DEL-ATTR`](../operations/delete/attribute.yaml) (Attribute, atomic, core)
+[`DEL-ATTR`](../operations/delete/attribute.yaml) (Attribute, Presence, atomic, core)
 
 Remove a declared attribute.
 
-**Requirement** Store the exact current balance. A rounded display string is optional.
+**Requirement** Every customer must have a first and last name. The designer may omit email support.
 
 **Applicability** A declared field exists and its uses can be resolved.
 
@@ -46,25 +46,25 @@ Remove a declared attribute.
 
 ![Original model](examples/DEL-ATTR-before.svg)
 
-### Valid — Removes a derivable value (`DEL-ATTR-V01`)
+### Valid — Removes extra information (`DEL-ATTR-V01`)
 
 ![Modified model](examples/DEL-ATTR-V01-after.svg)
 
-The display string can be generated from the balance.
+Both required names remain available.
 
 ### Invalid — Loses a required value (`DEL-ATTR-I01`)
 
 ![Modified model](examples/DEL-ATTR-I01-after.svg)
 
-A rounded display string cannot recover the exact current balance.
+An email address cannot establish the customer’s last name.
 
 ## Delete association
 
-[`DEL-ASSOC`](../operations/delete/association.yaml) (Binary association, atomic, core)
+[`DEL-ASSOC`](../operations/delete/association.yaml) (Binary association, Presence, atomic, core)
 
 Remove a binary association including both ends.
 
-**Requirement** Each student belongs to one class. The student’s school must be the school of that class.
+**Requirement** Record each student’s single school. The designer may omit the list of schools the student follows.
 
 **Applicability** The association and its ends are identified independently of parallel links.
 
@@ -72,23 +72,23 @@ Remove a binary association including both ends.
 
 ![Original model](examples/DEL-ASSOC-before.svg)
 
-### Valid — Preserves the link through another path (`DEL-ASSOC-V01`)
+### Valid — Removes an extra relationship (`DEL-ASSOC-V01`)
 
 ![Modified model](examples/DEL-ASSOC-V01-after.svg)
 
-Following the class still identifies the school.
+The attendance link still identifies exactly one school.
 
 ### Invalid — Loses a required relationship (`DEL-ASSOC-I01`)
 
 ![Modified model](examples/DEL-ASSOC-I01-after.svg)
 
-Knowing the school does not identify the student’s class.
+Following a school gives no evidence that the student attends it.
 
-## Clear association name
+## Delete association name
 
-[`DEL-NAME`](../operations/delete/association-name.yaml) (Binary association, atomic, core)
+[`DEL-NAME`](../operations/delete/association-name.yaml) (Binary association, Name, atomic, core)
 
-Clear the name while retaining the association.
+Delete the name while retaining the association.
 
 **Requirement** Each flight has one departure airport and one arrival airport. The other link identifies arrival when departure is known.
 
@@ -110,11 +110,11 @@ The role identifies which airport the flight leaves.
 
 After the last distinguishing name is removed, the two ends cannot be told apart.
 
-## Clear role name
+## Delete role name
 
-[`DEL-ROLE`](../operations/delete/role.yaml) (Association end, atomic, core)
+[`DEL-ROLE`](../operations/delete/role.yaml) (Association end, Role name, atomic, core)
 
-Clear the role name while retaining the end.
+Delete the role name while retaining the end.
 
 **Requirement** A family record distinguishes a parent from a child.
 
@@ -138,11 +138,11 @@ With equal bounds and no other labels, either person could be the parent.
 
 ## Delete association class
 
-[`DEL-ACL`](../operations/delete/association-class.yaml) (Association class, atomic, core)
+[`DEL-ACL`](../operations/delete/association-class.yaml) (Association class, Presence, atomic, core)
 
 Remove the association class including its link.
 
-**Requirement** Each teaching assignment records hours. Teachers may also bookmark schools.
+**Requirement** Record the hours for each teacher–school assignment. The school leaves bookmark support to the designer.
 
 **Applicability** The link and its features can be removed together.
 
@@ -150,7 +150,7 @@ Remove the association class including its link.
 
 ![Original model](examples/DEL-ACL-before.svg)
 
-### Valid — Removes an optional relationship (`DEL-ACL-V01`)
+### Valid — Removes an extra relationship (`DEL-ACL-V01`)
 
 ![Modified model](examples/DEL-ACL-V01-after.svg)
 
@@ -164,7 +164,7 @@ There is no longer a place for hours per teacher and school.
 
 ## Delete generalization
 
-[`DEL-GEN`](../operations/delete/generalization.yaml) (Generalization, atomic, core)
+[`DEL-GEN`](../operations/delete/generalization.yaml) (Generalization, Presence, atomic, core)
 
 Remove one subtype edge.
 
@@ -188,9 +188,61 @@ The name still reaches Student through Learner.
 
 A student loses the inherited name.
 
+## Delete enumeration
+
+[`DEL-ENUM`](../operations/delete/enumeration.yaml) (Enumeration, Presence, atomic, core)
+
+Remove an enumeration and account for all typed uses.
+
+**Requirement** An exchange must publish its supported currency codes. The exchange leaves the choice of whether to publish print formats to the designer.
+
+**Applicability** No unresolved typed uses or literal references will remain.
+
+**Original model**
+
+![Original model](examples/DEL-ENUM-before.svg)
+
+### Valid — Removes an optional value domain (`DEL-ENUM-V01`)
+
+![Modified model](examples/DEL-ENUM-V01-after.svg)
+
+No currency information is lost.
+
+### Invalid — Removes a required value domain (`DEL-ENUM-I01`)
+
+![Modified model](examples/DEL-ENUM-I01-after.svg)
+
+The exchange no longer publishes a currency domain.
+
+## Delete literal
+
+[`DEL-LIT`](../operations/delete/literal.yaml) (Enumeration literal, Presence, atomic, core)
+
+Remove one literal from the domain.
+
+**Requirement** The genre list must include Horror. The designer chooses which additional genres to include.
+
+**Applicability** The literal exists and remaining references are valid.
+
+**Original model**
+
+![Original model](examples/DEL-LIT-before.svg)
+
+### Valid — Removes an optional value (`DEL-LIT-V01`)
+
+![Modified model](examples/DEL-LIT-V01-after.svg)
+
+Only an optional choice disappears.
+
+### Invalid — Removes a required value (`DEL-LIT-I01`)
+
+![Modified model](examples/DEL-LIT-I01-after.svg)
+
+A horror film can no longer be classified correctly.
+
 ## Remove generalization from set
 
-[`DEL-MEMBER`](../operations/delete/set-member.yaml) (Generalization set, atomic, core)
+[`DEL-MEMBER`](../operations/delete/set-member.yaml) (Generalization set, Membership, atomic, extended)
 
 Exclude a generalization from a set but retain the edge.
 
@@ -216,7 +268,7 @@ Savings is no longer subject to the exclusion.
 
 ## Delete generalization set
 
-[`DEL-SET`](../operations/delete/generalization-set.yaml) (Generalization set, atomic, core)
+[`DEL-SET`](../operations/delete/generalization-set.yaml) (Generalization set, Presence, atomic, extended)
 
 Dissolve a set while retaining its subtype edges.
 
@@ -242,7 +294,7 @@ Both types can now apply to a single account.
 
 ## Delete set name
 
-[`DEL-SET-NAME`](../operations/delete/set-name.yaml) (Generalization set, atomic, core)
+[`DEL-SET-NAME`](../operations/delete/set-name.yaml) (Generalization set, Name, atomic, extended)
 
 Clear the name while retaining the set.
 
@@ -260,63 +312,11 @@ Clear the name while retaining the set.
 
 Only the name changes. The set still requires exactly one account type.
 
-**No violating variant.** Changing the set name alone cannot change which accounts belong to the set.
-
-## Delete enumeration
-
-[`DEL-ENUM`](../operations/delete/enumeration.yaml) (Enumeration, atomic, core)
-
-Remove an enumeration and account for all typed uses.
-
-**Requirement** An exchange must publish its supported currency codes. Print formats are optional.
-
-**Applicability** No unresolved typed uses or literal references will remain.
-
-**Original model**
-
-![Original model](examples/DEL-ENUM-before.svg)
-
-### Valid — Removes an optional value domain (`DEL-ENUM-V01`)
-
-![Modified model](examples/DEL-ENUM-V01-after.svg)
-
-No currency information is lost.
-
-### Invalid — Removes a required value domain (`DEL-ENUM-I01`)
-
-![Modified model](examples/DEL-ENUM-I01-after.svg)
-
-The exchange no longer publishes a currency domain.
-
-## Delete literal
-
-[`DEL-LIT`](../operations/delete/literal.yaml) (Enumeration literal, atomic, core)
-
-Remove one literal from the domain.
-
-**Requirement** Horror must be available. Documentary is optional.
-
-**Applicability** The literal exists and remaining references are valid.
-
-**Original model**
-
-![Original model](examples/DEL-LIT-before.svg)
-
-### Valid — Removes an optional value (`DEL-LIT-V01`)
-
-![Modified model](examples/DEL-LIT-V01-after.svg)
-
-Only an optional choice disappears.
-
-### Invalid — Removes a required value (`DEL-LIT-I01`)
-
-![Modified model](examples/DEL-LIT-I01-after.svg)
-
-A horror film can no longer be classified correctly.
+**Invalid — N/A.** Changing the set name alone cannot change which accounts belong to the set.
 
 ## Delete invariant
 
-[`DEL-INV`](../operations/delete/invariant.yaml) (Invariant, atomic, extended)
+[`DEL-INV`](../operations/delete/invariant.yaml) (Invariant, Presence, atomic, extended)
 
 Remove an invariant from its context.
 
@@ -342,7 +342,7 @@ A customer can now own six accounts.
 
 ## Delete invariant name
 
-[`DEL-INV-NAME`](../operations/delete/invariant-name.yaml) (Invariant, atomic, extended)
+[`DEL-INV-NAME`](../operations/delete/invariant-name.yaml) (Invariant, Name, atomic, extended)
 
 Clear the name while retaining the predicate.
 
@@ -360,4 +360,4 @@ Clear the name while retaining the predicate.
 
 The rule still limits each customer to five accounts.
 
-**No violating variant.** The identifier is administrative. A structural violation requires a change to the rule itself.
+**Invalid — N/A.** The identifier is administrative. A structural violation requires a change to the rule itself.

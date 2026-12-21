@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/merge.svg) / [YAML files](../operations/merge/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Merge operations and variants](../diagrams/merge.svg)
 
 ## Merge classes
 
-[`MRG-CLS`](../operations/merge/class.yaml) (Class, composite, core)
+[`MRG-CLS`](../operations/merge/class.yaml) (Class, Merge, composite, core)
 
 Combine concepts and reconcile identities and references.
 
@@ -34,11 +34,11 @@ A second account cannot be recorded separately.
 
 ## Merge attributes
 
-[`MRG-ATTR`](../operations/merge/attribute.yaml) (Attribute, composite, core)
+[`MRG-ATTR`](../operations/merge/attribute.yaml) (Attribute, Merge, composite, core)
 
 Combine properties into a single encoding.
 
-**Requirement** Recover both the region code and the local code from each identifier. Both codes are variable-length strings of digits.
+**Requirement** Every visit has a date and a time of day. Preserve both to the minute.
 
 **Applicability** The source values admit a common representation.
 
@@ -46,25 +46,23 @@ Combine properties into a single encoding.
 
 ![Original model](examples/MRG-ATTR-before.svg)
 
-### Valid — Preserves component boundaries (`MRG-ATTR-V01`)
+### Valid — Preserves both components (`MRG-ATTR-V01`)
 
 ![Modified model](examples/MRG-ATTR-V01-after.svg)
 
-The separator distinguishes 12-34 from 1-234. Both codes can be recovered.
+The timestamp contains both the date and the time of day.
 
-### Invalid — Makes component boundaries ambiguous (`MRG-ATTR-I01`)
+### Invalid — Loses one component (`MRG-ATTR-I01`)
 
 ![Modified model](examples/MRG-ATTR-I01-after.svg)
 
-The identifier 1234 could mean region 12 and local code 34, or region 1 and local code 234.
+Visits at noon and midnight on the same day become indistinguishable.
 
 ## Merge associations
 
-[`MRG-ASSOC`](../operations/merge/association.yaml) (Binary association, composite, core)
+[`MRG-ASSOC`](../operations/merge/association.yaml) (Binary association, Merge, composite, core)
 
 Combine multiple relationships into one.
-
-**Requirement** Identify exactly one departure airport and one different arrival airport for each flight.
 
 **Applicability** Both relationships admit a shared participant representation.
 
@@ -72,25 +70,29 @@ Combine multiple relationships into one.
 
 ![Original model](examples/MRG-ASSOC-before.svg)
 
-### Valid — Keeps roles distinguishable (`MRG-ASSOC-V01`)
+### Valid — Retains all required information (`MRG-ASSOC-V01`)
+
+**Requirement** Record which events each member attends. The organiser does not need the attendance mode.
 
 ![Modified model](examples/MRG-ASSOC-V01-after.svg)
 
-The role tells us which airport the flight leaves.
+The combined list still identifies every event the member attends.
 
-### Invalid — Makes roles indistinguishable (`MRG-ASSOC-I01`)
+### Invalid — Loses required distinctions (`MRG-ASSOC-I01`)
+
+**Requirement** Record online attendance and in-person attendance separately for each member and event.
 
 ![Modified model](examples/MRG-ASSOC-I01-after.svg)
 
-The return flight has the same pair. Its direction cannot be recovered.
+The link cannot tell an online attendee from an in-person attendee.
 
 ## Merge enumerations
 
-[`MRG-ENUM`](../operations/merge/enumeration.yaml) (Enumeration, composite, core)
+[`MRG-ENUM`](../operations/merge/enumeration.yaml) (Enumeration, Merge, composite, core)
 
 Unify value domains and update typed uses.
 
-**Requirement** An order is either paid or unpaid and independently either sent or pending. Each field must accept only its own values.
+**Requirement** An order is either paid or unpaid and independently either sent or pending. All four combinations must be possible.
 
 **Applicability** All typed uses can reference the combined domain.
 
@@ -98,21 +100,21 @@ Unify value domains and update typed uses.
 
 ![Original model](examples/MRG-ENUM-before.svg)
 
-### Valid — Restricts each attribute to its original domain (`MRG-ENUM-V01`)
+### Valid — Represents all combinations (`MRG-ENUM-V01`)
 
 ![Modified model](examples/MRG-ENUM-V01-after.svg)
 
-Payment still accepts only Paid or Unpaid.
+Each status encodes one payment and one delivery state.
 
-### Invalid — Admits values from another domain (`MRG-ENUM-I01`)
+### Invalid — Loses a required combination (`MRG-ENUM-I01`)
 
 ![Modified model](examples/MRG-ENUM-I01-after.svg)
 
-A payment could now be marked Sent.
+An order sent before payment cannot be recorded.
 
 ## Merge invariants
 
-[`MRG-INV`](../operations/merge/invariant.yaml) (Invariant, composite, extended)
+[`MRG-INV`](../operations/merge/invariant.yaml) (Invariant, Merge, composite, extended)
 
 Combine multiple obligations into a single predicate.
 

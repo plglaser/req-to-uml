@@ -4,7 +4,7 @@ name: Delete literal
 target: LIT
 definition: Remove one literal from the domain.
 applies_when: The literal exists and remaining references are valid.
-requirement: "Horror must be available. Documentary is optional."
+requirement: "The genre list must include Horror. The designer chooses which additional genres to include."
 format: plantuml
 before: |-
   enum Genre <<enumeration>> {

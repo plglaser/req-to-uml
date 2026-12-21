@@ -4,24 +4,21 @@ name: Linking class to association class
 target: CLS
 definition: Convert an ordinary linking class to an association class.
 applies_when: The linking objects have two identifiable participants.
-requirement: "A person can join a given club only once. Record the start and end dates of that membership."
+requirement: "A person can have at most one membership in total. Record the start and end dates of that membership."
 format: plantuml
 before: |-
   class Membership {
     startDate
     endDate
   }
-  Person "1" - "0..*" Membership
+  Person "1" - "0..1" Membership
   Membership "0..*" - "1" Club
-  note bottom of Membership
-    {Unique person–club pair}
-  end note
 variants:
   - id: REP-LINK-ACL-V01
     effect: preserving
     name: Preserves one record per participant pair
     after: |-
-      Person "0..*" - "0..*" Club
+      Person "0..*" - "0..1" Club
       class Membership {
         startDate
         endDate

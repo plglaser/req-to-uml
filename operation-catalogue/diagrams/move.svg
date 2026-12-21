@@ -47,13 +47,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="304.42" fill="#50677E">MOV-LIT</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="332.78" fill="#162F46">Move literal</text>
   <g id="MOV-LIT-V01">
-    <title>MOV-LIT-V01   /   A traffic signal must support red. Amber is optional.  Red remains available to traffic signals.</title>
+    <title>MOV-LIT-V01   /   A traffic signal must support red. The designer may omit support for amber.  Red remains available to traffic signals.</title>
     <rect stroke-width="1.5" x="770" y="269" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="295.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="295.44" fill="#162F46">Transfers an optional value</text>
   <g id="MOV-LIT-I01">
-    <title>MOV-LIT-I01   /   A traffic signal must support red. Amber is optional.  A warning may be red but a traffic signal no longer can.</title>
+    <title>MOV-LIT-I01   /   A traffic signal must support red. The designer may omit support for amber.  A warning may be red but a traffic signal no longer can.</title>
     <rect stroke-width="1.5" x="770" y="320" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="346.1" fill="#A63824">Invalid</text>

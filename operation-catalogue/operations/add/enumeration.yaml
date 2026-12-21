@@ -4,7 +4,7 @@ name: Add enumeration
 target: ENU
 definition: Declare a new enumeration.
 applies_when: The new type name is available.
-requirement: "A reporting schema may define print formats. It must never define risk classifications."
+requirement: "A data exchange accepts new enumeration declarations only when every literal is an approved export format (PDF, CSV or XML)."
 format: plantuml
 before: |-
   class Report
@@ -14,20 +14,20 @@ variants:
     name: Introduces a permitted value domain
     after: |-
       class Report
-      enum PrintFormat <<enumeration>> {
+      enum ExportFormat <<enumeration>> {
         PDF
-        Paper
+        CSV
       }
-    highlight: ["PrintFormat"]
+    highlight: ["ExportFormat"]
     rationale: "The new type lists permitted formats."
   - id: ADD-ENUM-I01
     effect: violating
     name: Introduces a forbidden value domain
     after: |-
       class Report
-      enum RiskTier <<enumeration>> {
-        Low
-        High
+      enum ExportFormat <<enumeration>> {
+        PDF
+        DOCX
       }
-    highlight: ["RiskTier"]
-    rationale: "The schema now defines a prohibited classification."
+    highlight: ["ExportFormat"]
+    rationale: "DOCX is outside the approved formats, even in a newly declared enumeration."

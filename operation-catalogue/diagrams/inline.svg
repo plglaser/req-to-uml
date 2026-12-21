@@ -32,13 +32,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="180.42" fill="#50677E">INL-LINK</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="208.78" fill="#162F46">Inline linking class</text>
   <g id="INL-LINK-V01">
-    <title>INL-LINK-V01   /   Record which schools each teacher works at. A teacher has at most one assignment per school.  Each assignment records just one teacher–school pair. The direct link preserves every pair.</title>
+    <title>INL-LINK-V01   /   Record which schools each teacher works at. Each teacher has at most one assignment in total.  Each assignment records just one teacher–school pair. The direct link preserves every pair.</title>
     <rect stroke-width="1.5" x="770" y="145" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="171.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="171.44" fill="#162F46">Retains all required link information</text>
   <g id="INL-LINK-I01">
-    <title>INL-LINK-I01   /   Record which schools each teacher works at and their weekly hours at each school. A teacher has at most one assignment per school.  The direct link shows where a teacher works. It cannot distinguish 10 hours a week at a school from 20.</title>
+    <title>INL-LINK-I01   /   Record which schools each teacher works at and their weekly hours at each school. Each teacher has at most one assignment in total.  The direct link shows where a teacher works. It cannot distinguish 10 hours a week at a school from 20.</title>
     <rect stroke-width="1.5" x="770" y="196" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="222.1" fill="#A63824">Invalid</text>

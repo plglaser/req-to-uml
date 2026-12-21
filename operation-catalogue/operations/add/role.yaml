@@ -1,6 +1,6 @@
 id: ADD-ROLE
 family: ADD
-name: Name an association end
+name: Add role name
 target: END
 definition: Name a previously unnamed end.
 applies_when: An identified end has no role name.

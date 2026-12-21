@@ -4,29 +4,34 @@ name: Association class to linking class
 target: ACL
 definition: Replace an association class by an ordinary linking class.
 applies_when: The link can be represented by an ordinary class with two associations.
-requirement: "A student may enroll in the same course only once. Each association-class link is unique for its student–course pair."
+requirement: "Each student can enroll in at most one course. Record the date of enrollment."
 format: plantuml
 before: |-
-  Student "0..*" - "0..*" Course
-  class Enrollment
+  Student "*" - "0..1" Course
+  class Enrollment {
+    enrolledOn : Date
+  }
   (Student, Course) .. Enrollment
 variants:
   - id: REP-ACL-LINK-V01
     effect: preserving
-    name: Enforces uniqueness of each participant pair
+    name: Retains the enrollment limit
     after: |-
-      Student "1" - "0..*" Enrollment
-      Enrollment "0..*" - "1" Course
-      note bottom of Enrollment
-        {Unique student-course pair}
-      end note
-    highlight: ["Enrollment", "{Unique student-course pair}"]
-    rationale: "A duplicate is still rejected."
+      class Enrollment {
+        enrolledOn : Date
+      }
+      Student "1" - "0..1" Enrollment
+      Enrollment "*" - "1" Course
+    highlight: ["Enrollment", "0..1"]
+    rationale: "Each student still has at most one dated enrollment in a single course."
   - id: REP-ACL-LINK-I01
     effect: violating
-    name: Allows duplicate links for the same pair
+    name: Allows multiple enrollments
     after: |-
-      Student "1" - "0..*" Enrollment
-      Enrollment "0..*" - "1" Course
-    highlight: ["Enrollment"]
-    rationale: "Two distinct records can enroll the same student twice."
+      class Enrollment {
+        enrolledOn : Date
+      }
+      Student "1" - "*" Enrollment
+      Enrollment "*" - "1" Course
+    highlight: ["Enrollment", "*"]
+    rationale: "Two records can enroll the same student in two courses."

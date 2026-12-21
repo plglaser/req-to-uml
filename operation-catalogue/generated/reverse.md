@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/reverse.svg) / [YAML files](../operations/reverse/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Reverse operations and variants](../diagrams/reverse.svg)
 
 ## Reverse navigation
 
-[`REV-NAV`](../operations/reverse/navigation.yaml) (Binary association, composite, core)
+[`REV-NAV`](../operations/reverse/navigation.yaml) (Binary association, Reverse, composite, core)
 
 Swap the navigability of two ends with opposite known settings.
 
@@ -34,7 +34,7 @@ A ticket no longer leads to its passenger.
 
 ## Exchange participant roles
 
-[`REV-ROLES`](../operations/reverse/roles.yaml) (Binary association, composite, core)
+[`REV-ROLES`](../operations/reverse/roles.yaml) (Binary association, Reverse, composite, core)
 
 Exchange the domain roles of two participants while retaining association identity.
 
@@ -60,7 +60,7 @@ The model now says the bank owes money to the customer.
 
 ## Reverse whole and part
 
-[`REV-WHOLE`](../operations/reverse/whole.yaml) (Binary association, composite, core)
+[`REV-WHOLE`](../operations/reverse/whole.yaml) (Binary association, Reverse, composite, core)
 
 Transfer the whole designation to the opposite end.
 
@@ -86,28 +86,28 @@ Removing the plate could now destroy the device.
 
 ## Reverse generalization
 
-[`REV-GEN`](../operations/reverse/generalization.yaml) (Generalization, composite, core)
+[`REV-GEN`](../operations/reverse/generalization.yaml) (Generalization, Reverse, composite, core)
 
 Exchange the general and specific classifiers.
 
 **Applicability** The reversed edge is acyclic and leaves inherited features well formed.
 
-### Valid — Relates classes with identical instances (`REV-GEN-V01`)
+### Valid — Retains both required inheritance paths (`REV-GEN-V01`)
 
-**Requirement** This bank offers only savings accounts. Every savings account is an account and vice versa.
+**Requirement** Both editor roles must inherit a name from User. The application designer chooses which role specializes the other.
 
 | Original | Modified |
 |---|---|
-| ![Original model](examples/REV-GEN-V01-before.svg) | ![Modified model](examples/REV-GEN-V01-after.svg) |
+| ![Original model](examples/REV-GEN-before.svg) | ![Modified model](examples/REV-GEN-V01-after.svg) |
 
-If the bank offers only savings accounts, both classes still contain the same objects.
+Both types still inherit the name directly from User.
 
 ### Invalid — Misclassifies instances of the former superclass (`REV-GEN-I01`)
 
-**Requirement** All savings accounts are accounts. A checking account must be able to exist without being a savings account.
+**Requirement** Every savings account is an account. Checking accounts must be possible without being savings accounts.
 
 | Original | Modified |
 |---|---|
-| ![Original model](examples/REV-GEN-before.svg) | ![Modified model](examples/REV-GEN-I01-after.svg) |
+| ![Original model](examples/REV-GEN-I01-before.svg) | ![Modified model](examples/REV-GEN-I01-after.svg) |
 
 Every checking account is now classified as a savings account.

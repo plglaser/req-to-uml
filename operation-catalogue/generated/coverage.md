@@ -1,5 +1,7 @@
 # Operation coverage
 
+[By construct and property](constructs.md) · [By family](#operation-coverage)
+
 18 families, 92 operations, 92 preserving and 87 violating patterns. These are intended effects under stated assumptions. [Review guidance](../methodology.md) / [Scope](../scope.md) / [Complete tree](../diagrams/taxonomy.svg)
 
 Select a family for examples and reasons, or a tree to see its branches. A missing effect has an explanation in the operation file.

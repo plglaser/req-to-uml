@@ -1,6 +1,6 @@
 id: ADD-NAME
 family: ADD
-name: Name an association
+name: Add association name
 target: ASC
 definition: Name a previously unnamed association.
 applies_when: An unnamed association has an identifiable meaning.

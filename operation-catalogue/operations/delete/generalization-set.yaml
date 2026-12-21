@@ -2,6 +2,7 @@ id: DEL-SET
 family: DEL
 name: Delete generalization set
 target: SET
+scope: extended
 definition: Dissolve a set while retaining its subtype edges.
 applies_when: The set exists and the subtype edges will remain.
 requirement: "An account cannot be both savings and checking."

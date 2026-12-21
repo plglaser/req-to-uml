@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/move.svg) / [YAML files](../operations/move/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Move operations and variants](../diagrams/move.svg)
 
 ## Move attribute
 
-[`MOV-ATTR`](../operations/move/attribute.yaml) (Attribute, atomic, core)
+[`MOV-ATTR`](../operations/move/attribute.yaml) (Attribute, Owner, atomic, core)
 
 Change the owner of an attribute while retaining its name and type.
 
@@ -34,11 +34,11 @@ Checking accounts lose their balance.
 
 ## Move literal
 
-[`MOV-LIT`](../operations/move/literal.yaml) (Enumeration literal, atomic, core)
+[`MOV-LIT`](../operations/move/literal.yaml) (Enumeration literal, Owner, atomic, core)
 
 Transfer a literal between enumeration domains.
 
-**Requirement** A traffic signal must support red. Amber is optional.
+**Requirement** A traffic signal must support red. The designer may omit support for amber.
 
 **Applicability** The source owns the literal and the destination admits it without collision.
 
@@ -60,7 +60,7 @@ A warning may be red but a traffic signal no longer can.
 
 ## Move invariant
 
-[`MOV-INV`](../operations/move/invariant.yaml) (Invariant, atomic, extended)
+[`MOV-INV`](../operations/move/invariant.yaml) (Invariant, Context, atomic, extended)
 
 Change the context of a predicate that remains well typed.
 

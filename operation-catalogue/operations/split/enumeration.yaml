@@ -4,59 +4,51 @@ name: Split enumeration
 target: ENU
 definition: Partition a value domain into separately typed domains.
 applies_when: Each old literal has a defined destination and consumers can be updated.
-requirement: "A shipment travels by exactly one of road, rail, air or sea."
+requirement: "Record a shipment’s mode (road or rail) and service (standard or express). Support all four combinations."
 format: plantuml
 before: |-
   class Shipment {
-    mode : Mode
+    option : Option
   }
-  enum Mode <<enumeration>> {
-    Road
-    Rail
-    Air
-    Sea
+  enum Option <<enumeration>> {
+    RoadStandard
+    RoadExpress
+    RailStandard
+    RailExpress
   }
 variants:
   - id: SPL-ENUM-V01
     effect: preserving
     name: Retains every required option
     after: |-
-      skinparam nodesep 24
       class Shipment {
-        land : Land [0..1]
-        other : Other [0..1]
+        mode : Mode
+        service : Service
       }
-      enum Land <<enumeration>> {
+      enum Mode <<enumeration>> {
         Road
         Rail
       }
-      enum Other <<enumeration>> {
-        Air
-        Sea
+      enum Service <<enumeration>> {
+        Standard
+        Express
       }
-      note bottom of Shipment
-        {Exactly one of land or other}
-      end note
-    highlight: ["Land", "Other"]
-    rationale: "All four choices remain available exactly once."
+    highlight: ["Mode", "Service"]
+    rationale: "The two fields encode all four combinations."
   - id: SPL-ENUM-I01
     effect: violating
     name: Omits a required option
     after: |-
-      skinparam nodesep 24
       class Shipment {
-        land : Land [0..1]
-        other : Other [0..1]
+        mode : Mode
+        service : Service
       }
-      enum Land <<enumeration>> {
+      enum Mode <<enumeration>> {
         Road
         Rail
       }
-      enum Other <<enumeration>> {
-        Air
+      enum Service <<enumeration>> {
+        Standard
       }
-      note bottom of Shipment
-        {Exactly one of land or other}
-      end note
-    highlight: ["Land", "Other"]
-    rationale: "A shipment by sea cannot be recorded."
+    highlight: ["Mode", "Service"]
+    rationale: "Neither road nor rail shipments can use express service."

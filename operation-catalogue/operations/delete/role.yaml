@@ -1,8 +1,8 @@
 id: DEL-ROLE
 family: DEL
-name: Clear role name
+name: Delete role name
 target: END
-definition: Clear the role name while retaining the end.
+definition: Delete the role name while retaining the end.
 applies_when: The end has a name and the link remains structurally well formed without it.
 requirement: "A family record distinguishes a parent from a child."
 format: plantuml

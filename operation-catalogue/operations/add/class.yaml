@@ -4,7 +4,7 @@ name: Add class
 target: CLS
 definition: Introduce a distinct class with a name that is available in the model.
 applies_when: A fresh classifier name is available.
-requirement: "The billing system may store receipts but must never represent biometric profiles."
+requirement: "The billing schema must include invoices and must exclude biometric profiles. The designer may include receipts."
 format: plantuml
 before: |-
   class Invoice

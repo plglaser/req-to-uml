@@ -26,13 +26,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="180.42" fill="#50677E">NAV-DISABLE</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="208.78" fill="#162F46">Disable navigation</text>
   <g id="NAV-DISABLE-V01">
-    <title>NAV-DISABLE-V01   /   Staff must be able to reach a passenger from a ticket. Reverse navigation is optional.  A ticket still leads to its passenger.</title>
+    <title>NAV-DISABLE-V01   /   Staff must be able to reach a passenger from a ticket. The designer may omit reverse navigation.  A ticket still leads to its passenger.</title>
     <rect stroke-width="1.5" x="770" y="145" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="171.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="171.44" fill="#162F46">Removes an optional traversal</text>
   <g id="NAV-DISABLE-I01">
-    <title>NAV-DISABLE-I01   /   Staff must be able to reach a passenger from a ticket. Reverse navigation is optional.  Starting at a ticket no longer leads to its passenger.</title>
+    <title>NAV-DISABLE-I01   /   Staff must be able to reach a passenger from a ticket. The designer may omit reverse navigation.  Starting at a ticket no longer leads to its passenger.</title>
     <rect stroke-width="1.5" x="770" y="196" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="222.1" fill="#A63824">Invalid</text>

@@ -2,6 +2,7 @@ id: DEL-MEMBER
 family: DEL
 name: Remove generalization from set
 target: SET
+scope: extended
 definition: Exclude a generalization from a set but retain the edge.
 applies_when: The set can retain its other members.
 requirement: "A savings account cannot also be a checking account."

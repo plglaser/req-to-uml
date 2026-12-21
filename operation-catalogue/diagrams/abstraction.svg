@@ -26,13 +26,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="180.42" fill="#50677E">ABS-ABSTRACT</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="208.78" fill="#162F46">Make class abstract</text>
   <g id="ABS-ABSTRACT-V01">
-    <title>ABS-ABSTRACT-V01   /   Every account is either savings or checking. Both kinds must be available.  Every permitted account still has a concrete type.</title>
+    <title>ABS-ABSTRACT-V01   /   The bank must support both savings and checking accounts. It need not offer other accounts.  Savings and checking accounts both remain instantiable.</title>
     <rect stroke-width="1.5" x="770" y="145" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="171.1" fill="#08634E">Valid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="171.44" fill="#162F46">Keeps all required types instantiable</text>
   <g id="ABS-ABSTRACT-I01">
-    <title>ABS-ABSTRACT-I01   /   Every account is either savings or checking. Both kinds must be available.  Savings is abstract and has no subclasses. The bank cannot create a savings account.</title>
+    <title>ABS-ABSTRACT-I01   /   The bank must support both savings and checking accounts. It need not offer other accounts.  Savings is abstract and has no subclasses. The bank cannot create a savings account.</title>
     <rect stroke-width="1.5" x="770" y="196" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="222.1" fill="#A63824">Invalid</text>
@@ -44,11 +44,11 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="304.42" fill="#50677E">ABS-CONCRETE</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="332.78" fill="#162F46">Make class concrete</text>
   <g id="ABS-CONCRETE-V01">
-    <title>ABS-CONCRETE-V01   /   Every account must belong to one of the two declared account types.  The separate coverage rule still requires every account to have a subtype.</title>
+    <title>ABS-CONCRETE-V01   /   The bank must support savings and checking accounts and may also offer general accounts.  Both required account types remain available.</title>
     <rect stroke-width="1.5" x="770" y="269" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="295.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="295.44" fill="#162F46">Keeps subtype membership mandatory</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="295.44" fill="#162F46">Permits a general account</text>
   <g id="ABS-CONCRETE-I01">
     <title>ABS-CONCRETE-I01   /   Every account must belong to one of the two declared account types.  An account can now exist without either type.</title>
     <rect stroke-width="1.5" x="770" y="320" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />

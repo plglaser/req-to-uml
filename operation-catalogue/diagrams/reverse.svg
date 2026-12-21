@@ -86,13 +86,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="552.42" fill="#50677E">REV-GEN</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="580.78" fill="#162F46">Reverse generalization</text>
   <g id="REV-GEN-V01">
-    <title>REV-GEN-V01   /   This bank offers only savings accounts. Every savings account is an account and vice versa.  If the bank offers only savings accounts, both classes still contain the same objects.</title>
+    <title>REV-GEN-V01   /   Both editor roles must inherit a name from User. The application designer chooses which role specializes the other.  Both types still inherit the name directly from User.</title>
     <rect stroke-width="1.5" x="770" y="517" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="543.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="543.44" fill="#162F46">Relates classes with identical instances</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="543.44" fill="#162F46">Retains both required inheritance paths</text>
   <g id="REV-GEN-I01">
-    <title>REV-GEN-I01   /   All savings accounts are accounts. A checking account must be able to exist without being a savings account.  Every checking account is now classified as a savings account.</title>
+    <title>REV-GEN-I01   /   Every savings account is an account. Checking accounts must be possible without being savings accounts.  Every checking account is now classified as a savings account.</title>
     <rect stroke-width="1.5" x="770" y="568" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="594.1" fill="#A63824">Invalid</text>

@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/representation.svg) / [YAML files](../operations/representation/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Change representation operations and variants](../diagrams/representation.svg)
 
 ## Hierarchy to enumeration
 
-[`REP-HIER-ENUM`](../operations/representation/hierarchy-to-enumeration.yaml) (Class, composite, core)
+[`REP-HIER-ENUM`](../operations/representation/hierarchy-to-enumeration.yaml) (Class, Change representation, composite, core)
 
 Encode subtype choices as an enumeration.
 
@@ -34,7 +34,7 @@ There is no choice for a working student.
 
 ## Linking class to association class
 
-[`REP-LINK-ACL`](../operations/representation/link-to-association-class.yaml) (Class, composite, core)
+[`REP-LINK-ACL`](../operations/representation/link-to-association-class.yaml) (Class, Change representation, composite, core)
 
 Convert an ordinary linking class to an association class.
 
@@ -42,7 +42,7 @@ Convert an ordinary linking class to an association class.
 
 ### Valid — Preserves one record per participant pair (`REP-LINK-ACL-V01`)
 
-**Requirement** A person can join a given club only once. Record the start and end dates of that membership.
+**Requirement** A person can have at most one membership in total. Record the start and end dates of that membership.
 
 | Original | Modified |
 |---|---|
@@ -62,7 +62,7 @@ A second period cannot be recorded for the same pair.
 
 ## Attribute to association
 
-[`REP-ATTR-ASSOC`](../operations/representation/attribute-to-association.yaml) (Attribute, composite, core)
+[`REP-ATTR-ASSOC`](../operations/representation/attribute-to-association.yaml) (Attribute, Change representation, composite, core)
 
 Replace a typed attribute by an explicit association.
 
@@ -88,7 +88,7 @@ A department could have no manager.
 
 ## Association to association class
 
-[`REP-ASSOC-ACL`](../operations/representation/association-to-association-class.yaml) (Binary association, composite, core)
+[`REP-ASSOC-ACL`](../operations/representation/association-to-association-class.yaml) (Binary association, Change representation, composite, core)
 
 Reify an existing association as an association class.
 
@@ -114,33 +114,35 @@ A new student with no courses is excluded.
 
 ## Association to attribute
 
-[`REP-ASSOC-ATTR`](../operations/representation/association-to-attribute.yaml) (Binary association, composite, core)
+[`REP-ASSOC-ATTR`](../operations/representation/association-to-attribute.yaml) (Binary association, Change representation, composite, core)
 
 Encode an association as a typed attribute.
 
-**Requirement** Every account has one owner. A customer may own at most five accounts.
-
 **Applicability** A typed reference can express the intended target.
-
-**Original model**
-
-![Original model](examples/REP-ASSOC-ATTR-before.svg)
 
 ### Valid — Preserves the inverse multiplicity (`REP-ASSOC-ATTR-V01`)
 
-![Modified model](examples/REP-ASSOC-ATTR-V01-after.svg)
+**Requirement** Every account has one owner. A customer may own any number of accounts.
 
-The reference identifies the owner and the rule preserves the inverse limit.
+| Original | Modified |
+|---|---|
+| ![Original model](examples/REP-ASSOC-ATTR-before.svg) | ![Modified model](examples/REP-ASSOC-ATTR-V01-after.svg) |
+
+Each account has one owner and any number of accounts can refer to the same customer.
 
 ### Invalid — Loses a required inverse bound (`REP-ASSOC-ATTR-I01`)
 
-![Modified model](examples/REP-ASSOC-ATTR-I01-after.svg)
+**Requirement** Every account has one owner. A customer may own at most five accounts.
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/REP-ASSOC-ATTR-I01-before.svg) | ![Modified model](examples/REP-ASSOC-ATTR-I01-after.svg) |
 
 Six accounts could refer to the same customer.
 
 ## Association class to association
 
-[`REP-ACL-ASSOC`](../operations/representation/association-class-to-association.yaml) (Association class, composite, core)
+[`REP-ACL-ASSOC`](../operations/representation/association-class-to-association.yaml) (Association class, Change representation, composite, core)
 
 Replace an association class by an ordinary association.
 
@@ -168,11 +170,11 @@ The school can no longer recover the hours for each teacher.
 
 ## Association class to linking class
 
-[`REP-ACL-LINK`](../operations/representation/association-class-to-link.yaml) (Association class, composite, core)
+[`REP-ACL-LINK`](../operations/representation/association-class-to-link.yaml) (Association class, Change representation, composite, core)
 
 Replace an association class by an ordinary linking class.
 
-**Requirement** A student may enroll in the same course only once. Each association-class link is unique for its student–course pair.
+**Requirement** Each student can enroll in at most one course. Record the date of enrollment.
 
 **Applicability** The link can be represented by an ordinary class with two associations.
 
@@ -180,25 +182,25 @@ Replace an association class by an ordinary linking class.
 
 ![Original model](examples/REP-ACL-LINK-before.svg)
 
-### Valid — Enforces uniqueness of each participant pair (`REP-ACL-LINK-V01`)
+### Valid — Retains the enrollment limit (`REP-ACL-LINK-V01`)
 
 ![Modified model](examples/REP-ACL-LINK-V01-after.svg)
 
-A duplicate is still rejected.
+Each student still has at most one dated enrollment in a single course.
 
-### Invalid — Allows duplicate links for the same pair (`REP-ACL-LINK-I01`)
+### Invalid — Allows multiple enrollments (`REP-ACL-LINK-I01`)
 
 ![Modified model](examples/REP-ACL-LINK-I01-after.svg)
 
-Two distinct records can enroll the same student twice.
+Two records can enroll the same student in two courses.
 
 ## Enumeration to hierarchy
 
-[`REP-ENUM-HIER`](../operations/representation/enumeration-to-hierarchy.yaml) (Enumeration, composite, core)
+[`REP-ENUM-HIER`](../operations/representation/enumeration-to-hierarchy.yaml) (Enumeration, Change representation, composite, core)
 
 Represent literal choices as specializations.
 
-**Requirement** Each film must have exactly one genre, either horror or drama.
+**Requirement** A person may study, work, do both or do neither.
 
 **Applicability** Each literal can correspond to a concrete subtype.
 
@@ -206,21 +208,21 @@ Represent literal choices as specializations.
 
 ![Original model](examples/REP-ENUM-HIER-before.svg)
 
-### Valid — Requires exactly one subtype (`REP-ENUM-HIER-V01`)
+### Valid — Retains every permitted role combination (`REP-ENUM-HIER-V01`)
 
 ![Modified model](examples/REP-ENUM-HIER-V01-after.svg)
 
-Each film belongs to exactly one subtype.
+A concrete Person can hold neither role, and the two subtypes can overlap.
 
-### Invalid — Allows mutually exclusive subtypes to overlap (`REP-ENUM-HIER-I01`)
+### Invalid — Excludes a permitted role combination (`REP-ENUM-HIER-I01`)
 
 ![Modified model](examples/REP-ENUM-HIER-I01-after.svg)
 
-A film can now have two genres.
+A person who neither works nor studies has no concrete type.
 
 ## End bound to invariant
 
-[`REP-BOUND-INV`](../operations/representation/bound-to-invariant.yaml) (Association end, composite, extended)
+[`REP-BOUND-INV`](../operations/representation/bound-to-invariant.yaml) (Association end, Change representation, composite, extended)
 
 Replace an end bound with a predicate over linked instances.
 
@@ -246,7 +248,7 @@ Zero accounts now satisfies the rule.
 
 ## Invariant to end bound
 
-[`REP-INV-BOUND`](../operations/representation/invariant-to-bound.yaml) (Invariant, composite, extended)
+[`REP-INV-BOUND`](../operations/representation/invariant-to-bound.yaml) (Invariant, Change representation, composite, extended)
 
 Encode a cardinality predicate as an end bound.
 

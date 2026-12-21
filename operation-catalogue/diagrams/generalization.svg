@@ -65,7 +65,7 @@
     <title>Change whether every instance of the parent must belong to at least one subtype in the set.</title>
     <rect stroke-width="1.5" x="360" y="403" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="428.42" fill="#50677E">GEN-COVER</text>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="428.42" fill="#50677E">GEN-COVER (extended)</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="456.78" fill="#162F46">Change set coverage</text>
   <g id="GEN-COVER-V01">
     <title>GEN-COVER-V01   /   Every account is savings or checking.  The rule still excludes accounts of neither type.</title>
@@ -83,7 +83,7 @@
     <title>Change whether an instance may belong to several subtypes in the same set.</title>
     <rect stroke-width="1.5" x="360" y="527" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="552.42" fill="#50677E">GEN-DISJOINT</text>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="552.42" fill="#50677E">GEN-DISJOINT (extended)</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="580.78" fill="#162F46">Change set disjointness</text>
   <g id="GEN-DISJOINT-V01">
     <title>GEN-DISJOINT-V01   /   An account cannot be both savings and checking.  The independent rule still prevents dual membership.</title>

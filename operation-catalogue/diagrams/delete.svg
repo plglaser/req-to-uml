@@ -29,14 +29,14 @@
     <path stroke-linejoin="round" d="M294 959 H327 V1183 H360" stroke="#A5B6C7" />
     <path stroke-linejoin="round" d="M702 1183 H736 V1158 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M702 1183 H736 V1209 H770" stroke="#D47D67" />
-    <path stroke-linejoin="round" d="M294 959 H327 V1282 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 1282 H736 V1282 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M294 959 H327 V1380 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 1380 H736 V1355 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M702 1380 H736 V1406 H770" stroke="#D47D67" />
-    <path stroke-linejoin="round" d="M294 959 H327 V1504 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 1504 H736 V1479 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M702 1504 H736 V1530 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 959 H327 V1307 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 1307 H736 V1282 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 1307 H736 V1333 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 959 H327 V1431 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 1431 H736 V1406 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 1431 H736 V1457 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 959 H327 V1530 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 1530 H736 V1530 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M294 959 H327 V1628 H360" stroke="#A5B6C7" />
     <path stroke-linejoin="round" d="M702 1628 H736 V1603 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M702 1628 H736 V1654 H770" stroke="#D47D67" />
@@ -60,13 +60,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="180.42" fill="#50677E">DEL-CLS</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="208.78" fill="#162F46">Delete class</text>
   <g id="DEL-CLS-V01">
-    <title>DEL-CLS-V01   /   Each account must have an owner. Draft reports are optional.  Removing the unused draft leaves ownership intact.</title>
+    <title>DEL-CLS-V01   /   Record every account and its single customer owner. The bank does not require draft reporting.  Removing the unused draft leaves ownership intact.</title>
     <rect stroke-width="1.5" x="770" y="145" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="171.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="171.44" fill="#162F46">Removes an optional concept</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="171.44" fill="#162F46">Removes an extra concept</text>
   <g id="DEL-CLS-I01">
-    <title>DEL-CLS-I01   /   Each account must have an owner. Draft reports are optional.  The bank can no longer represent an account or its owner.</title>
+    <title>DEL-CLS-I01   /   Record every account and its single customer owner. The bank does not require draft reporting.  The bank can no longer represent an account or its owner.</title>
     <rect stroke-width="1.5" x="770" y="196" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="222.1" fill="#A63824">Invalid</text>
@@ -78,13 +78,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="304.42" fill="#50677E">DEL-ATTR</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="332.78" fill="#162F46">Delete attribute</text>
   <g id="DEL-ATTR-V01">
-    <title>DEL-ATTR-V01   /   Store the exact current balance. A rounded display string is optional.  The display string can be generated from the balance.</title>
+    <title>DEL-ATTR-V01   /   Every customer must have a first and last name. The designer may omit email support.  Both required names remain available.</title>
     <rect stroke-width="1.5" x="770" y="269" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="295.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="295.44" fill="#162F46">Removes a derivable value</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="295.44" fill="#162F46">Removes extra information</text>
   <g id="DEL-ATTR-I01">
-    <title>DEL-ATTR-I01   /   Store the exact current balance. A rounded display string is optional.  A rounded display string cannot recover the exact current balance.</title>
+    <title>DEL-ATTR-I01   /   Every customer must have a first and last name. The designer may omit email support.  An email address cannot establish the customer’s last name.</title>
     <rect stroke-width="1.5" x="770" y="320" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="346.1" fill="#A63824">Invalid</text>
@@ -96,23 +96,23 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="428.42" fill="#50677E">DEL-ASSOC</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="456.78" fill="#162F46">Delete association</text>
   <g id="DEL-ASSOC-V01">
-    <title>DEL-ASSOC-V01   /   Each student belongs to one class. The student’s school must be the school of that class.  Following the class still identifies the school.</title>
+    <title>DEL-ASSOC-V01   /   Record each student’s single school. The designer may omit the list of schools the student follows.  The attendance link still identifies exactly one school.</title>
     <rect stroke-width="1.5" x="770" y="393" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="419.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="419.44" fill="#162F46">Preserves the link through another path</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="419.44" fill="#162F46">Removes an extra relationship</text>
   <g id="DEL-ASSOC-I01">
-    <title>DEL-ASSOC-I01   /   Each student belongs to one class. The student’s school must be the school of that class.  Knowing the school does not identify the student’s class.</title>
+    <title>DEL-ASSOC-I01   /   Record each student’s single school. The designer may omit the list of schools the student follows.  Following a school gives no evidence that the student attends it.</title>
     <rect stroke-width="1.5" x="770" y="444" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="470.1" fill="#A63824">Invalid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="470.44" fill="#162F46">Loses a required relationship</text>
   <g id="DEL-NAME">
-    <title>Clear the name while retaining the association.</title>
+    <title>Delete the name while retaining the association.</title>
     <rect stroke-width="1.5" x="360" y="527" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="552.42" fill="#50677E">DEL-NAME</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="580.78" fill="#162F46">Clear association name</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="580.78" fill="#162F46">Delete association name</text>
   <g id="DEL-NAME-V01">
     <title>DEL-NAME-V01   /   Each flight has one departure airport and one arrival airport. The other link identifies arrival when departure is known.  The role identifies which airport the flight leaves.</title>
     <rect stroke-width="1.5" x="770" y="517" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
@@ -126,11 +126,11 @@
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="594.1" fill="#A63824">Invalid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="594.44" fill="#162F46">Makes parallel relationships indistinguishable</text>
   <g id="DEL-ROLE">
-    <title>Clear the role name while retaining the end.</title>
+    <title>Delete the role name while retaining the end.</title>
     <rect stroke-width="1.5" x="360" y="651" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="676.42" fill="#50677E">DEL-ROLE</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="704.78" fill="#162F46">Clear role name</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="704.78" fill="#162F46">Delete role name</text>
   <g id="DEL-ROLE-V01">
     <title>DEL-ROLE-V01   /   A family record distinguishes a parent from a child.  Read isParentOf in the direction of the triangle. The first person is still the parent.</title>
     <rect stroke-width="1.5" x="770" y="641" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
@@ -150,13 +150,13 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="800.42" fill="#50677E">DEL-ACL</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="828.78" fill="#162F46">Delete association class</text>
   <g id="DEL-ACL-V01">
-    <title>DEL-ACL-V01   /   Each teaching assignment records hours. Teachers may also bookmark schools.  The assignment and its hours remain available.</title>
+    <title>DEL-ACL-V01   /   Record the hours for each teacher–school assignment. The school leaves bookmark support to the designer.  The assignment and its hours remain available.</title>
     <rect stroke-width="1.5" x="770" y="765" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="791.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="791.44" fill="#162F46">Removes an optional relationship</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="791.44" fill="#162F46">Removes an extra relationship</text>
   <g id="DEL-ACL-I01">
-    <title>DEL-ACL-I01   /   Each teaching assignment records hours. Teachers may also bookmark schools.  There is no longer a place for hours per teacher and school.</title>
+    <title>DEL-ACL-I01   /   Record the hours for each teacher–school assignment. The school leaves bookmark support to the designer.  There is no longer a place for hours per teacher and school.</title>
     <rect stroke-width="1.5" x="770" y="816" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="842.1" fill="#A63824">Invalid</text>
@@ -179,90 +179,90 @@
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="966.1" fill="#A63824">Invalid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="966.44" fill="#162F46">Loses required inheritance</text>
-  <g id="DEL-MEMBER">
-    <title>Exclude a generalization from a set but retain the edge.</title>
+  <g id="DEL-ENUM">
+    <title>Remove an enumeration and account for all typed uses.</title>
     <rect stroke-width="1.5" x="360" y="1023" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1048.42" fill="#50677E">DEL-MEMBER</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1076.78" fill="#162F46">Remove generalization from set</text>
-  <g id="DEL-MEMBER-V01">
-    <title>DEL-MEMBER-V01   /   A savings account cannot also be a checking account.  The separate rule still prevents overlap.</title>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1048.42" fill="#50677E">DEL-ENUM</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1076.78" fill="#162F46">Delete enumeration</text>
+  <g id="DEL-ENUM-V01">
+    <title>DEL-ENUM-V01   /   An exchange must publish its supported currency codes. The exchange leaves the choice of whether to publish print formats to the designer.  No currency information is lost.</title>
     <rect stroke-width="1.5" x="770" y="1013" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1039.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1039.44" fill="#162F46">Keeps mutually exclusive subtypes disjoint</text>
-  <g id="DEL-MEMBER-I01">
-    <title>DEL-MEMBER-I01   /   A savings account cannot also be a checking account.  Savings is no longer subject to the exclusion.</title>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1039.44" fill="#162F46">Removes an optional value domain</text>
+  <g id="DEL-ENUM-I01">
+    <title>DEL-ENUM-I01   /   An exchange must publish its supported currency codes. The exchange leaves the choice of whether to publish print formats to the designer.  The exchange no longer publishes a currency domain.</title>
     <rect stroke-width="1.5" x="770" y="1064" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1090.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1090.44" fill="#162F46">Allows a forbidden subtype overlap</text>
-  <g id="DEL-SET">
-    <title>Dissolve a set while retaining its subtype edges.</title>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1090.44" fill="#162F46">Removes a required value domain</text>
+  <g id="DEL-LIT">
+    <title>Remove one literal from the domain.</title>
     <rect stroke-width="1.5" x="360" y="1147" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1172.42" fill="#50677E">DEL-SET</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1200.78" fill="#162F46">Delete generalization set</text>
-  <g id="DEL-SET-V01">
-    <title>DEL-SET-V01   /   An account cannot be both savings and checking.  The rule still excludes dual membership.</title>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1172.42" fill="#50677E">DEL-LIT</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1200.78" fill="#162F46">Delete literal</text>
+  <g id="DEL-LIT-V01">
+    <title>DEL-LIT-V01   /   The genre list must include Horror. The designer chooses which additional genres to include.  Only an optional choice disappears.</title>
     <rect stroke-width="1.5" x="770" y="1137" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1163.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1163.44" fill="#162F46">Keeps mutually exclusive subtypes disjoint</text>
-  <g id="DEL-SET-I01">
-    <title>DEL-SET-I01   /   An account cannot be both savings and checking.  Both types can now apply to a single account.</title>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1163.44" fill="#162F46">Removes an optional value</text>
+  <g id="DEL-LIT-I01">
+    <title>DEL-LIT-I01   /   The genre list must include Horror. The designer chooses which additional genres to include.  A horror film can no longer be classified correctly.</title>
     <rect stroke-width="1.5" x="770" y="1188" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1214.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1214.44" fill="#162F46">Allows a forbidden subtype overlap</text>
-  <g id="DEL-SET-NAME">
-    <title>Clear the name while retaining the set.</title>
-    <rect stroke-width="1.5" x="360" y="1246" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1214.44" fill="#162F46">Removes a required value</text>
+  <g id="DEL-MEMBER">
+    <title>Exclude a generalization from a set but retain the edge.</title>
+    <rect stroke-width="1.5" x="360" y="1271" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1271.42" fill="#50677E">DEL-SET-NAME</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1299.78" fill="#162F46">Delete set name</text>
-  <g id="DEL-SET-NAME-V01">
-    <title>DEL-SET-NAME-V01   /   Every account is either savings or checking, never both.  Only the name changes. The set still requires exactly one account type.</title>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1296.42" fill="#50677E">DEL-MEMBER (extended)</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1324.78" fill="#162F46">Remove generalization from set</text>
+  <g id="DEL-MEMBER-V01">
+    <title>DEL-MEMBER-V01   /   A savings account cannot also be a checking account.  The separate rule still prevents overlap.</title>
     <rect stroke-width="1.5" x="770" y="1261" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1287.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1287.44" fill="#162F46">Preserves the classification rules</text>
-  <g id="DEL-ENUM">
-    <title>Remove an enumeration and account for all typed uses.</title>
-    <rect stroke-width="1.5" x="360" y="1344" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1287.44" fill="#162F46">Keeps mutually exclusive subtypes disjoint</text>
+  <g id="DEL-MEMBER-I01">
+    <title>DEL-MEMBER-I01   /   A savings account cannot also be a checking account.  Savings is no longer subject to the exclusion.</title>
+    <rect stroke-width="1.5" x="770" y="1312" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1369.42" fill="#50677E">DEL-ENUM</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1397.78" fill="#162F46">Delete enumeration</text>
-  <g id="DEL-ENUM-V01">
-    <title>DEL-ENUM-V01   /   An exchange must publish its supported currency codes. Print formats are optional.  No currency information is lost.</title>
-    <rect stroke-width="1.5" x="770" y="1334" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1338.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1338.44" fill="#162F46">Allows a forbidden subtype overlap</text>
+  <g id="DEL-SET">
+    <title>Dissolve a set while retaining its subtype edges.</title>
+    <rect stroke-width="1.5" x="360" y="1395" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1360.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1360.44" fill="#162F46">Removes an optional value domain</text>
-  <g id="DEL-ENUM-I01">
-    <title>DEL-ENUM-I01   /   An exchange must publish its supported currency codes. Print formats are optional.  The exchange no longer publishes a currency domain.</title>
-    <rect stroke-width="1.5" x="770" y="1385" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1420.42" fill="#50677E">DEL-SET (extended)</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1448.78" fill="#162F46">Delete generalization set</text>
+  <g id="DEL-SET-V01">
+    <title>DEL-SET-V01   /   An account cannot be both savings and checking.  The rule still excludes dual membership.</title>
+    <rect stroke-width="1.5" x="770" y="1385" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1411.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1411.44" fill="#162F46">Removes a required value domain</text>
-  <g id="DEL-LIT">
-    <title>Remove one literal from the domain.</title>
-    <rect stroke-width="1.5" x="360" y="1468" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1411.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1411.44" fill="#162F46">Keeps mutually exclusive subtypes disjoint</text>
+  <g id="DEL-SET-I01">
+    <title>DEL-SET-I01   /   An account cannot be both savings and checking.  Both types can now apply to a single account.</title>
+    <rect stroke-width="1.5" x="770" y="1436" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1493.42" fill="#50677E">DEL-LIT</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1521.78" fill="#162F46">Delete literal</text>
-  <g id="DEL-LIT-V01">
-    <title>DEL-LIT-V01   /   Horror must be available. Documentary is optional.  Only an optional choice disappears.</title>
-    <rect stroke-width="1.5" x="770" y="1458" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1462.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1462.44" fill="#162F46">Allows a forbidden subtype overlap</text>
+  <g id="DEL-SET-NAME">
+    <title>Clear the name while retaining the set.</title>
+    <rect stroke-width="1.5" x="360" y="1494" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1484.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1484.44" fill="#162F46">Removes an optional value</text>
-  <g id="DEL-LIT-I01">
-    <title>DEL-LIT-I01   /   Horror must be available. Documentary is optional.  A horror film can no longer be classified correctly.</title>
-    <rect stroke-width="1.5" x="770" y="1509" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1519.42" fill="#50677E">DEL-SET-NAME (extended)</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1547.78" fill="#162F46">Delete set name</text>
+  <g id="DEL-SET-NAME-V01">
+    <title>DEL-SET-NAME-V01   /   Every account is either savings or checking, never both.  Only the name changes. The set still requires exactly one account type.</title>
+    <rect stroke-width="1.5" x="770" y="1509" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1535.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1535.44" fill="#162F46">Removes a required value</text>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1535.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1535.44" fill="#162F46">Preserves the classification rules</text>
   <g id="DEL-INV">
     <title>Remove an invariant from its context.</title>
     <rect stroke-width="1.5" x="360" y="1592" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />

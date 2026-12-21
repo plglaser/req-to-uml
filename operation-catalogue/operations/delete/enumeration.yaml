@@ -4,7 +4,7 @@ name: Delete enumeration
 target: ENU
 definition: Remove an enumeration and account for all typed uses.
 applies_when: No unresolved typed uses or literal references will remain.
-requirement: "An exchange must publish its supported currency codes. Print formats are optional."
+requirement: "An exchange must publish its supported currency codes. The exchange leaves the choice of whether to publish print formats to the designer."
 format: plantuml
 before: |-
   enum CurrencyCode <<enumeration>> {

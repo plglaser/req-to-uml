@@ -55,6 +55,16 @@ def validate(op, prefix, targets, seen, path):
         raise ValueError(f"{path}: variants required")
     if op.get("format", "fragment") not in ("fragment", "plantuml"):
         raise ValueError(f"{path}: unknown example format")
+    if op.get("scope", "core") == "core":
+        if op["target"] in {"INV", "SET"}:
+            raise ValueError(f"{path}: extended construct in core")
+        # Explicit predicates and generalization sets use PlantUML notes.
+        for row in (op, *op["variants"]):
+            for field in ("before", "after"):
+                if re.search(r"^\s*note\s+(?!:)", row.get(field) or "", re.MULTILINE):
+                    raise ValueError(
+                        f"{path}: core examples must omit constraint notes"
+                    )
     present = set()
     for v in op["variants"]:
         require_text(v, ("id", "name", "effect", "after", "rationale"), path)
@@ -83,6 +93,33 @@ def validate(op, prefix, targets, seen, path):
     if set(op.get("limitations", {})) != missing:
         raise ValueError(f"{path}: explain exactly the missing effects {missing}")
     require_text(op.get("limitations", {}), missing, path)
+
+
+def index_properties(families, targets, properties):
+    atomic = {
+        op["id"]: op
+        for f in families.values()
+        if f["kind"] == "atomic"
+        for op in f["operations"]
+    }
+    if set(properties) != set(targets):
+        raise ValueError("Property matrix must cover each construct")
+    for target, rows in properties.items():
+        for row_index, (label, ids) in enumerate(rows.items()):
+            if not label.strip() or not ids:
+                raise ValueError(f"Empty property row for {target}")
+            for order, key in enumerate(ids):
+                op = atomic.pop(key, None)
+                if not op or op["target"] != target:
+                    raise ValueError(
+                        f"Unknown, misplaced or repeated atomic operation {key}"
+                    )
+                op["property"] = label
+                op["property_order"] = (row_index, order)
+    if atomic:
+        raise ValueError(
+            f"Missing atomic operations in property matrix: {sorted(atomic)}"
+        )
 
 
 def load(base=BASE):
@@ -115,6 +152,7 @@ def load(base=BASE):
                 op["id"],
             )
         )
+    index_properties(families, targets, data["properties"])
     return families, targets
 
 
@@ -122,11 +160,56 @@ def counts(ops):
     return Counter(v["effect"] for o in ops for v in o["variants"])
 
 
+def constructs(families, targets):
+    out = [
+        "# Operations by construct",
+        "",
+        "[By family](coverage.md) · [Scope](../scope.md)",
+        "",
+    ]
+    for scope in ("core", "extended"):
+        groups = {
+            kind: [
+                o
+                for f in families.values()
+                if f["kind"] == kind
+                for o in f["operations"]
+                if o.get("scope", "core") == scope
+            ]
+            for kind in ("atomic", "composite")
+        }
+        out += [f"## {scope.title()} ({sum(map(len, groups.values()))})", ""]
+        for kind, ops in groups.items():
+            column = "Property" if kind == "atomic" else "Family"
+            out += [
+                f"### {kind.title()} operations ({len(ops)})",
+                "",
+                f"| Construct | {column} | Operations |",
+                "|---|---|---|",
+            ]
+            for target, name in targets.items():
+                entries = [o for o in ops if o["target"] == target]
+                rows = {}
+                for op in sorted(entries, key=lambda o: o.get("property_order", ())):
+                    family = families[op["family"]]
+                    label = op.get("property", family["name"])
+                    anchor = op["name"].lower().replace(" ", "-")
+                    rows.setdefault(label, []).append(
+                        f"[{op['name']}]({family['folder']}.md#{anchor})"
+                    )
+                for label, links in rows.items():
+                    out.append(f"| {name} | {label} | {' · '.join(links)} |")
+            out.append("")
+    return "\n".join(out)
+
+
 def coverage(families, targets):
     ops = [o for f in families.values() for o in f["operations"]]
     totals = counts(ops)
     out = [
         "# Operation coverage",
+        "",
+        "[By construct and property](constructs.md) · [By family](#operation-coverage)",
         "",
         (
             f"{len(families)} families, {len(ops)} operations, {totals['preserving']} preserving and {totals['violating']} violating patterns. "
@@ -175,7 +258,7 @@ def family_page(f, targets):
         "",
         f"[All families](coverage.md) / [Tree](../diagrams/{folder}.svg) / [YAML files](../operations/{folder}/)",
         "",
-        "These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.",
+        "Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.",
         "",
         f"![{f['name']} operations and variants](../diagrams/{folder}.svg)",
         "",
@@ -184,7 +267,7 @@ def family_page(f, targets):
         out += [
             f"## {op['name']}",
             "",
-            f"[`{op['id']}`](../{op['source']}) ({targets[op['target']]}, {f['kind']}, {op.get('scope', 'core')})",
+            f"[`{op['id']}`](../{op['source']}) ({targets[op['target']]}, {op.get('property', f['name'])}, {f['kind']}, {op.get('scope', 'core')})",
             "",
             op["definition"],
             "",
@@ -212,7 +295,10 @@ def family_page(f, targets):
                 )
             out.append("")
         for effect, reason in op.get("limitations", {}).items():
-            out += [f"**No {effect} variant.** {reason}", ""]
+            out += [
+                f"**{'Valid' if effect == 'preserving' else 'Invalid'} — N/A.** {reason}",
+                "",
+            ]
     return "\n".join(out)
 
 
@@ -236,6 +322,7 @@ def main():
     outputs = {
         "generated/inventory.md": inventory(),
         "generated/coverage.md": coverage(families, targets),
+        "generated/constructs.md": constructs(families, targets),
     }
     for f in families.values():
         outputs[f"generated/{f['folder']}.md"] = family_page(f, targets)

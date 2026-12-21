@@ -2,17 +2,17 @@
 
 [All families](coverage.md) / [Tree](../diagrams/navigability.svg) / [YAML files](../operations/navigability/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Change navigability operations and variants](../diagrams/navigability.svg)
 
 ## Disable navigation
 
-[`NAV-DISABLE`](../operations/navigability/disable.yaml) (Association end, atomic, core)
+[`NAV-DISABLE`](../operations/navigability/disable.yaml) (Association end, Navigability, atomic, core)
 
 Make a known navigable end non-navigable.
 
-**Requirement** Staff must be able to reach a passenger from a ticket. Reverse navigation is optional.
+**Requirement** Staff must be able to reach a passenger from a ticket. The designer may omit reverse navigation.
 
 **Applicability** The end is explicitly navigable and can be marked non-navigable.
 
@@ -34,7 +34,7 @@ Starting at a ticket no longer leads to its passenger.
 
 ## Enable navigation
 
-[`NAV-ENABLE`](../operations/navigability/enable.yaml) (Association end, atomic, core)
+[`NAV-ENABLE`](../operations/navigability/enable.yaml) (Association end, Navigability, atomic, core)
 
 Make a known non-navigable end navigable.
 

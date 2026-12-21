@@ -2,6 +2,7 @@ id: REN-SET
 family: REN
 name: Rename generalization set
 target: SET
+scope: extended
 definition: Rename a named generalization set.
 applies_when: The target has a name and a distinct replacement is available. Update references consistently.
 limitations:

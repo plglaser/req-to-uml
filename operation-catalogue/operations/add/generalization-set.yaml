@@ -2,6 +2,7 @@ id: ADD-SET
 family: ADD
 name: Add generalization set
 target: SET
+scope: extended
 definition: Group existing generalizations sharing a general classifier.
 applies_when: Existing subtype edges share one parent.
 requirement: "A person may study and work at the same time, or do neither."

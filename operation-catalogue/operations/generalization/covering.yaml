@@ -2,6 +2,7 @@ id: GEN-COVER
 family: GEN
 name: Change set coverage
 target: SET
+scope: extended
 definition: Change whether every instance of the parent must belong to at least one subtype in the set.
 applies_when: The set and all its members are known.
 requirement: "Every account is savings or checking."

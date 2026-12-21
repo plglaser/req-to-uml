@@ -2,6 +2,7 @@ id: ADD-MEMBER
 family: ADD
 name: Add generalization to set
 target: SET
+scope: extended
 definition: Include a generalization in an existing set.
 applies_when: An additional subtype edge shares the general classifier of the set.
 requirement: "A tutor may also be a student."

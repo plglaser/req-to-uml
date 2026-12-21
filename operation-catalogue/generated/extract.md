@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/extract.svg) / [YAML files](../operations/extract/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Extract operations and variants](../diagrams/extract.svg)
 
 ## Extract superclass
 
-[`EXT-SUPER`](../operations/extract/superclass.yaml) (Class, composite, core)
+[`EXT-SUPER`](../operations/extract/superclass.yaml) (Class, Extract, composite, core)
 
 Factor shared features into a new superclass.
 
@@ -34,7 +34,7 @@ Student now inherits the mandatory staffNumber field. A student without one cann
 
 ## Extract value class
 
-[`EXT-VALUE`](../operations/extract/value.yaml) (Class, composite, core)
+[`EXT-VALUE`](../operations/extract/value.yaml) (Class, Extract, composite, core)
 
 Group attributes in a separate value class with an ownership path.
 
@@ -60,7 +60,7 @@ A customer can now exist without either name.
 
 ## Extract linking class
 
-[`EXT-LINK`](../operations/extract/link.yaml) (Binary association, composite, core)
+[`EXT-LINK`](../operations/extract/link.yaml) (Binary association, Extract, composite, core)
 
 Replace a direct association with a linking class and two associations.
 
@@ -86,7 +86,7 @@ An ownership record can lack a customer. Its account then has no owner.
 
 ## Insert intermediate class
 
-[`EXT-MIDDLE`](../operations/extract/intermediate.yaml) (Generalization, composite, core)
+[`EXT-MIDDLE`](../operations/extract/intermediate.yaml) (Generalization, Extract, composite, core)
 
 Insert an intermediate superclass into a hierarchy.
 

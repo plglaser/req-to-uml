@@ -17,14 +17,14 @@
     <path stroke-linejoin="round" d="M294 649 H327 V687 H360" stroke="#A5B6C7" />
     <path stroke-linejoin="round" d="M702 687 H736 V662 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M702 687 H736 V713 H770" stroke="#D47D67" />
-    <path stroke-linejoin="round" d="M294 649 H327 V786 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 786 H736 V786 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M294 649 H327 V884 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 884 H736 V859 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M702 884 H736 V910 H770" stroke="#D47D67" />
-    <path stroke-linejoin="round" d="M294 649 H327 V1008 H360" stroke="#A5B6C7" />
-    <path stroke-linejoin="round" d="M702 1008 H736 V983 H770" stroke="#459D85" />
-    <path stroke-linejoin="round" d="M702 1008 H736 V1034 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 649 H327 V811 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 811 H736 V786 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 811 H736 V837 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 649 H327 V935 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 935 H736 V910 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 935 H736 V961 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 649 H327 V1034 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 1034 H736 V1034 H770" stroke="#459D85" />
     <path stroke-linejoin="round" d="M294 649 H327 V1107 H360" stroke="#A5B6C7" />
     <path stroke-linejoin="round" d="M702 1107 H736 V1107 H770" stroke="#459D85" />
   </g>
@@ -128,54 +128,54 @@
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="718.1" fill="#A63824">Invalid</text>
   <text font-weight="400" font-size="16" pointer-events="none" x="860" y="718.44" fill="#162F46">Names a different kind of link</text>
-  <g id="REN-SET">
-    <title>Rename a named generalization set.</title>
-    <rect stroke-width="1.5" x="360" y="750" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  <g id="REN-ENUM">
+    <title>Rename the enumeration and update its type references.</title>
+    <rect stroke-width="1.5" x="360" y="775" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="775.42" fill="#50677E">REN-SET</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="803.78" fill="#162F46">Rename generalization set</text>
-  <g id="REN-SET-V01">
-    <title>REN-SET-V01   /   Each account is either a savings account or a checking account, never both.  The set still covers both types and excludes overlap.</title>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="800.42" fill="#50677E">REN-ENUM</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="828.78" fill="#162F46">Rename enumeration</text>
+  <g id="REN-ENUM-V01">
+    <title>REN-ENUM-V01   /   Each film has a genre.  The type still classifies films.</title>
     <rect stroke-width="1.5" x="770" y="765" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="791.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="791.44" fill="#162F46">Preserves the classification rules</text>
-  <g id="REN-ENUM">
-    <title>Rename the enumeration and update its type references.</title>
-    <rect stroke-width="1.5" x="360" y="848" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
-  </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="873.42" fill="#50677E">REN-ENUM</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="901.78" fill="#162F46">Rename enumeration</text>
-  <g id="REN-ENUM-V01">
-    <title>REN-ENUM-V01   /   Each film has a genre.  The type still classifies films.</title>
-    <rect stroke-width="1.5" x="770" y="838" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
-  </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="864.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="864.44" fill="#162F46">Names the same value domain</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="791.44" fill="#162F46">Names the same value domain</text>
   <g id="REN-ENUM-I01">
     <title>REN-ENUM-I01   /   Each film has a genre.  What a viewer likes is a different fact from the genre of a film.</title>
-    <rect stroke-width="1.5" x="770" y="889" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+    <rect stroke-width="1.5" x="770" y="816" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="915.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="915.44" fill="#162F46">Names a different value domain</text>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="842.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="842.44" fill="#162F46">Names a different value domain</text>
   <g id="REN-LIT">
     <title>Rename one literal and update references within its domain.</title>
-    <rect stroke-width="1.5" x="360" y="972" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+    <rect stroke-width="1.5" x="360" y="899" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
   </g>
-  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="997.42" fill="#50677E">REN-LIT</text>
-  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1025.78" fill="#162F46">Rename literal</text>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="924.42" fill="#50677E">REN-LIT</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="952.78" fill="#162F46">Rename literal</text>
   <g id="REN-LIT-V01">
     <title>REN-LIT-V01   /   Horror must be available as a film genre.  Both names refer to the same category.</title>
-    <rect stroke-width="1.5" x="770" y="962" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+    <rect stroke-width="1.5" x="770" y="889" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="988.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="988.44" fill="#162F46">Names the same value</text>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="915.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="915.44" fill="#162F46">Names the same value</text>
   <g id="REN-LIT-I01">
     <title>REN-LIT-I01   /   Horror must be available as a film genre.  Horror can no longer be selected.</title>
-    <rect stroke-width="1.5" x="770" y="1013" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+    <rect stroke-width="1.5" x="770" y="940" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
-  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1039.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1039.44" fill="#162F46">Names a different value</text>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="966.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="966.44" fill="#162F46">Names a different value</text>
+  <g id="REN-SET">
+    <title>Rename a named generalization set.</title>
+    <rect stroke-width="1.5" x="360" y="998" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1023.42" fill="#50677E">REN-SET (extended)</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1051.78" fill="#162F46">Rename generalization set</text>
+  <g id="REN-SET-V01">
+    <title>REN-SET-V01   /   Each account is either a savings account or a checking account, never both.  The set still covers both types and excludes overlap.</title>
+    <rect stroke-width="1.5" x="770" y="1013" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1039.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1039.44" fill="#162F46">Preserves the classification rules</text>
   <g id="REN-INV">
     <title>Rename a named invariant without editing its predicate.</title>
     <rect stroke-width="1.5" x="360" y="1071" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />

@@ -4,7 +4,7 @@ name: Delete class
 target: CLS
 definition: Remove a class and record all dependent removals.
 applies_when: All incident references and lost members are accounted for.
-requirement: "Each account must have an owner. Draft reports are optional."
+requirement: "Record every account and its single customer owner. The bank does not require draft reporting."
 format: plantuml
 before: |-
   Customer "1" - "0..*" Account : owns
@@ -12,7 +12,7 @@ before: |-
 variants:
   - id: DEL-CLS-V01
     effect: preserving
-    name: Removes an optional concept
+    name: Removes an extra concept
     after: |-
       Customer "1" - "0..*" Account : owns
     rationale: "Removing the unused draft leaves ownership intact."

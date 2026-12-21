@@ -4,7 +4,7 @@ name: Add association class
 target: ACL
 definition: Create an association class with its two ends.
 applies_when: Two participants can be related by a new association class.
-requirement: "A school may let students bookmark courses. A student must be able to enroll without any bookmarks."
+requirement: "A school can choose whether to track course completions. If it does, every completion must record its date."
 format: plantuml
 before: |-
   class Student
@@ -12,23 +12,23 @@ before: |-
 variants:
   - id: ADD-ACL-V01
     effect: preserving
-    name: Keeps participation optional
+    name: Records the required link information
     after: |-
-      Student "0..*" - "0..*" Course
-      class Bookmark {
-        note : String [0..1]
+      Student "*" - "*" Course
+      class Completion {
+        completedOn : Date
       }
-      (Student, Course) .. Bookmark
-    highlight: ["Bookmark", "note : String [0..1]"]
-    rationale: "The minimum of zero lets a student enroll without bookmarking a course."
+      (Student, Course) .. Completion
+    highlight: ["Completion", "completedOn : Date"]
+    rationale: "Each completed student–course pair has a date."
   - id: ADD-ACL-I01
     effect: violating
-    name: Makes optional participation mandatory
+    name: Omits required link information
     after: |-
-      Student "0..*" - "1..*" Course
-      class Bookmark {
-        note : String [0..1]
+      Student "*" - "*" Course
+      class Completion {
+        comment : String
       }
-      (Student, Course) .. Bookmark
-    highlight: ["Bookmark", "1..*"]
-    rationale: "A new student with no bookmarks is excluded."
+      (Student, Course) .. Completion
+    highlight: ["Completion", "comment : String"]
+    rationale: "A completion with only the comment “passed” leaves its date unknown."

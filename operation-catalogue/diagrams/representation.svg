@@ -68,7 +68,7 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="304.42" fill="#50677E">REP-LINK-ACL</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="332.78" fill="#162F46">Linking class to association class</text>
   <g id="REP-LINK-ACL-V01">
-    <title>REP-LINK-ACL-V01   /   A person can join a given club only once. Record the start and end dates of that membership.  The dates remain attached to the same person and club.</title>
+    <title>REP-LINK-ACL-V01   /   A person can have at most one membership in total. Record the start and end dates of that membership.  The dates remain attached to the same person and club.</title>
     <rect stroke-width="1.5" x="770" y="269" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="295.1" fill="#08634E">Valid</text>
@@ -122,7 +122,7 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="676.42" fill="#50677E">REP-ASSOC-ATTR</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="704.78" fill="#162F46">Association to attribute</text>
   <g id="REP-ASSOC-ATTR-V01">
-    <title>REP-ASSOC-ATTR-V01   /   Every account has one owner. A customer may own at most five accounts.  The reference identifies the owner and the rule preserves the inverse limit.</title>
+    <title>REP-ASSOC-ATTR-V01   /   Every account has one owner. A customer may own any number of accounts.  Each account has one owner and any number of accounts can refer to the same customer.</title>
     <rect stroke-width="1.5" x="770" y="641" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="667.1" fill="#08634E">Valid</text>
@@ -158,17 +158,17 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="924.42" fill="#50677E">REP-ACL-LINK</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="952.78" fill="#162F46">Association class to linking class</text>
   <g id="REP-ACL-LINK-V01">
-    <title>REP-ACL-LINK-V01   /   A student may enroll in the same course only once. Each association-class link is unique for its student–course pair.  A duplicate is still rejected.</title>
+    <title>REP-ACL-LINK-V01   /   Each student can enroll in at most one course. Record the date of enrollment.  Each student still has at most one dated enrollment in a single course.</title>
     <rect stroke-width="1.5" x="770" y="889" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="915.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="915.44" fill="#162F46">Enforces uniqueness of each participant pair</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="915.44" fill="#162F46">Retains the enrollment limit</text>
   <g id="REP-ACL-LINK-I01">
-    <title>REP-ACL-LINK-I01   /   A student may enroll in the same course only once. Each association-class link is unique for its student–course pair.  Two distinct records can enroll the same student twice.</title>
+    <title>REP-ACL-LINK-I01   /   Each student can enroll in at most one course. Record the date of enrollment.  Two records can enroll the same student in two courses.</title>
     <rect stroke-width="1.5" x="770" y="940" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="966.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="966.44" fill="#162F46">Allows duplicate links for the same pair</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="966.44" fill="#162F46">Allows multiple enrollments</text>
   <g id="REP-ENUM-HIER">
     <title>Represent literal choices as specializations.</title>
     <rect stroke-width="1.5" x="360" y="1023" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
@@ -176,17 +176,17 @@
   <text font-weight="700" font-size="13" pointer-events="none" x="376" y="1048.42" fill="#50677E">REP-ENUM-HIER</text>
   <text font-weight="700" font-size="17" pointer-events="none" x="376" y="1076.78" fill="#162F46">Enumeration to hierarchy</text>
   <g id="REP-ENUM-HIER-V01">
-    <title>REP-ENUM-HIER-V01   /   Each film must have exactly one genre, either horror or drama.  Each film belongs to exactly one subtype.</title>
+    <title>REP-ENUM-HIER-V01   /   A person may study, work, do both or do neither.  A concrete Person can hold neither role, and the two subtypes can overlap.</title>
     <rect stroke-width="1.5" x="770" y="1013" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1039.1" fill="#08634E">Valid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1039.44" fill="#162F46">Requires exactly one subtype</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1039.44" fill="#162F46">Retains every permitted role combination</text>
   <g id="REP-ENUM-HIER-I01">
-    <title>REP-ENUM-HIER-I01   /   Each film must have exactly one genre, either horror or drama.  A film can now have two genres.</title>
+    <title>REP-ENUM-HIER-I01   /   A person may study, work, do both or do neither.  A person who neither works nor studies has no concrete type.</title>
     <rect stroke-width="1.5" x="770" y="1064" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
   </g>
   <text font-weight="700" font-size="15" pointer-events="none" x="785" y="1090.1" fill="#A63824">Invalid</text>
-  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1090.44" fill="#162F46">Allows mutually exclusive subtypes to overlap</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="1090.44" fill="#162F46">Excludes a permitted role combination</text>
   <g id="REP-BOUND-INV">
     <title>Replace an end bound with a predicate over linked instances.</title>
     <rect stroke-width="1.5" x="360" y="1147" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />

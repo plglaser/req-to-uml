@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/aggregation.svg) / [YAML files](../operations/aggregation/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Change aggregation operations and variants](../diagrams/aggregation.svg)
 
 ## Change aggregation kind
 
-[`REL-KIND`](../operations/aggregation/kind.yaml) (Association end, atomic, core)
+[`REL-KIND`](../operations/aggregation/kind.yaml) (Association end, Aggregation, atomic, core)
 
 Set aggregation at one end to none, shared or composite.
 

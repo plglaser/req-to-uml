@@ -1,8 +1,8 @@
 id: DEL-NAME
 family: DEL
-name: Clear association name
+name: Delete association name
 target: ASC
-definition: Clear the name while retaining the association.
+definition: Delete the name while retaining the association.
 applies_when: The relationship has a label and remains structurally well formed without it.
 requirement: "Each flight has one departure airport and one arrival airport. The other link identifies arrival when departure is known."
 format: plantuml

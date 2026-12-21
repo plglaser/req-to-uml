@@ -4,10 +4,10 @@ name: Association to attribute
 target: ASC
 definition: Encode an association as a typed attribute.
 applies_when: A typed reference can express the intended target.
-requirement: "Every account has one owner. A customer may own at most five accounts."
+requirement: "Every account has one owner. A customer may own any number of accounts."
 format: plantuml
 before: |-
-  Customer "1" - "0..5" Account
+  Customer "1" - "0..*" Account
 variants:
   - id: REP-ASSOC-ATTR-V01
     effect: preserving
@@ -17,14 +17,14 @@ variants:
         owner : Customer
       }
       class Customer
-      note bottom of Customer
-        {At most five accounts per owner}
-      end note
     highlight: ["owner : Customer"]
-    rationale: "The reference identifies the owner and the rule preserves the inverse limit."
+    rationale: "Each account has one owner and any number of accounts can refer to the same customer."
   - id: REP-ASSOC-ATTR-I01
     effect: violating
     name: Loses a required inverse bound
+    requirement: "Every account has one owner. A customer may own at most five accounts."
+    before: |-
+      Customer "1" - "0..5" Account
     after: |-
       class Account {
         owner : Customer

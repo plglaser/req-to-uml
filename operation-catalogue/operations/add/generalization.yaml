@@ -4,7 +4,7 @@ name: Add generalization
 target: GEN
 definition: Make one class a subtype of another so that it inherits the parent’s features.
 applies_when: The classifiers are distinct and the new edge creates no inheritance cycle.
-requirement: "Every student is a person. Employment is optional."
+requirement: "Every student is a person. Students must be able to study without being employed."
 format: plantuml
 before: |-
   Person <|-- Learner

@@ -4,7 +4,7 @@ name: Move literal
 target: LIT
 definition: Transfer a literal between enumeration domains.
 applies_when: The source owns the literal and the destination admits it without collision.
-requirement: "A traffic signal must support red. Amber is optional."
+requirement: "A traffic signal must support red. The designer may omit support for amber."
 format: plantuml
 before: |-
   enum Signal <<enumeration>> {

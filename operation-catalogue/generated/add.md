@@ -2,17 +2,17 @@
 
 [All families](coverage.md) / [Tree](../diagrams/add.svg) / [YAML files](../operations/add/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Add operations and variants](../diagrams/add.svg)
 
 ## Add class
 
-[`ADD-CLS`](../operations/add/class.yaml) (Class, atomic, core)
+[`ADD-CLS`](../operations/add/class.yaml) (Class, Presence, atomic, core)
 
 Introduce a distinct class with a name that is available in the model.
 
-**Requirement** The billing system may store receipts but must never represent biometric profiles.
+**Requirement** The billing schema must include invoices and must exclude biometric profiles. The designer may include receipts.
 
 **Applicability** A fresh classifier name is available.
 
@@ -34,11 +34,11 @@ Even an unused profile class violates the explicit ban.
 
 ## Add attribute
 
-[`ADD-ATTR`](../operations/add/attribute.yaml) (Attribute, atomic, core)
+[`ADD-ATTR`](../operations/add/attribute.yaml) (Attribute, Presence, atomic, core)
 
 Declare a new attribute on a class and specify its type and multiplicity.
 
-**Requirement** Customers can register with just a first and last name. A middle name is optional. The bank must never store birth dates.
+**Requirement** Registration requires only a first and last name. The bank allows designers to include a middle name field and forbids collecting dates of birth.
 
 **Applicability** An owner exists and the new property is distinct.
 
@@ -56,15 +56,15 @@ A customer can still register without a middle name.
 
 ![Modified model](examples/ADD-ATTR-I01-after.svg)
 
-The new field stores prohibited information.
+Even an optional field allows the bank to record a prohibited birth date.
 
 ## Add association
 
-[`ADD-ASSOC`](../operations/add/association.yaml) (Binary association, atomic, core)
+[`ADD-ASSOC`](../operations/add/association.yaml) (Binary association, Presence, atomic, core)
 
 Introduce a relationship with both ends and their bounds.
 
-**Requirement** Students can study alone. If the school records mentoring, each student may have at most one mentor.
+**Requirement** The student directory must never record which students rated which courses. The designer may include course bookmarks.
 
 **Applicability** Both participant types exist and both ends can be specified.
 
@@ -72,21 +72,21 @@ Introduce a relationship with both ends and their bounds.
 
 ![Original model](examples/ADD-ASSOC-before.svg)
 
-### Valid — Keeps participation optional (`ADD-ASSOC-V01`)
+### Valid — Introduces a permitted relationship (`ADD-ASSOC-V01`)
 
 ![Modified model](examples/ADD-ASSOC-V01-after.svg)
 
-Zero mentors is permitted.
+A bookmark reveals no rating history.
 
-### Invalid — Makes optional participation mandatory (`ADD-ASSOC-I01`)
+### Invalid — Introduces a relationship that violates a requirement (`ADD-ASSOC-I01`)
 
 ![Modified model](examples/ADD-ASSOC-I01-after.svg)
 
-A student who studies alone cannot be represented.
+A single link identifies a student who rated a particular course.
 
-## Name an association
+## Add association name
 
-[`ADD-NAME`](../operations/add/association-name.yaml) (Binary association, atomic, core)
+[`ADD-NAME`](../operations/add/association-name.yaml) (Binary association, Name, atomic, core)
 
 Name a previously unnamed association.
 
@@ -110,9 +110,9 @@ The label states what the existing ownership link means.
 
 An audit does not establish who owns the account.
 
-## Name an association end
+## Add role name
 
-[`ADD-ROLE`](../operations/add/role.yaml) (Association end, atomic, core)
+[`ADD-ROLE`](../operations/add/role.yaml) (Association end, Role name, atomic, core)
 
 Name a previously unnamed end.
 
@@ -138,11 +138,11 @@ Someone may apply without being employed.
 
 ## Add association class
 
-[`ADD-ACL`](../operations/add/association-class.yaml) (Association class, atomic, core)
+[`ADD-ACL`](../operations/add/association-class.yaml) (Association class, Presence, atomic, core)
 
 Create an association class with its two ends.
 
-**Requirement** A school may let students bookmark courses. A student must be able to enroll without any bookmarks.
+**Requirement** A school can choose whether to track course completions. If it does, every completion must record its date.
 
 **Applicability** Two participants can be related by a new association class.
 
@@ -150,25 +150,25 @@ Create an association class with its two ends.
 
 ![Original model](examples/ADD-ACL-before.svg)
 
-### Valid — Keeps participation optional (`ADD-ACL-V01`)
+### Valid — Records the required link information (`ADD-ACL-V01`)
 
 ![Modified model](examples/ADD-ACL-V01-after.svg)
 
-The minimum of zero lets a student enroll without bookmarking a course.
+Each completed student–course pair has a date.
 
-### Invalid — Makes optional participation mandatory (`ADD-ACL-I01`)
+### Invalid — Omits required link information (`ADD-ACL-I01`)
 
 ![Modified model](examples/ADD-ACL-I01-after.svg)
 
-A new student with no bookmarks is excluded.
+A completion with only the comment “passed” leaves its date unknown.
 
 ## Add generalization
 
-[`ADD-GEN`](../operations/add/generalization.yaml) (Generalization, atomic, core)
+[`ADD-GEN`](../operations/add/generalization.yaml) (Generalization, Presence, atomic, core)
 
 Make one class a subtype of another so that it inherits the parent’s features.
 
-**Requirement** Every student is a person. Employment is optional.
+**Requirement** Every student is a person. Students must be able to study without being employed.
 
 **Applicability** The classifiers are distinct and the new edge creates no inheritance cycle.
 
@@ -188,9 +188,61 @@ The new direct path repeats an existing inheritance fact.
 
 An unemployed student would now count as an employee.
 
+## Add enumeration
+
+[`ADD-ENUM`](../operations/add/enumeration.yaml) (Enumeration, Presence, atomic, core)
+
+Declare a new enumeration.
+
+**Requirement** A data exchange accepts new enumeration declarations only when every literal is an approved export format (PDF, CSV or XML).
+
+**Applicability** The new type name is available.
+
+**Original model**
+
+![Original model](examples/ADD-ENUM-before.svg)
+
+### Valid — Introduces a permitted value domain (`ADD-ENUM-V01`)
+
+![Modified model](examples/ADD-ENUM-V01-after.svg)
+
+The new type lists permitted formats.
+
+### Invalid — Introduces a forbidden value domain (`ADD-ENUM-I01`)
+
+![Modified model](examples/ADD-ENUM-I01-after.svg)
+
+DOCX is outside the approved formats, even in a newly declared enumeration.
+
+## Add literal
+
+[`ADD-LIT`](../operations/add/literal.yaml) (Enumeration literal, Presence, atomic, core)
+
+Introduce a distinct literal in an enumeration.
+
+**Requirement** The system may support more genres, but a review is either open or closed.
+
+**Applicability** The enumeration admits a distinct new literal.
+
+**Original model**
+
+![Original model](examples/ADD-LIT-before.svg)
+
+### Valid — Extends an open value domain (`ADD-LIT-V01`)
+
+![Modified model](examples/ADD-LIT-V01-after.svg)
+
+The genre list is open to additional choices.
+
+### Invalid — Extends a closed value domain (`ADD-LIT-I01`)
+
+![Modified model](examples/ADD-LIT-I01-after.svg)
+
+Pending introduces a third state where exactly two are allowed.
+
 ## Add generalization to set
 
-[`ADD-MEMBER`](../operations/add/set-member.yaml) (Generalization set, atomic, core)
+[`ADD-MEMBER`](../operations/add/set-member.yaml) (Generalization set, Membership, atomic, extended)
 
 Include a generalization in an existing set.
 
@@ -216,7 +268,7 @@ Tutors can no longer enroll as students.
 
 ## Add generalization set
 
-[`ADD-SET`](../operations/add/generalization-set.yaml) (Generalization set, atomic, core)
+[`ADD-SET`](../operations/add/generalization-set.yaml) (Generalization set, Presence, atomic, extended)
 
 Group existing generalizations sharing a general classifier.
 
@@ -242,7 +294,7 @@ A working student cannot hold both roles.
 
 ## Add set name
 
-[`ADD-SET-NAME`](../operations/add/set-name.yaml) (Generalization set, atomic, core)
+[`ADD-SET-NAME`](../operations/add/set-name.yaml) (Generalization set, Name, atomic, extended)
 
 Name a previously unnamed set.
 
@@ -260,63 +312,11 @@ Name a previously unnamed set.
 
 Only the name changes. The set still requires exactly one account type.
 
-**No violating variant.** Changing the set name alone cannot change which accounts belong to the set.
-
-## Add enumeration
-
-[`ADD-ENUM`](../operations/add/enumeration.yaml) (Enumeration, atomic, core)
-
-Declare a new enumeration.
-
-**Requirement** A reporting schema may define print formats. It must never define risk classifications.
-
-**Applicability** The new type name is available.
-
-**Original model**
-
-![Original model](examples/ADD-ENUM-before.svg)
-
-### Valid — Introduces a permitted value domain (`ADD-ENUM-V01`)
-
-![Modified model](examples/ADD-ENUM-V01-after.svg)
-
-The new type lists permitted formats.
-
-### Invalid — Introduces a forbidden value domain (`ADD-ENUM-I01`)
-
-![Modified model](examples/ADD-ENUM-I01-after.svg)
-
-The schema now defines a prohibited classification.
-
-## Add literal
-
-[`ADD-LIT`](../operations/add/literal.yaml) (Enumeration literal, atomic, core)
-
-Introduce a distinct literal in an enumeration.
-
-**Requirement** The system may support more genres, but a review is either open or closed.
-
-**Applicability** The enumeration admits a distinct new literal.
-
-**Original model**
-
-![Original model](examples/ADD-LIT-before.svg)
-
-### Valid — Extends an open value domain (`ADD-LIT-V01`)
-
-![Modified model](examples/ADD-LIT-V01-after.svg)
-
-The genre list is open to additional choices.
-
-### Invalid — Extends a closed value domain (`ADD-LIT-I01`)
-
-![Modified model](examples/ADD-LIT-I01-after.svg)
-
-Pending introduces a third state where exactly two are allowed.
+**Invalid — N/A.** Changing the set name alone cannot change which accounts belong to the set.
 
 ## Add invariant
 
-[`ADD-INV`](../operations/add/invariant.yaml) (Invariant, atomic, extended)
+[`ADD-INV`](../operations/add/invariant.yaml) (Invariant, Presence, atomic, extended)
 
 State a predicate over a specified context.
 
@@ -342,7 +342,7 @@ A customer with five accounts is wrongly excluded.
 
 ## Add invariant name
 
-[`ADD-INV-NAME`](../operations/add/invariant-name.yaml) (Invariant, atomic, extended)
+[`ADD-INV-NAME`](../operations/add/invariant-name.yaml) (Invariant, Name, atomic, extended)
 
 Name a previously unnamed invariant.
 
@@ -360,4 +360,4 @@ Name a previously unnamed invariant.
 
 The rule still limits each customer to five accounts.
 
-**No violating variant.** The identifier is administrative. A structural violation requires a change to the rule itself.
+**Invalid — N/A.** The identifier is administrative. A structural violation requires a change to the rule itself.

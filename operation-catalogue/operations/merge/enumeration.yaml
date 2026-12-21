@@ -4,7 +4,7 @@ name: Merge enumerations
 target: ENU
 definition: Unify value domains and update typed uses.
 applies_when: All typed uses can reference the combined domain.
-requirement: "An order is either paid or unpaid and independently either sent or pending. Each field must accept only its own values."
+requirement: "An order is either paid or unpaid and independently either sent or pending. All four combinations must be possible."
 format: plantuml
 before: |-
   class Order {
@@ -22,37 +22,30 @@ before: |-
 variants:
   - id: MRG-ENUM-V01
     effect: preserving
-    name: Restricts each attribute to its original domain
+    name: Represents all combinations
     after: |-
       class Order {
-        payment : Status
-        delivery : Status
+        status : Status
       }
       enum Status <<enumeration>> {
-        Paid
-        Unpaid
-        Sent
-        Pending
+        PaidSent
+        PaidPending
+        UnpaidSent
+        UnpaidPending
       }
-      note bottom of Order
-        {payment is Paid or Unpaid}
-        {delivery is Sent or Pending}
-      end note
     highlight: ["Status"]
-    rationale: "Payment still accepts only Paid or Unpaid."
+    rationale: "Each status encodes one payment and one delivery state."
   - id: MRG-ENUM-I01
     effect: violating
-    name: Admits values from another domain
+    name: Loses a required combination
     after: |-
       class Order {
-        payment : Status
-        delivery : Status
+        status : Status
       }
       enum Status <<enumeration>> {
-        Paid
-        Unpaid
-        Sent
-        Pending
+        PaidSent
+        PaidPending
+        UnpaidPending
       }
     highlight: ["Status"]
-    rationale: "A payment could now be marked Sent."
+    rationale: "An order sent before payment cannot be recorded."

@@ -2,6 +2,7 @@ id: GEN-DISJOINT
 family: GEN
 name: Change set disjointness
 target: SET
+scope: extended
 definition: Change whether an instance may belong to several subtypes in the same set.
 applies_when: The generalization set has at least two members.
 requirement: "An account cannot be both savings and checking."

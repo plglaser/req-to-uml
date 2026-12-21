@@ -2,6 +2,7 @@ id: DEL-SET-NAME
 family: DEL
 name: Delete set name
 target: SET
+scope: extended
 definition: Clear the name while retaining the set.
 applies_when: The specialization set has an optional identifier.
 limitations:

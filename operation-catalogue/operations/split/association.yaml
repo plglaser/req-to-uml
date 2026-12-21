@@ -4,48 +4,27 @@ name: Split association
 target: ASC
 definition: Partition a relationship into several distinct relationships.
 applies_when: One relationship can be partitioned using a known criterion.
-requirement: "Each account is either savings or checking and has one owner. A customer may own at most five accounts in total."
+requirement: "Record which events each member attends. Members may attend any number of events, online or in person."
 format: plantuml
 before: |-
-  Customer "1" - "0..5" Account
-  note top of Account
-    Savings, Checking
-    {complete, disjoint}
-  end note
-  Account <|-- Savings
-  Account <|-- Checking
+  Member "*" -- "*" Event : attends
 variants:
   - id: SPL-ASSOC-V01
     effect: preserving
-    name: Preserves the combined upper bound
+    name: Preserves all attendance options
     after: |-
-      skinparam ranksep 42
-      Customer "1" -- "0..5" Savings
-      Customer "1" -- "0..5" Checking
-      Savings --|> Account
-      Checking --|> Account
-      note bottom of Account
-        Savings, Checking
-        {complete, disjoint}
-      end note
-      note top of Customer
-        {Savings and checking accounts
-        together total at most five}
-      end note
-    highlight: ["link(Customer,Savings)", "link(Customer,Checking)"]
-    rationale: "The total still includes both types."
+      Member "*" -- "*" Event : online
+      Member "*" -- "*" Event : inPerson
+    highlight: ["online", "inPerson"]
+    rationale: "Combining the two lists recovers all attended events without limiting either list."
   - id: SPL-ASSOC-I01
     effect: violating
     name: Loses the combined upper bound
+    requirement: "Record which events each member attends. Each member can attend at most five events in total."
+    before: |-
+      Member "*" -- "0..5" Event : attends
     after: |-
-      skinparam ranksep 42
-      Customer "1" -- "0..5" Savings
-      Customer "1" -- "0..5" Checking
-      Savings --|> Account
-      Checking --|> Account
-      note bottom of Account
-        Savings, Checking
-        {complete, disjoint}
-      end note
-    highlight: ["link(Customer,Savings)", "link(Customer,Checking)"]
-    rationale: "Three savings and three checking accounts pass both limits."
+      Member "*" -- "0..5" Event : online
+      Member "*" -- "0..5" Event : inPerson
+    highlight: ["0..5"]
+    rationale: "Three online and three different in-person events exceed the limit of five."

@@ -4,7 +4,7 @@ name: Delete association class
 target: ACL
 definition: Remove the association class including its link.
 applies_when: The link and its features can be removed together.
-requirement: "Each teaching assignment records hours. Teachers may also bookmark schools."
+requirement: "Record the hours for each teacher–school assignment. The school leaves bookmark support to the designer."
 format: plantuml
 before: |-
   skinparam nodesep 48
@@ -21,7 +21,7 @@ before: |-
 variants:
   - id: DEL-ACL-V01
     effect: preserving
-    name: Removes an optional relationship
+    name: Removes an extra relationship
     after: |-
       Teacher "0..*" - "0..*" School
       class TeacherAssignment {

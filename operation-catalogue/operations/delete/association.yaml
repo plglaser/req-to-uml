@@ -4,30 +4,21 @@ name: Delete association
 target: ASC
 definition: Remove a binary association including both ends.
 applies_when: The association and its ends are identified independently of parallel links.
-requirement: "Each student belongs to one class. The student’s school must be the school of that class."
+requirement: "Record each student’s single school. The designer may omit the list of schools the student follows."
 format: plantuml
 before: |-
-  skinparam ranksep 65
-  Student "0..*" - "1" Class
-  Class "0..*" -- "1" School
-  Student "0..*" -- "1" School : school
-  note top of Student
-    {school = class.school}
-  end note
+  Student "*" -- "1" School : attends
+  Student "*" -- "*" School : follows
 variants:
   - id: DEL-ASSOC-V01
     effect: preserving
-    name: Preserves the link through another path
+    name: Removes an extra relationship
     after: |-
-      skinparam ranksep 65
-      Student "0..*" - "1" Class
-      Class "0..*" -- "1" School
-    rationale: "Following the class still identifies the school."
+      Student "*" -- "1" School : attends
+    rationale: "The attendance link still identifies exactly one school."
   - id: DEL-ASSOC-I01
     effect: violating
     name: Loses a required relationship
     after: |-
-      skinparam ranksep 65
-      Student "0..*" -- "1" School : school
-      Class "0..*" -- "1" School
-    rationale: "Knowing the school does not identify the student’s class."
+      Student "*" -- "*" School : follows
+    rationale: "Following a school gives no evidence that the student attends it."

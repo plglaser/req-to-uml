@@ -4,7 +4,7 @@ name: Disable navigation
 target: END
 definition: Make a known navigable end non-navigable.
 applies_when: The end is explicitly navigable and can be marked non-navigable.
-requirement: "Staff must be able to reach a passenger from a ticket. Reverse navigation is optional."
+requirement: "Staff must be able to reach a passenger from a ticket. The designer may omit reverse navigation."
 format: plantuml
 before: |-
   class Ticket

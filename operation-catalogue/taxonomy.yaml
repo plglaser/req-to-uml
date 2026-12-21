@@ -83,3 +83,51 @@ families:
     name: Reverse
     kind: composite
     folder: reverse
+
+# Ordered coverage matrix. Composite operations span properties and use their
+# primary target and family instead.
+properties:
+  CLS:
+    Presence: [ADD-CLS, DEL-CLS]
+    Name: [REN-CLS]
+    Abstractness: [ABS-ABSTRACT, ABS-CONCRETE]
+  ATT:
+    Presence: [ADD-ATTR, DEL-ATTR]
+    Name: [REN-ATTR]
+    Type: [TYP-ATTR]
+    Owner: [MOV-ATTR]
+    Multiplicity: [MUL-ATTR-LOW-DOWN, MUL-ATTR-LOW-UP, MUL-ATTR-HIGH-DOWN, MUL-ATTR-HIGH-UP]
+  ASC:
+    Presence: [ADD-ASSOC, DEL-ASSOC]
+    Name: [ADD-NAME, DEL-NAME, REN-ASSOC]
+  END:
+    Role name: [ADD-ROLE, DEL-ROLE, REN-ROLE]
+    Participant: [END-RETARGET]
+    Multiplicity: [MUL-END-LOW-DOWN, MUL-END-LOW-UP, MUL-END-HIGH-DOWN, MUL-END-HIGH-UP]
+    Aggregation: [REL-KIND]
+    Navigability: [NAV-ENABLE, NAV-DISABLE]
+  ACL:
+    Presence: [ADD-ACL, DEL-ACL]
+    Name: [REN-ACL]
+  GEN:
+    Presence: [ADD-GEN, DEL-GEN]
+    Parent: [GEN-PARENT]
+    Child: [GEN-CHILD]
+  ENU:
+    Presence: [ADD-ENUM, DEL-ENUM]
+    Name: [REN-ENUM]
+  LIT:
+    Presence: [ADD-LIT, DEL-LIT]
+    Name: [REN-LIT]
+    Owner: [MOV-LIT]
+  SET:
+    Presence: [ADD-SET, DEL-SET]
+    Name: [ADD-SET-NAME, DEL-SET-NAME, REN-SET]
+    Membership: [ADD-MEMBER, DEL-MEMBER]
+    Coverage: [GEN-COVER]
+    Disjointness: [GEN-DISJOINT]
+  INV:
+    Presence: [ADD-INV, DEL-INV]
+    Name: [ADD-INV-NAME, DEL-INV-NAME, REN-INV]
+    Context: [MOV-INV]
+    Predicate: [CON-EDIT]

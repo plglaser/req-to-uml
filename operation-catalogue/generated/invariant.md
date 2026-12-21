@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/invariant.svg) / [YAML files](../operations/invariant/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Change invariant operations and variants](../diagrams/invariant.svg)
 
 ## Change invariant predicate
 
-[`CON-EDIT`](../operations/invariant/predicate.yaml) (Invariant, atomic, extended)
+[`CON-EDIT`](../operations/invariant/predicate.yaml) (Invariant, Predicate, atomic, extended)
 
 Replace a predicate in the same context and compare its truth conditions.
 

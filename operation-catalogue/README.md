@@ -1,8 +1,17 @@
 # UML transformation catalogue
 
-[**Browse all families and examples**](generated/coverage.md) / [**Full taxonomy**](diagrams/taxonomy.svg) / [**Editable Draw.io file**](diagrams/taxonomy.drawio) / [**YAML sources**](operations/)
+[**By construct and property**](generated/constructs.md) / [**By family**](generated/coverage.md) / [**Full taxonomy**](diagrams/taxonomy.svg) / [**Editable Draw.io file**](diagrams/taxonomy.drawio) / [**YAML sources**](operations/)
 
-The catalogue covers static conceptual class diagrams. Follow a branch from a **family** to an **operation** and then to a **variant**. Each variant gives an example and explains how the changed model could preserve or violate its requirements. The labels describe the intended effect under those assumptions. Independent review determines the verdict for a concrete model.
+The catalogue covers static conceptual class diagrams. Find an operation by **construct and property** (Attribute → Type) or by **family** (Change type). Both views lead to the same operation and examples.
+
+| Scope | Atomic | Composite | Total |
+|---|---:|---:|---:|
+| Core structural constructs | 44 | 28 | 72 |
+| Extended generalization sets and explicit predicates | 16 | 4 | 20 |
+
+Atomic operations change one property or add or delete one element. Composite operations combine edits into a named transformation and are indexed by their primary construct and family.
+
+Each example starts from a valid original. **Valid** means the result satisfies all stated requirements. **Invalid** means at least one fails. A compatible addition or redundant fact is allowed unless the requirements prohibit it. A feature that must be supported can have a lower bound of zero. Deleting that feature can still be invalid. A missing outcome is marked **N/A** with a reason. Independent review determines the verdict for each dataset model.
 
 The first Draw.io page shows the whole tree. Each subsequent page focuses on one family. In the standalone trees, hover over a variant for its requirement and rationale.
 
@@ -43,13 +52,13 @@ Each link opens a tree followed by the operation definitions, applicability cond
 | [Change type](generated/type.md) | [Change abstraction](generated/abstraction.md) | [Change representation](generated/representation.md) |
 | [Change multiplicity](generated/multiplicity.md) | [Change invariant](generated/invariant.md) | [Reverse](generated/reverse.md) |
 
-The [coverage matrix](generated/coverage.md) counts definitions by target and distinguishes the two intended effects. The [scope](scope.md) documents exclusions and the extended invariant operations. The [inventory](generated/inventory.md) records notation found in the 45 original diagrams. The [methodology](methodology.md) and [literature mapping](evidence.md) explain the classification criteria.
+The [coverage matrix](generated/coverage.md) counts definitions by target and distinguishes the two intended effects. The [scope](scope.md) documents exclusions and the extended operations. The [inventory](generated/inventory.md) records notation found in the 45 original diagrams. The [methodology](methodology.md) and [literature mapping](evidence.md) explain the classification criteria.
 
 ## Editing the catalogue
 
-[Taxonomy YAML](taxonomy.yaml) registers the family folders, their kinds and the target codes. Each file in [operations/](operations/) defines one operation. For example, [rename/attribute.yaml](operations/rename/attribute.yaml) contains one preserving and one violating variant. [delete/set-name.yaml](operations/delete/set-name.yaml) explains why clearing an administrative identifier has no violating variant under its assumptions.
+[Taxonomy YAML](taxonomy.yaml) registers the family folders, their kinds, the target codes and the atomic property matrix. List each atomic ID exactly once under its construct and property. Composite entries use their primary target and family. Each file in [operations/](operations/) defines one operation. For example, [rename/attribute.yaml](operations/rename/attribute.yaml) contains one preserving and one violating variant. [delete/set-name.yaml](operations/delete/set-name.yaml) explains why clearing an administrative identifier has no violating variant under its assumptions.
 
-Keep operation IDs stable. Give each variant a unique ID, an intended effect, a name and a rationale. Use `V01`, `V02` and so on for preserving variants and `I01`, `I02` for violating ones. If an effect is inapplicable, explain it under `limitations`. Set `scope: extended` for edits involving explicit invariants. A named case in an example supplies context. Examples without a case are illustrative.
+Keep operation IDs stable. Give each variant a unique ID, an intended effect, a name and a rationale. Use `V01`, `V02` and so on for preserving variants and `I01`, `I02` for violating ones. If an effect is inapplicable, explain it under `limitations`. Set `scope: extended` for generalization sets, explicit invariants and conversions involving them. Keep core examples free of explicit predicates and set annotations. A named case in an example supplies context. Examples without a case are illustrative.
 
 ### Name a variant
 
@@ -61,7 +70,7 @@ Give variants separate IDs when a reviewer needs different evidence to distingui
 
 1. Set `format: plantuml` and write the operation’s `requirement` and `before` model. Use YAML literal blocks (`|-`) for PlantUML bodies. The builder adds `@startuml`, styling and `@enduml`.
 2. Give each variant a complete `after` model. Include the unchanged context needed to interpret it. The optional `highlight` list names exact visible labels to emphasize in the modified SVG. Use `"link(Ticket,Passenger)"` to highlight a connector by its two endpoints in source order.
-3. Use a shared starting model and requirement where possible. Override `before` when the initial model differs. In [Clear role name](operations/delete/role.yaml), only one starting model has an association name that also identifies the parent.
+3. Use a shared starting model and requirement where possible. Override `before` when the initial model differs. In [Delete role name](operations/delete/role.yaml), only one starting model has an association name that also identifies the parent.
 4. Override `requirement` with the full wording when a variant needs a different obligation. It applies to both diagrams in that variant. In [Inline linking class](operations/inline/link.yaml), the example that requires weekly hours begins with a field for them.
 5. Check that the original satisfies its requirement and explain why the result preserves it or give a counterexample.
 

@@ -2,13 +2,13 @@
 
 [All families](coverage.md) / [Tree](../diagrams/type.svg) / [YAML files](../operations/type/)
 
-These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
 ![Change type operations and variants](../diagrams/type.svg)
 
 ## Change attribute type
 
-[`TYP-ATTR`](../operations/type/attribute.yaml) (Attribute, atomic, core)
+[`TYP-ATTR`](../operations/type/attribute.yaml) (Attribute, Type, atomic, core)
 
 Substitute the declared value type of one attribute.
 

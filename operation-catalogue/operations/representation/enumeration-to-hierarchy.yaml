@@ -4,38 +4,33 @@ name: Enumeration to hierarchy
 target: ENU
 definition: Represent literal choices as specializations.
 applies_when: Each literal can correspond to a concrete subtype.
-requirement: "Each film must have exactly one genre, either horror or drama."
+requirement: "A person may study, work, do both or do neither."
 format: plantuml
 before: |-
-  class Film {
-    genre : Genre
+  class Person {
+    role : Role
   }
-  enum Genre <<enumeration>> {
-    Horror
-    Drama
+  enum Role <<enumeration>> {
+    Neither
+    Student
+    Employee
+    Both
   }
 variants:
   - id: REP-ENUM-HIER-V01
     effect: preserving
-    name: Requires exactly one subtype
+    name: Retains every permitted role combination
     after: |-
-      Film <|-- Horror
-      Film <|-- Drama
-      note top of Film
-        Horror, Drama
-        {complete, disjoint}
-      end note
-    highlight: ["Horror", "Drama", "{complete, disjoint}"]
-    rationale: "Each film belongs to exactly one subtype."
+      Person <|-- Student
+      Person <|-- Employee
+    highlight: ["Student", "Employee"]
+    rationale: "A concrete Person can hold neither role, and the two subtypes can overlap."
   - id: REP-ENUM-HIER-I01
     effect: violating
-    name: Allows mutually exclusive subtypes to overlap
+    name: Excludes a permitted role combination
     after: |-
-      Film <|-- Horror
-      Film <|-- Drama
-      note top of Film
-        Horror, Drama
-        {complete, overlapping}
-      end note
-    highlight: ["Horror", "Drama", "{complete, overlapping}"]
-    rationale: "A film can now have two genres."
+      abstract class Person
+      Person <|-- Student
+      Person <|-- Employee
+    highlight: ["Person"]
+    rationale: "A person who neither works nor studies has no concrete type."

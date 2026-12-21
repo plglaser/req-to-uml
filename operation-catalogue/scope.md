@@ -4,7 +4,13 @@ Version 0.2 covers **static conceptual class diagrams**. A transformation edits 
 
 The initial vocabulary comes from the [UML 2.5.1 specification](https://www.omg.org/spec/UML/2.5.1/), especially clauses 7–11, the [source inventory](generated/inventory.md) and the [literature crosswalk](evidence.md). This is a project-specific selection. The inventory counts PlantUML notation, and the catalogue can express changes that require richer notation.
 
-**Core and extended scope.** Operations targeting explicit invariants or converting bounds to and from predicates are marked `scope: extended` in YAML. The inventory includes two explicit XOR notes, in [FilmSet](../models/FilmSet/plantuml.txt#L74) and [TransportCompany](../models/TransportCompany/plantuml.txt#L79). No original diagram declares a named OCL invariant. Generalization-set markers and multiplicities have their own core operations. The [multiplicity examples](methodology.md#checking-a-multiplicity-change) change a single bound. Use the representation operations when moving a restriction between a bound and an explicit predicate.
+## Core and extended scope
+
+The [construct matrix](generated/constructs.md) lists 72 core operations and 20 extended operations. Core examples use structural properties such as multiplicity, abstractness and inheritance. Extended operations cover generalization sets, explicit predicates and conversions between bounds and predicates. The inventory records set markers in four diagrams and XOR notes in two. No original diagram declares a named OCL invariant.
+
+A core operation can also be used in a richer model. Its core examples must stand on structural information alone. For instance, an account can reference its owner directly when the number of accounts per owner is unrestricted. A separate predicate enforcing a five-account limit would put that example outside the core.
+
+For each construct we enumerate editable properties. Presence admits addition and deletion. Required names admit renaming. Optional names also admit addition and deletion. Other edits follow the allowed property values. We check that every atomic operation occurs in exactly one property row. Composite operations are selected patterns with a primary target.
 
 ## Property checklist
 
@@ -18,10 +24,10 @@ Read each row as a boundary on what can vary. The [coverage matrix](generated/co
 | Association end | Optional role name, participant type, lower and upper bounds, aggregation kind, navigability | ADD and DEL for the role name, REN, END, MUL, REL, NAV. Both ends are addressable, including on self-associations. |
 | Association class | Presence and name plus the properties of its attributes and ends | ADD, DEL, REN. Use attribute and end edits for those parts. REP changes how the link is represented. |
 | Generalization | Presence, general classifier, specific classifier | ADD, DEL, GEN. A reversal changes both references. |
-| Generalization set | Presence, optional name, membership, covering, disjointness | ADD, DEL, REN, GEN. Membership changes retain the underlying edges. |
+| Generalization set (extended) | Presence, optional name, membership, covering, disjointness | ADD, DEL, REN, GEN. Membership changes retain the underlying edges. |
 | Enumeration | Presence and type name | ADD, DEL, REN. Replacing an attribute's enum type is TYP-ATTR. |
 | Enumeration literal | Presence, name and owning enumeration | ADD, DEL, REN, MOV. Reordering the display has no meaning here. |
-| Invariant | Presence, optional identifier, context and predicate | ADD, DEL, REN, MOV, CON. Covers explicit domain rules such as XOR, subset or uniqueness when admitted by the case. |
+| Invariant (extended) | Presence, optional identifier, context and predicate | ADD, DEL, REN, MOV, CON. Covers explicit domain rules such as XOR, subset or uniqueness when admitted by the case. |
 
 UML allows a property to be both an attribute and an association end ([§9.5](https://www.omg.org/spec/UML/2.5.1/PDF#page=153)). Use the end operation when the property participates as a member end. Record a second rendering of the same fact as dependent notation, avoiding a second independent mutation. If two declarations may denote different facts, document the interpretation first.
 
