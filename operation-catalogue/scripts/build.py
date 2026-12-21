@@ -1,0 +1,266 @@
+"""Build the operation catalogue from the family registry and individual YAML files."""
+
+import argparse
+import re
+from collections import Counter
+from pathlib import Path
+
+import yaml
+from diagram import diagrams
+from examples import example_markdown, example_outputs
+from inventory import render as inventory
+
+BASE = Path(__file__).resolve().parents[1]
+EFFECTS = {"preserving": "V", "violating": "I"}
+
+
+class UniqueLoader(yaml.SafeLoader):
+    def construct_mapping(self, node, deep=False):
+        keys = [self.construct_object(key) for key, _ in node.value]
+        if len(set(keys)) != len(keys):
+            raise ValueError(f"Duplicate key near {node.start_mark}")
+        return super().construct_mapping(node, deep)
+
+
+def read(path):
+    with path.open(encoding="utf-8") as file:
+        return yaml.load(file, Loader=UniqueLoader)
+
+
+def require_text(row, keys, path):
+    for key in keys:
+        if not isinstance(row.get(key), str) or not row[key].strip():
+            raise ValueError(f"{path}: missing or empty {key}")
+
+
+def validate(op, prefix, targets, seen, path):
+    require_text(
+        op, ("id", "family", "target", "name", "definition", "applies_when"), path
+    )
+    require_text(op, ("requirement", "before"), path)
+    key = op["id"]
+    if (
+        op["family"] != prefix
+        or not re.fullmatch(prefix + r"(-[A-Z]+)+", key)
+        or key in seen
+    ):
+        raise ValueError(f"{path}: invalid or duplicate operation {key}")
+    seen.add(key)
+    if op["target"] not in targets or op.get("scope", "core") not in {
+        "core",
+        "extended",
+    }:
+        raise ValueError(f"{path}: unknown target or scope")
+    if not isinstance(op.get("variants"), list) or not op["variants"]:
+        raise ValueError(f"{path}: variants required")
+    if op.get("format", "fragment") not in ("fragment", "plantuml"):
+        raise ValueError(f"{path}: unknown example format")
+    present = set()
+    for v in op["variants"]:
+        require_text(v, ("id", "name", "effect", "after", "rationale"), path)
+        for field in ("before", "requirement"):
+            if field in v:
+                require_text(v, (field,), path)
+        if op.get("format") != "plantuml" and ("highlight" in v or "requirement" in v):
+            raise ValueError(
+                f"{path}: highlight and requirement overrides need PlantUML examples"
+            )
+        labels = v.get("highlight", [])
+        if not isinstance(labels, list) or not all(
+            isinstance(s, str) and s.strip() for s in labels
+        ):
+            raise ValueError(f"{path}: expected a list of highlight labels")
+        code = EFFECTS.get(v["effect"])
+        if (
+            not code
+            or not re.fullmatch(f"{key}-{code}[0-9]{{2,}}", v["id"])
+            or v["id"] in seen
+        ):
+            raise ValueError(f"{path}: invalid or duplicate variant {v['id']}")
+        seen.add(v["id"])
+        present.add(v["effect"])
+    missing = set(EFFECTS) - present
+    if set(op.get("limitations", {})) != missing:
+        raise ValueError(f"{path}: explain exactly the missing effects {missing}")
+    require_text(op.get("limitations", {}), missing, path)
+
+
+def load(base=BASE):
+    data = read(base / "taxonomy.yaml")
+    families, targets = data["families"], data["targets"]
+    folders, seen = {}, set()
+    for key, f in families.items():
+        folder = f["folder"]
+        if folder in folders or f["kind"] not in ("atomic", "composite"):
+            raise ValueError(f"Invalid family {key}")
+        folders[folder] = key
+        f["operations"] = []
+    for path in sorted((base / "operations").rglob("*")):
+        if not path.is_file() or path.suffix not in (".yaml", ".yml"):
+            continue
+        if path.parent.parent != base / "operations" or path.parent.name not in folders:
+            raise ValueError(f"Unknown family folder at {path}")
+        prefix = folders[path.parent.name]
+        op = read(path)
+        validate(op, prefix, targets, seen, path)
+        op["source"] = path.relative_to(base).as_posix()
+        families[prefix]["operations"].append(op)
+    for key, f in families.items():
+        if not f["operations"]:
+            raise ValueError(f"Empty family {key}")
+        f["operations"].sort(
+            key=lambda op: (
+                op.get("scope") == "extended",
+                list(targets).index(op["target"]),
+                op["id"],
+            )
+        )
+    return families, targets
+
+
+def counts(ops):
+    return Counter(v["effect"] for o in ops for v in o["variants"])
+
+
+def coverage(families, targets):
+    ops = [o for f in families.values() for o in f["operations"]]
+    totals = counts(ops)
+    out = [
+        "# Operation coverage",
+        "",
+        (
+            f"{len(families)} families, {len(ops)} operations, {totals['preserving']} preserving and {totals['violating']} violating patterns. "
+            "These are intended effects under stated assumptions. [Review guidance](../methodology.md) / [Scope](../scope.md) / [Complete tree](../diagrams/taxonomy.svg)"
+        ),
+        "",
+        "Select a family for examples and reasons, or a tree to see its branches. A missing effect has an explanation in the operation file.",
+        "",
+        "| Family | Tree | Operations | Preserving | Violating |",
+        "|---|---|---:|---:|---:|",
+    ]
+    for prefix, f in families.items():
+        folder = f["folder"]
+        c = counts(f["operations"])
+        out.append(
+            f"| [{f['name']}]({folder}.md) | [{prefix}](../diagrams/{folder}.svg) | {len(f['operations'])} | {c['preserving']} | {c['violating']} |"
+        )
+    out += [
+        "",
+        "The matrices count operations by primary target. A dash means there is no separate definition at that intersection. Select a count for the corresponding family.",
+        "",
+    ]
+    for kind in ("atomic", "composite"):
+        group = {k: f for k, f in families.items() if f["kind"] == kind}
+        out += [
+            f"## {kind.title()} operations ({sum(len(f['operations']) for f in group.values())})",
+            "",
+            "| Target | " + " | ".join(group) + " | Total |",
+            "|---|" + "---:|" * (len(group) + 1),
+        ]
+        for t, label in targets.items():
+            cells, total = [], 0
+            for f in group.values():
+                n = sum(op["target"] == t for op in f["operations"])
+                total += n
+                cells.append(f"[{n}]({f['folder']}.md)" if n else "—")
+            out.append(f"| {label} | " + " | ".join(cells) + f" | **{total}** |")
+        out.append("")
+    return "\n".join(out)
+
+
+def family_page(f, targets):
+    folder = f["folder"]
+    out = [
+        f"# {f['name']}",
+        "",
+        f"[All families](coverage.md) / [Tree](../diagrams/{folder}.svg) / [YAML files](../operations/{folder}/)",
+        "",
+        "These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.",
+        "",
+        f"![{f['name']} operations and variants](../diagrams/{folder}.svg)",
+        "",
+    ]
+    for op in f["operations"]:
+        out += [
+            f"## {op['name']}",
+            "",
+            f"[`{op['id']}`](../{op['source']}) ({targets[op['target']]}, {f['kind']}, {op.get('scope', 'core')})",
+            "",
+            op["definition"],
+            "",
+        ]
+        if not any("requirement" in v for v in op["variants"]):
+            out += ["**Requirement** " + op["requirement"], ""]
+        out += ["**Applicability** " + op["applies_when"], ""]
+        if op.get("format") == "plantuml":
+            out += example_markdown(op)
+        else:
+            out += [
+                "| Outcome | Variant | Original | Modified | Reason |",
+                "|---|---|---|---|---|",
+            ]
+            for v in op["variants"]:
+                cells = [
+                    "Valid" if v["effect"] == "preserving" else "Invalid",
+                    f"{v['name']} (`{v['id']}`)",
+                    v.get("before", op["before"]),
+                    v["after"],
+                    v["rationale"],
+                ]
+                out.append(
+                    "| " + " | ".join(s.replace("|", r"\|") for s in cells) + " |"
+                )
+            out.append("")
+        for effect, reason in op.get("limitations", {}).items():
+            out += [f"**No {effect} variant.** {reason}", ""]
+    return "\n".join(out)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Compare generated documentation and diagrams without writing",
+    )
+    parser.add_argument(
+        "--diagrams",
+        action="store_true",
+        help="Also replace editable Draw.io and SVG files",
+    )
+    parser.add_argument(
+        "--plantuml", type=Path, help="Render example SVGs with this PlantUML jar"
+    )
+    args = parser.parse_args()
+    families, targets = load()
+    outputs = {
+        "generated/inventory.md": inventory(),
+        "generated/coverage.md": coverage(families, targets),
+    }
+    for f in families.values():
+        outputs[f"generated/{f['folder']}.md"] = family_page(f, targets)
+    if args.check or args.diagrams:
+        outputs.update(diagrams(families))
+    if args.check or args.plantuml:
+        outputs.update(example_outputs(families, BASE, args.plantuml))
+    stale = []
+    for name, content in outputs.items():
+        path = BASE / name
+        if args.check:
+            if not path.exists() or path.read_bytes() != content.encode("utf-8"):
+                stale.append(name)
+        else:
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(content, encoding="utf-8")
+    if stale:
+        hint = (
+            " with --plantuml PATH_TO_JAR"
+            if any("/examples/" in s for s in stale)
+            else ""
+        )
+        raise SystemExit("Regenerate " + ", ".join(stale) + hint)
+    print(f"Checked {len(families)} families and {len(outputs)} outputs.")
+
+
+if __name__ == "__main__":
+    main()

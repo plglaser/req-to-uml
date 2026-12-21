@@ -1,0 +1,37 @@
+{
+  "name": "req-to-uml",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Dataset Explorer and local model review",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "dependencies": {
+    "@radix-ui/react-tabs": "^1.1.13",
+    "lucide-react": "^1.61.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.4",
+    "yaml": "^2.9.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "rollup": "^4.60.2",
+    "tailwindcss": "^4.3.0",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.7"
+  },
+  "workspaces": [
+    "dataset-explorer",
+    "model-review-ui"
+  ],
+  "scripts": {
+    "build": "npm run build --workspaces",
+    "test": "npm test --workspaces",
+    "explorer": "npm start -w dataset-explorer",
+    "review": "npm start -w model-review-ui"
+  }
+}

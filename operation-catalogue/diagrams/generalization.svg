@@ -1,0 +1,100 @@
+<svg font-family="Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" width="1320" height="672" viewBox="0 0 1320 672">
+  <title>Change generalization - UML operations and their intended variants</title>
+  <rect width="100%" height="100%" fill="#FAFBFD" />
+  <g stroke-width="2" fill="none">
+    <path stroke-linejoin="round" d="M294 377 H327 V191 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 191 H736 V166 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 191 H736 V217 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 377 H327 V315 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 315 H736 V290 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 315 H736 V341 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 377 H327 V439 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 439 H736 V414 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 439 H736 V465 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 377 H327 V563 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 563 H736 V538 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 563 H736 V589 H770" stroke="#D47D67" />
+  </g>
+  <text font-weight="700" font-size="31" pointer-events="none" x="46" y="54.54" fill="#162F46">Change generalization</text>
+  <text font-weight="400" font-size="17" pointer-events="none" x="770" y="49.78" fill="#50677E">4 operations    /    8 variants</text>
+  <text font-weight="700" font-size="14" pointer-events="none" x="46" y="107.76" fill="#50677E">Family</text>
+  <text font-weight="700" font-size="14" pointer-events="none" x="360" y="107.76" fill="#50677E">Operation</text>
+  <text font-weight="700" font-size="14" pointer-events="none" x="770" y="107.76" fill="#50677E">Intended variant</text>
+  <g id="GEN">
+    <rect stroke-width="1.5" x="46" y="334" width="248" height="86" rx="10" fill="#162F46" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="64" y="363.42" fill="#C5DAF3">GEN    /    atomic</text>
+  <text font-weight="700" font-size="18" pointer-events="none" x="64" y="395.12" fill="#FFFFFF">Change generalization</text>
+  <g id="GEN-CHILD">
+    <title>Change which class inherits from the parent in an existing generalization.</title>
+    <rect stroke-width="1.5" x="360" y="155" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="180.42" fill="#50677E">GEN-CHILD</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="208.78" fill="#162F46">Change subclass</text>
+  <g id="GEN-CHILD-V01">
+    <title>GEN-CHILD-V01   /   Students and teachers are people.  Student and Teacher still inherit from Person through Member. Neither needs the direct path.</title>
+    <rect stroke-width="1.5" x="770" y="145" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="171.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="171.44" fill="#162F46">Retains the original subtype relationship</text>
+  <g id="GEN-CHILD-I01">
+    <title>GEN-CHILD-I01   /   Students and teachers are people.  A student is no longer guaranteed to be a person.</title>
+    <rect stroke-width="1.5" x="770" y="196" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="222.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="222.44" fill="#162F46">Loses a required subtype relationship</text>
+  <g id="GEN-PARENT">
+    <title>Change the superclass of an existing generalization while keeping the subclass.</title>
+    <rect stroke-width="1.5" x="360" y="279" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="304.42" fill="#50677E">GEN-PARENT</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="332.78" fill="#162F46">Change superclass</text>
+  <g id="GEN-PARENT-V01">
+    <title>GEN-PARENT-V01   /   Students must be people. All students at this school are registered, so the school may classify them as registered people.  RegisteredPerson specializes Person and every student is registered.</title>
+    <rect stroke-width="1.5" x="770" y="269" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="295.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="295.44" fill="#162F46">Retains the required ancestor</text>
+  <g id="GEN-PARENT-I01">
+    <title>GEN-PARENT-I01   /   Students must be people. All students at this school are registered, so the school may classify them as registered people.  Record has no connection to Person, so students lose that ancestry.</title>
+    <rect stroke-width="1.5" x="770" y="320" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="346.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="346.44" fill="#162F46">Loses the required ancestor</text>
+  <g id="GEN-COVER">
+    <title>Change whether every instance of the parent must belong to at least one subtype in the set.</title>
+    <rect stroke-width="1.5" x="360" y="403" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="428.42" fill="#50677E">GEN-COVER</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="456.78" fill="#162F46">Change set coverage</text>
+  <g id="GEN-COVER-V01">
+    <title>GEN-COVER-V01   /   Every account is savings or checking.  The rule still excludes accounts of neither type.</title>
+    <rect stroke-width="1.5" x="770" y="393" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="419.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="419.44" fill="#162F46">Keeps every instance in a listed subtype</text>
+  <g id="GEN-COVER-I01">
+    <title>GEN-COVER-I01   /   Every account is savings or checking.  An account can now belong to neither type.</title>
+    <rect stroke-width="1.5" x="770" y="444" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="470.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="470.44" fill="#162F46">Allows instances outside all listed subtypes</text>
+  <g id="GEN-DISJOINT">
+    <title>Change whether an instance may belong to several subtypes in the same set.</title>
+    <rect stroke-width="1.5" x="360" y="527" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="552.42" fill="#50677E">GEN-DISJOINT</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="580.78" fill="#162F46">Change set disjointness</text>
+  <g id="GEN-DISJOINT-V01">
+    <title>GEN-DISJOINT-V01   /   An account cannot be both savings and checking.  The independent rule still prevents dual membership.</title>
+    <rect stroke-width="1.5" x="770" y="517" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="543.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="543.44" fill="#162F46">Keeps mutually exclusive subtypes disjoint</text>
+  <g id="GEN-DISJOINT-I01">
+    <title>GEN-DISJOINT-I01   /   A person may study and work at the same time.  A working student is excluded.</title>
+    <rect stroke-width="1.5" x="770" y="568" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="594.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="594.44" fill="#162F46">Forbids a permitted subtype overlap</text>
+</svg>

@@ -1,0 +1,390 @@
+@import 'tailwindcss' source('./');
+@source '../dataset-explorer/src';
+@source '../model-review-ui/src';
+@theme {
+  --color-ink: #202933;
+  --color-muted: #5c6976;
+  --color-line: #dfe4e8;
+  --color-paper: #f7f9fa;
+  --color-accent: #086859;
+  --color-active: #e4f3ef;
+}
+@layer base {
+  body {
+    @apply text-ink bg-white text-sm antialiased;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3,
+  strong,
+  th {
+    @apply font-semibold;
+  }
+  h1 {
+    font-size: 27px;
+    line-height: 1.24;
+    letter-spacing: -0.8px;
+  }
+  h2 {
+    font-size: 18px;
+    letter-spacing: -0.35px;
+  }
+  h3 {
+    font-size: 15px;
+  }
+  p {
+    margin: 8px 0;
+    overflow-wrap: anywhere;
+  }
+  a {
+    @apply text-accent font-medium hover:underline;
+  }
+  code {
+    @apply text-muted font-mono text-xs font-normal tracking-normal whitespace-nowrap;
+  }
+  h1 code,
+  h1 span {
+    @apply ml-2 align-middle text-sm text-muted font-normal tracking-normal;
+  }
+  button,
+  select,
+  input,
+  textarea {
+    @apply border border-line rounded-md bg-white py-2 px-3 text-sm max-w-full min-w-0 text-ink font-normal;
+  }
+  select,
+  button,
+  summary {
+    cursor: pointer;
+  }
+  button {
+    @apply inline-flex justify-center items-center gap-2 font-medium hover:bg-paper disabled:opacity-40 disabled:cursor-default;
+  }
+  button svg {
+    width: 16px;
+    height: 16px;
+  }
+  button[aria-pressed='true'] {
+    @apply bg-active text-accent border-transparent;
+  }
+  label {
+    @apply grid gap-1.5 font-medium text-muted text-[13px] min-w-0;
+  }
+  textarea {
+    min-height: 64px;
+    resize: vertical;
+  }
+  summary {
+    @apply text-muted font-medium cursor-pointer;
+  }
+  hr {
+    @apply border-line my-5;
+  }
+  table {
+    @apply w-full text-left tabular-nums;
+  }
+  td,
+  th {
+    @apply border-b border-line px-3 py-2.5 align-middle;
+  }
+  th {
+    @apply text-muted text-[13px] font-medium bg-paper;
+  }
+  tbody tr:hover {
+    @apply bg-paper;
+  }
+  pre {
+    @apply bg-paper font-mono text-[13px] p-4 whitespace-pre-wrap break-all rounded-lg;
+  }
+  pre span {
+    display: block;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+@layer components {
+  header,
+  nav,
+  .brand,
+  nav a,
+  .row,
+  .tablist,
+  .zoom {
+    @apply flex items-center;
+  }
+  header {
+    @apply gap-x-12 border-b border-line px-[3vw] flex-wrap bg-white;
+  }
+  .brand {
+    @apply font-semibold gap-2 text-lg text-ink tracking-tight hover:no-underline;
+  }
+  .brand svg {
+    @apply text-accent;
+  }
+  nav {
+    @apply gap-6 overflow-x-auto;
+  }
+  nav a {
+    @apply gap-2 text-muted py-[18px] border-b-2 border-transparent hover:text-ink hover:no-underline;
+  }
+  nav a[aria-current] {
+    @apply border-accent text-accent;
+  }
+  .row {
+    @apply flex-wrap justify-between gap-3;
+  }
+  .muted,
+  [role='status'] {
+    @apply text-muted;
+  }
+  [role='alert'] {
+    @apply text-red-800;
+  }
+  .search {
+    @apply flex gap-2 items-center px-2 mb-4 bg-white border border-line rounded-md;
+  }
+  .search input {
+    @apply border-0 px-0 w-full outline-none;
+  }
+  .search:focus-within {
+    @apply border-accent;
+  }
+  .selected {
+    @apply text-accent bg-active font-medium;
+  }
+  .comparison dt,
+  blockquote strong {
+    @apply block text-muted text-xs font-medium mb-1;
+  }
+  blockquote {
+    @apply border-l-2 border-accent bg-paper py-3 px-4 mb-5 text-[15px];
+  }
+  .outcomes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 295px), 1fr));
+    gap: 26px;
+  }
+  .outcomes section {
+    min-width: 0;
+  }
+  .outcomes h3 {
+    @apply py-2 border-b border-line text-base;
+  }
+  .preserving {
+    color: #116246;
+  }
+  .violating {
+    color: #a03928;
+  }
+  .variant {
+    @apply pt-4;
+  }
+  .variant + .variant {
+    @apply border-t border-line mt-4;
+  }
+  .comparison {
+    @apply my-3 leading-relaxed;
+  }
+  .comparison > div {
+    @apply py-2 border-b border-line;
+  }
+  .comparison dd {
+    overflow-wrap: anywhere;
+  }
+  .entity {
+    @apply inline-flex flex-col border border-muted my-1 mr-2 text-[13px];
+  }
+  .entity b,
+  .entity span {
+    padding: 3px 8px;
+  }
+  .entity span {
+    @apply border-t border-muted;
+  }
+  .association {
+    display: grid;
+    grid-template-columns: minmax(0, auto) 1fr 1fr minmax(0, auto);
+    align-items: center;
+    margin: 10px 0;
+    max-width: 390px;
+    font-size: 13px;
+  }
+  .association span {
+    @apply border border-muted px-2 py-1.5 text-center;
+  }
+  .association b {
+    @apply font-mono font-normal text-xs border-b border-muted px-1;
+    margin-top: -17px;
+  }
+  .association b + b {
+    text-align: right;
+  }
+  .applications a {
+    @apply inline-block mr-3;
+  }
+  .applications td,
+  .applications th {
+    padding: 8px;
+  }
+  .matrix code,
+  .matrix th span {
+    @apply block mt-1 text-xs text-muted font-normal;
+  }
+
+  .wide,
+  .workspace {
+    @apply mx-auto py-6 px-[3vw] max-w-[1700px];
+  }
+  .wide {
+    max-width: 1400px;
+  }
+  .scroll {
+    overflow: auto;
+  }
+  .scroll table {
+    min-width: 600px;
+  }
+  .matrix {
+    max-height: calc(100dvh - 195px);
+    margin-top: 20px;
+  }
+  .matrix table {
+    min-width: 950px;
+    table-layout: fixed;
+  }
+  .matrix thead {
+    position: sticky;
+    top: 0;
+  }
+  .matrix td,
+  .matrix th {
+    @apply text-center text-[13px] border-l border-line;
+  }
+  .matrix td:first-child,
+  .matrix th[rowspan] {
+    @apply text-left border-l-0 w-[23%];
+  }
+  .matrix summary,
+  .matrix th {
+    font-weight: 500;
+  }
+  .matrix details p {
+    text-align: left;
+  }
+  .filters {
+    @apply grid gap-3 my-5;
+    grid-template-columns: 1fr 2fr 2fr;
+  }
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) clamp(340px, 29vw, 460px);
+    gap: 24px;
+  }
+  .inspector {
+    @apply border-l border-line pl-6 min-w-0;
+  }
+  .inspector h3 {
+    @apply mt-5 mb-2;
+  }
+  .inspector label {
+    @apply my-3;
+  }
+  .spec details {
+    @apply py-3 border-b border-line;
+  }
+  .tablist {
+    @apply border-b border-line mb-4 gap-5;
+  }
+  .tablist button {
+    @apply px-0 text-muted rounded-none border-0 border-b-2 border-transparent hover:bg-white hover:text-ink;
+  }
+  .tablist [data-state='active'] {
+    @apply border-accent text-accent;
+  }
+  .canvas {
+    position: relative;
+  }
+  .zoom {
+    @apply absolute top-2 right-2 gap-1;
+  }
+  .zoom button {
+    @apply px-2 py-1 text-xs;
+  }
+  .diagrams {
+    @apply flex gap-2;
+  }
+  figure {
+    @apply flex-1 border border-line rounded-lg overflow-hidden min-w-0;
+  }
+  figcaption {
+    @apply bg-paper text-muted font-mono text-xs px-4 py-3.5;
+  }
+  .viewport {
+    height: clamp(380px, 100dvh - 335px, 1200px);
+    overflow: auto;
+    cursor: grab;
+  }
+  .viewport:active {
+    cursor: grabbing;
+  }
+  .viewport img {
+    max-width: none;
+    object-fit: contain;
+    margin: auto;
+    padding: 16px;
+  }
+  .added {
+    @apply bg-active text-accent;
+  }
+  .removed {
+    @apply bg-orange-100 text-orange-900;
+  }
+  .primary {
+    @apply text-white bg-accent border-accent hover:bg-emerald-900;
+  }
+  @media (max-width: 980px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+    .inspector {
+      padding: 0;
+      border: 0;
+    }
+    .viewport {
+      height: 52vh;
+    }
+    header {
+      gap: 0 24px;
+      padding-top: 10px;
+    }
+    nav {
+      gap: 16px;
+    }
+    nav a {
+      padding: 12px 0;
+    }
+    nav svg {
+      display: none;
+    }
+  }
+  @media (max-width: 700px) {
+    .filters,
+    .diagrams {
+      display: block;
+    }
+    .filters label {
+      margin: 9px 0;
+    }
+    .zoom {
+      position: static;
+      margin-bottom: 8px;
+    }
+    .matrix {
+      max-height: 65vh;
+    }
+  }
+}

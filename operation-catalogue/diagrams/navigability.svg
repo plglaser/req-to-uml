@@ -1,0 +1,58 @@
+<svg font-family="Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" width="1320" height="424" viewBox="0 0 1320 424">
+  <title>Change navigability - UML operations and their intended variants</title>
+  <rect width="100%" height="100%" fill="#FAFBFD" />
+  <g stroke-width="2" fill="none">
+    <path stroke-linejoin="round" d="M294 253 H327 V191 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 191 H736 V166 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 191 H736 V217 H770" stroke="#D47D67" />
+    <path stroke-linejoin="round" d="M294 253 H327 V315 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 315 H736 V290 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 315 H736 V341 H770" stroke="#D47D67" />
+  </g>
+  <text font-weight="700" font-size="31" pointer-events="none" x="46" y="54.54" fill="#162F46">Change navigability</text>
+  <text font-weight="400" font-size="17" pointer-events="none" x="770" y="49.78" fill="#50677E">2 operations    /    4 variants</text>
+  <text font-weight="700" font-size="14" pointer-events="none" x="46" y="107.76" fill="#50677E">Family</text>
+  <text font-weight="700" font-size="14" pointer-events="none" x="360" y="107.76" fill="#50677E">Operation</text>
+  <text font-weight="700" font-size="14" pointer-events="none" x="770" y="107.76" fill="#50677E">Intended variant</text>
+  <g id="NAV">
+    <rect stroke-width="1.5" x="46" y="210" width="248" height="86" rx="10" fill="#162F46" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="64" y="239.42" fill="#C5DAF3">NAV    /    atomic</text>
+  <text font-weight="700" font-size="18" pointer-events="none" x="64" y="271.12" fill="#FFFFFF">Change navigability</text>
+  <g id="NAV-DISABLE">
+    <title>Make a known navigable end non-navigable.</title>
+    <rect stroke-width="1.5" x="360" y="155" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="180.42" fill="#50677E">NAV-DISABLE</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="208.78" fill="#162F46">Disable navigation</text>
+  <g id="NAV-DISABLE-V01">
+    <title>NAV-DISABLE-V01   /   Staff must be able to reach a passenger from a ticket. Reverse navigation is optional.  A ticket still leads to its passenger.</title>
+    <rect stroke-width="1.5" x="770" y="145" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="171.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="171.44" fill="#162F46">Removes an optional traversal</text>
+  <g id="NAV-DISABLE-I01">
+    <title>NAV-DISABLE-I01   /   Staff must be able to reach a passenger from a ticket. Reverse navigation is optional.  Starting at a ticket no longer leads to its passenger.</title>
+    <rect stroke-width="1.5" x="770" y="196" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="222.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="222.44" fill="#162F46">Removes a required traversal</text>
+  <g id="NAV-ENABLE">
+    <title>Make a known non-navigable end navigable.</title>
+    <rect stroke-width="1.5" x="360" y="279" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="304.42" fill="#50677E">NAV-ENABLE</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="332.78" fill="#162F46">Enable navigation</text>
+  <g id="NAV-ENABLE-V01">
+    <title>NAV-ENABLE-V01   /   Staff may find tickets from a passenger. A public ticket must not expose the passenger.  The permitted lookup becomes available.</title>
+    <rect stroke-width="1.5" x="770" y="269" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="295.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="295.44" fill="#162F46">Enables a permitted traversal</text>
+  <g id="NAV-ENABLE-I01">
+    <title>NAV-ENABLE-I01   /   Staff may find tickets from a passenger. A public ticket must not expose the passenger.  A public ticket now exposes its passenger.</title>
+    <rect stroke-width="1.5" x="770" y="320" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="346.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="346.44" fill="#162F46">Enables a forbidden traversal</text>
+</svg>

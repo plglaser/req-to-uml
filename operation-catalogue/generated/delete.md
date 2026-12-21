@@ -1,0 +1,363 @@
+# Delete
+
+[All families](coverage.md) / [Tree](../diagrams/delete.svg) / [YAML files](../operations/delete/)
+
+These examples assume a valid parent. The effects are provisional and depend on the stated requirements. Extended entries require explicit constraint support.
+
+![Delete operations and variants](../diagrams/delete.svg)
+
+## Delete class
+
+[`DEL-CLS`](../operations/delete/class.yaml) (Class, atomic, core)
+
+Remove a class and record all dependent removals.
+
+**Requirement** Each account must have an owner. Draft reports are optional.
+
+**Applicability** All incident references and lost members are accounted for.
+
+**Original model**
+
+![Original model](examples/DEL-CLS-before.svg)
+
+### Valid — Removes an optional concept (`DEL-CLS-V01`)
+
+![Modified model](examples/DEL-CLS-V01-after.svg)
+
+Removing the unused draft leaves ownership intact.
+
+### Invalid — Removes a required concept (`DEL-CLS-I01`)
+
+![Modified model](examples/DEL-CLS-I01-after.svg)
+
+The bank can no longer represent an account or its owner.
+
+## Delete attribute
+
+[`DEL-ATTR`](../operations/delete/attribute.yaml) (Attribute, atomic, core)
+
+Remove a declared attribute.
+
+**Requirement** Store the exact current balance. A rounded display string is optional.
+
+**Applicability** A declared field exists and its uses can be resolved.
+
+**Original model**
+
+![Original model](examples/DEL-ATTR-before.svg)
+
+### Valid — Removes a derivable value (`DEL-ATTR-V01`)
+
+![Modified model](examples/DEL-ATTR-V01-after.svg)
+
+The display string can be generated from the balance.
+
+### Invalid — Loses a required value (`DEL-ATTR-I01`)
+
+![Modified model](examples/DEL-ATTR-I01-after.svg)
+
+A rounded display string cannot recover the exact current balance.
+
+## Delete association
+
+[`DEL-ASSOC`](../operations/delete/association.yaml) (Binary association, atomic, core)
+
+Remove a binary association including both ends.
+
+**Requirement** Each student belongs to one class. The student’s school must be the school of that class.
+
+**Applicability** The association and its ends are identified independently of parallel links.
+
+**Original model**
+
+![Original model](examples/DEL-ASSOC-before.svg)
+
+### Valid — Preserves the link through another path (`DEL-ASSOC-V01`)
+
+![Modified model](examples/DEL-ASSOC-V01-after.svg)
+
+Following the class still identifies the school.
+
+### Invalid — Loses a required relationship (`DEL-ASSOC-I01`)
+
+![Modified model](examples/DEL-ASSOC-I01-after.svg)
+
+Knowing the school does not identify the student’s class.
+
+## Clear association name
+
+[`DEL-NAME`](../operations/delete/association-name.yaml) (Binary association, atomic, core)
+
+Clear the name while retaining the association.
+
+**Requirement** Each flight has one departure airport and one arrival airport. The other link identifies arrival when departure is known.
+
+**Applicability** The relationship has a label and remains structurally well formed without it.
+
+### Valid — Keeps parallel relationships distinguishable (`DEL-NAME-V01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-NAME-V01-before.svg) | ![Modified model](examples/DEL-NAME-V01-after.svg) |
+
+The role identifies which airport the flight leaves.
+
+### Invalid — Makes parallel relationships indistinguishable (`DEL-NAME-I01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-NAME-before.svg) | ![Modified model](examples/DEL-NAME-I01-after.svg) |
+
+After the last distinguishing name is removed, the two ends cannot be told apart.
+
+## Clear role name
+
+[`DEL-ROLE`](../operations/delete/role.yaml) (Association end, atomic, core)
+
+Clear the role name while retaining the end.
+
+**Requirement** A family record distinguishes a parent from a child.
+
+**Applicability** The end has a name and the link remains structurally well formed without it.
+
+### Valid — Keeps participant roles distinguishable (`DEL-ROLE-V01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-ROLE-V01-before.svg) | ![Modified model](examples/DEL-ROLE-V01-after.svg) |
+
+Read isParentOf in the direction of the triangle. The first person is still the parent.
+
+### Invalid — Makes participant roles indistinguishable (`DEL-ROLE-I01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-ROLE-before.svg) | ![Modified model](examples/DEL-ROLE-I01-after.svg) |
+
+With equal bounds and no other labels, either person could be the parent.
+
+## Delete association class
+
+[`DEL-ACL`](../operations/delete/association-class.yaml) (Association class, atomic, core)
+
+Remove the association class including its link.
+
+**Requirement** Each teaching assignment records hours. Teachers may also bookmark schools.
+
+**Applicability** The link and its features can be removed together.
+
+**Original model**
+
+![Original model](examples/DEL-ACL-before.svg)
+
+### Valid — Removes an optional relationship (`DEL-ACL-V01`)
+
+![Modified model](examples/DEL-ACL-V01-after.svg)
+
+The assignment and its hours remain available.
+
+### Invalid — Loses required link attributes (`DEL-ACL-I01`)
+
+![Modified model](examples/DEL-ACL-I01-after.svg)
+
+There is no longer a place for hours per teacher and school.
+
+## Delete generalization
+
+[`DEL-GEN`](../operations/delete/generalization.yaml) (Generalization, atomic, core)
+
+Remove one subtype edge.
+
+**Requirement** Students are people and inherit a name from Person.
+
+**Applicability** Removing the edge leaves references and specialization sets well formed.
+
+### Valid — Retains an alternative inheritance path (`DEL-GEN-V01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-GEN-V01-before.svg) | ![Modified model](examples/DEL-GEN-V01-after.svg) |
+
+The name still reaches Student through Learner.
+
+### Invalid — Loses required inheritance (`DEL-GEN-I01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-GEN-before.svg) | ![Modified model](examples/DEL-GEN-I01-after.svg) |
+
+A student loses the inherited name.
+
+## Remove generalization from set
+
+[`DEL-MEMBER`](../operations/delete/set-member.yaml) (Generalization set, atomic, core)
+
+Exclude a generalization from a set but retain the edge.
+
+**Requirement** A savings account cannot also be a checking account.
+
+**Applicability** The set can retain its other members.
+
+### Valid — Keeps mutually exclusive subtypes disjoint (`DEL-MEMBER-V01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-MEMBER-V01-before.svg) | ![Modified model](examples/DEL-MEMBER-V01-after.svg) |
+
+The separate rule still prevents overlap.
+
+### Invalid — Allows a forbidden subtype overlap (`DEL-MEMBER-I01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-MEMBER-before.svg) | ![Modified model](examples/DEL-MEMBER-I01-after.svg) |
+
+Savings is no longer subject to the exclusion.
+
+## Delete generalization set
+
+[`DEL-SET`](../operations/delete/generalization-set.yaml) (Generalization set, atomic, core)
+
+Dissolve a set while retaining its subtype edges.
+
+**Requirement** An account cannot be both savings and checking.
+
+**Applicability** The set exists and the subtype edges will remain.
+
+### Valid — Keeps mutually exclusive subtypes disjoint (`DEL-SET-V01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-SET-V01-before.svg) | ![Modified model](examples/DEL-SET-V01-after.svg) |
+
+The rule still excludes dual membership.
+
+### Invalid — Allows a forbidden subtype overlap (`DEL-SET-I01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-SET-before.svg) | ![Modified model](examples/DEL-SET-I01-after.svg) |
+
+Both types can now apply to a single account.
+
+## Delete set name
+
+[`DEL-SET-NAME`](../operations/delete/set-name.yaml) (Generalization set, atomic, core)
+
+Clear the name while retaining the set.
+
+**Requirement** Every account is either savings or checking, never both.
+
+**Applicability** The specialization set has an optional identifier.
+
+**Original model**
+
+![Original model](examples/DEL-SET-NAME-before.svg)
+
+### Valid — Preserves the classification rules (`DEL-SET-NAME-V01`)
+
+![Modified model](examples/DEL-SET-NAME-V01-after.svg)
+
+Only the name changes. The set still requires exactly one account type.
+
+**No violating variant.** Changing the set name alone cannot change which accounts belong to the set.
+
+## Delete enumeration
+
+[`DEL-ENUM`](../operations/delete/enumeration.yaml) (Enumeration, atomic, core)
+
+Remove an enumeration and account for all typed uses.
+
+**Requirement** An exchange must publish its supported currency codes. Print formats are optional.
+
+**Applicability** No unresolved typed uses or literal references will remain.
+
+**Original model**
+
+![Original model](examples/DEL-ENUM-before.svg)
+
+### Valid — Removes an optional value domain (`DEL-ENUM-V01`)
+
+![Modified model](examples/DEL-ENUM-V01-after.svg)
+
+No currency information is lost.
+
+### Invalid — Removes a required value domain (`DEL-ENUM-I01`)
+
+![Modified model](examples/DEL-ENUM-I01-after.svg)
+
+The exchange no longer publishes a currency domain.
+
+## Delete literal
+
+[`DEL-LIT`](../operations/delete/literal.yaml) (Enumeration literal, atomic, core)
+
+Remove one literal from the domain.
+
+**Requirement** Horror must be available. Documentary is optional.
+
+**Applicability** The literal exists and remaining references are valid.
+
+**Original model**
+
+![Original model](examples/DEL-LIT-before.svg)
+
+### Valid — Removes an optional value (`DEL-LIT-V01`)
+
+![Modified model](examples/DEL-LIT-V01-after.svg)
+
+Only an optional choice disappears.
+
+### Invalid — Removes a required value (`DEL-LIT-I01`)
+
+![Modified model](examples/DEL-LIT-I01-after.svg)
+
+A horror film can no longer be classified correctly.
+
+## Delete invariant
+
+[`DEL-INV`](../operations/delete/invariant.yaml) (Invariant, atomic, extended)
+
+Remove an invariant from its context.
+
+**Requirement** No customer may have more than five accounts.
+
+**Applicability** An explicit invariant already constrains that context.
+
+### Valid — Removes a redundant restriction (`DEL-INV-V01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-INV-V01-before.svg) | ![Modified model](examples/DEL-INV-V01-after.svg) |
+
+The association still blocks a sixth account.
+
+### Invalid — Loses a required restriction (`DEL-INV-I01`)
+
+| Original | Modified |
+|---|---|
+| ![Original model](examples/DEL-INV-before.svg) | ![Modified model](examples/DEL-INV-I01-after.svg) |
+
+A customer can now own six accounts.
+
+## Delete invariant name
+
+[`DEL-INV-NAME`](../operations/delete/invariant-name.yaml) (Invariant, atomic, extended)
+
+Clear the name while retaining the predicate.
+
+**Requirement** Each customer owns at most five accounts.
+
+**Applicability** The invariant has an optional identifier.
+
+**Original model**
+
+![Original model](examples/DEL-INV-NAME-before.svg)
+
+### Valid — Preserves the predicate (`DEL-INV-NAME-V01`)
+
+![Modified model](examples/DEL-INV-NAME-V01-after.svg)
+
+The rule still limits each customer to five accounts.
+
+**No violating variant.** The identifier is administrative. A structural violation requires a change to the rule itself.

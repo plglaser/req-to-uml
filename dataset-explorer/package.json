@@ -1,0 +1,12 @@
+{
+  "name": "dataset-explorer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "vite",
+    "test": "node --test ../test/dataset-explorer/server.test.js",
+    "build": "tsc --noEmit && vite build",
+    "prestart": "npm run build"
+  }
+}

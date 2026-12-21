@@ -1,0 +1,37 @@
+<svg font-family="Helvetica, Arial, sans-serif" xmlns="http://www.w3.org/2000/svg" width="1320" height="300" viewBox="0 0 1320 300">
+  <title>Change aggregation - UML operations and their intended variants</title>
+  <rect width="100%" height="100%" fill="#FAFBFD" />
+  <g stroke-width="2" fill="none">
+    <path stroke-linejoin="round" d="M294 191 H327 V191 H360" stroke="#A5B6C7" />
+    <path stroke-linejoin="round" d="M702 191 H736 V166 H770" stroke="#459D85" />
+    <path stroke-linejoin="round" d="M702 191 H736 V217 H770" stroke="#D47D67" />
+  </g>
+  <text font-weight="700" font-size="31" pointer-events="none" x="46" y="54.54" fill="#162F46">Change aggregation</text>
+  <text font-weight="400" font-size="17" pointer-events="none" x="770" y="49.78" fill="#50677E">1 operations    /    2 variants</text>
+  <text font-weight="700" font-size="14" pointer-events="none" x="46" y="107.76" fill="#50677E">Family</text>
+  <text font-weight="700" font-size="14" pointer-events="none" x="360" y="107.76" fill="#50677E">Operation</text>
+  <text font-weight="700" font-size="14" pointer-events="none" x="770" y="107.76" fill="#50677E">Intended variant</text>
+  <g id="REL">
+    <rect stroke-width="1.5" x="46" y="148" width="248" height="86" rx="10" fill="#162F46" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="64" y="177.42" fill="#C5DAF3">REL    /    atomic</text>
+  <text font-weight="700" font-size="18" pointer-events="none" x="64" y="209.12" fill="#FFFFFF">Change aggregation</text>
+  <g id="REL-KIND">
+    <title>Set aggregation at one end to none, shared or composite.</title>
+    <rect stroke-width="1.5" x="360" y="155" width="342" height="72" rx="10" fill="#FFFFFF" stroke="#B8CADA" />
+  </g>
+  <text font-weight="700" font-size="13" pointer-events="none" x="376" y="180.42" fill="#50677E">REL-KIND</text>
+  <text font-weight="700" font-size="17" pointer-events="none" x="376" y="208.78" fill="#162F46">Change aggregation kind</text>
+  <g id="REL-KIND-V01">
+    <title>REL-KIND-V01   /   Players may join several teams at once. An omitted team count places no additional restriction on membership.  Two teams can still share a player.</title>
+    <rect stroke-width="1.5" x="770" y="145" width="504" height="42" rx="10" fill="#E0F5ED" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="171.1" fill="#08634E">Valid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="171.44" fill="#162F46">Allows parts to be shared</text>
+  <g id="REL-KIND-I01">
+    <title>REL-KIND-I01   /   Players may join several teams at once. An omitted team count places no additional restriction on membership.  A part cannot have two composite owners at the same time.</title>
+    <rect stroke-width="1.5" x="770" y="196" width="504" height="42" rx="10" fill="#FDECE6" stroke="none" />
+  </g>
+  <text font-weight="700" font-size="15" pointer-events="none" x="785" y="222.1" fill="#A63824">Invalid</text>
+  <text font-weight="400" font-size="16" pointer-events="none" x="860" y="222.44" fill="#162F46">Imposes exclusive ownership</text>
+</svg>

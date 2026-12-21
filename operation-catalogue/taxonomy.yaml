@@ -1,0 +1,85 @@
+# Registry only. Each family loads operations from its folder under operations/.
+targets:
+  CLS: Class
+  ATT: Attribute
+  ASC: Binary association
+  END: Association end
+  ACL: Association class
+  GEN: Generalization
+  SET: Generalization set
+  ENU: Enumeration
+  LIT: Enumeration literal
+  INV: Invariant
+families:
+  REN:
+    name: Rename
+    kind: atomic
+    folder: rename
+  ADD:
+    name: Add
+    kind: atomic
+    folder: add
+  DEL:
+    name: Delete
+    kind: atomic
+    folder: delete
+  MOV:
+    name: Move
+    kind: atomic
+    folder: move
+  TYP:
+    name: Change type
+    kind: atomic
+    folder: type
+  MUL:
+    name: Change multiplicity
+    kind: atomic
+    folder: multiplicity
+  END:
+    name: Redirect endpoint
+    kind: atomic
+    folder: endpoint
+  REL:
+    name: Change aggregation
+    kind: atomic
+    folder: aggregation
+  NAV:
+    name: Change navigability
+    kind: atomic
+    folder: navigability
+  GEN:
+    name: Change generalization
+    kind: atomic
+    folder: generalization
+  ABS:
+    name: Change abstraction
+    kind: atomic
+    folder: abstraction
+  CON:
+    name: Change invariant
+    kind: atomic
+    folder: invariant
+  EXT:
+    name: Extract
+    kind: composite
+    folder: extract
+  INL:
+    name: Inline
+    kind: composite
+    folder: inline
+  SPL:
+    name: Split
+    kind: composite
+    folder: split
+  MRG:
+    name: Merge
+    kind: composite
+    folder: merge
+  REP:
+    name: Change representation
+    kind: composite
+    folder: representation
+  REV:
+    name: Reverse
+    kind: composite
+    folder: reverse
