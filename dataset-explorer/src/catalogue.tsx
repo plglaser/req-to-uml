@@ -1,7 +1,7 @@
 import { Examples } from './examples';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
-import { url, useData, short, type Catalogue, type Operation, type Cell } from './data';
+import { url, useData, type Catalogue, type Operation, type Cell } from './data';
 import { Loading, SearchBox } from '../../ui-shared/ui';
 import { FamilySymbol } from './FamilySymbol';
 
@@ -256,7 +256,7 @@ function OperationMenu({
         >
           {groups.flatMap(({ label, groups }) =>
             groups.map((group) => (
-              <optgroup key={group.key} label={group.name + ' · ' + label}>
+              <optgroup key={group.key} label={group.name + ' ' + label}>
                 {group.members.map((o) => (
                   <option key={o.id} value={o.id}>
                     {o.name}
@@ -327,7 +327,7 @@ function OperationPage({ op, data }: { op: Operation; data: Catalogue }) {
                           title={a.variant_id}
                           to={url('models', { case: c.name, id: a.model_id, compare: c.baseline })}
                         >
-                          {short(a.model_id)}
+                          {a.display_id}
                         </Link>
                       ));
                     return <td key={label}>{links.length ? links : '—'}</td>;
@@ -364,7 +364,7 @@ function CoverageCells({ row, name }: { row: Cell; name: string }) {
               to={url('models', { case: name, id: a.model_id })}
               title={a.variant_id}
             >
-              {short(a.model_id)}
+              {a.display_id}
             </Link>
           ));
         return <td key={label}>{links.length ? links : '—'}</td>;

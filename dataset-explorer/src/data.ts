@@ -31,7 +31,12 @@ export type Cell = {
   applicable: boolean;
   realized: boolean;
   reason: string;
-  applications: { model_id: string; variant_id: string; intended_label: string }[];
+  applications: {
+    model_id: string;
+    display_id: string;
+    variant_id: string;
+    intended_label: string;
+  }[];
 };
 export type Catalogue = {
   families: Record<string, { name: string; kind: string }>;
@@ -41,6 +46,8 @@ export type Catalogue = {
 };
 export type Model = {
   id: string;
+  display_id: string;
+  operation_name: string | null;
   parent_id: string | null;
   operation_id: string | null;
   variant_id: string | null;
@@ -50,9 +57,15 @@ export type Model = {
   failure_example?: string;
   affected_requirement_ids: string[];
 };
-export type Case = Spec & { id: string; variants: (Model & Diagram)[]; baseline_edits: { reason: string }[] };
+export type Case = Spec & {
+  id: string;
+  description: string;
+  variants: (Model & Diagram)[];
+  baseline_edits: { reason: string }[];
+};
 export const url = (page: string, params: Record<string, string> = {}) =>
   '?' + new URLSearchParams({ page, ...params });
-export const short = (id: string) => id.split('-').at(-1);
 export const modelLabel = (model: Model) =>
-  [short(model.id), model.operation_id && `[${model.operation_id}]`, model.change].filter(Boolean).join(' ');
+  model.parent_id
+    ? `${model.display_id} ${model.intended_label === 'valid' ? 'Valid Variant' : 'Invalid Variant'} ${model.operation_name?.toUpperCase()}`
+    : `${model.display_id} Baseline`;
