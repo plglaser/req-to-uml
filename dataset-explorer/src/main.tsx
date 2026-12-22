@@ -1,7 +1,8 @@
 import { createRoot } from 'react-dom/client';
 import { createBrowserRouter, RouterProvider, Link, useSearchParams } from 'react-router-dom';
 import { useEffect } from 'react';
-import { CataloguePage, Coverage } from './catalogue';
+import { CataloguePage } from './catalogue';
+import { Coverage } from './coverage';
 import { Models } from './models';
 import { url } from './data';
 import '../../ui-shared/styles.css';
@@ -31,7 +32,7 @@ function App() {
     window.scrollTo(0, 0);
   }, [title, params]);
   return (
-    <div className={page === 'catalogue' || page === 'models' ? 'research-shell' : undefined}>
+    <div className={page === 'catalogue' || page === 'models' || page === 'coverage' ? 'research-shell' : undefined}>
       <header className="masthead">
         <div className="container-width">
           <Link className="brand" to="/">

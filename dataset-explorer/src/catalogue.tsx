@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Examples } from './examples';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
-import { url, useData, sentenceCase, type Catalogue, type Operation, type Cell } from './data';
+import { url, useData, sentenceCase, type Catalogue, type Operation } from './data';
 import { Loading, SearchBox } from '../../ui-shared/ui';
 import { FamilySymbol } from './FamilySymbol';
 
@@ -403,114 +403,5 @@ function OperationPage({ op, data }: { op: Operation; data: Catalogue }) {
         )}
       </section>
     </article>
-  );
-}
-
-function CoverageCells({ row, name }: { row: Cell; name: string }) {
-  if (!row.realized)
-    return (
-      <td colSpan={2}>
-        <details>
-          <summary>{row.applicable ? 'Unrealized' : 'Not applicable'}</summary>
-          <p>{row.reason}</p>
-        </details>
-      </td>
-    );
-  return (
-    <>
-      {['valid', 'invalid'].map((label) => {
-        const links = row.applications
-          .filter((a) => a.intended_label === label)
-          .map((a) => (
-            <Link
-              key={a.model_id}
-              className="block"
-              to={url('models', { case: name, id: a.model_id })}
-              title={a.variant_id}
-            >
-              {a.display_id}
-            </Link>
-          ));
-        return <td key={label}>{links.length ? links : '—'}</td>;
-      })}
-    </>
-  );
-}
-export function Coverage() {
-  const { data, error } = useData<Catalogue>('operations');
-  const [params, set] = useSearchParams();
-  if (!data) return <Loading error={error} />;
-  const family = params.get('family') || '';
-  const rows = data.coverage[0].operations
-    .map((r) => data.operations[r.operation_id])
-    .filter((o) => !family || o.family === family);
-  const cases = data.coverage.map((c) => ({
-    name: c.case,
-    rows: c.operations.filter((r) => !family || r.family === family),
-  }));
-  const realized = cases.flatMap((c) => c.rows.filter((r) => r.realized));
-  const n = new Set(realized.map((r) => r.operation_id)).size;
-  const v = new Set(realized.flatMap((r) => r.applications.map((a) => a.variant_id))).size;
-  return (
-    <div className="wide">
-      <div className="row">
-        <h1>Coverage</h1>
-        <select
-          aria-label="Family"
-          value={family}
-          onChange={(e) => set({ page: 'coverage', family: e.target.value })}
-        >
-          <option value="">All families</option>
-          {Object.entries(data.families).map(([id, f]) => (
-            <option key={id} value={id}>
-              {f.name}
-            </option>
-          ))}
-        </select>
-      </div>
-      <p className="muted">
-        Models cover {n} of {rows.length} operations and {v} of {count(rows)} semantic variants.
-      </p>
-      <div className="matrix scroll">
-        <table>
-          <thead>
-            <tr>
-              <th rowSpan={2}>Operation</th>
-              {cases.map((c) => (
-                <th key={c.name} colSpan={2}>
-                  {c.name}
-                  <span>
-                    {c.rows.filter((r) => r.realized).length} of {c.rows.filter((r) => r.applicable).length}{' '}
-                    applicable operations
-                  </span>
-                </th>
-              ))}
-            </tr>
-            <tr>
-              {cases.flatMap((c) =>
-                ['Intended valid', 'Intended invalid'].map((label) => <th key={c.name + label}>{label}</th>),
-              )}
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((o) => (
-              <tr key={o.id} className={params.get('op') === o.id ? 'selected' : ''}>
-                <td>
-                  <Link to={detail(o.id)}>{o.name}</Link>
-                  <code>{o.id}</code>
-                </td>
-                {cases.map((c) => (
-                  <CoverageCells
-                    key={c.name}
-                    name={c.name}
-                    row={c.rows.find((r) => r.operation_id === o.id)!}
-                  />
-                ))}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </div>
   );
 }
