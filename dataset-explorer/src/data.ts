@@ -69,3 +69,6 @@ export const modelLabel = (model: Model) =>
   model.parent_id
     ? `${model.display_id} ${model.intended_label === 'valid' ? 'Valid Variant' : 'Invalid Variant'} ${model.operation_name?.toUpperCase()}`
     : `${model.display_id} Baseline`;
+
+export const sentenceCase = (text: string) =>
+  text ? text[0].toUpperCase() + text.slice(1).toLowerCase() : text;

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ArrowUpRight, CircleCheck, CircleX, CodeXml, Image } from 'lucide-react';
 import type { Operation } from './data';
+import { useDiagram } from './diagram-theme';
 
 function Requirement({ text, heading: Heading = 'h3' }: { text: string; heading?: 'h3' | 'h4' }) {
   return (
@@ -15,10 +16,11 @@ export function Examples({ op }: { op: Operation }) {
   if (op.format === 'plantuml') return <PlantUmlExamples op={op} />;
   const groups = ['preserving', 'violating'] as const;
   const shared =
-    op.variants.length > 1 && op.variants.every((v) => !v.before && v.after === op.variants[0].after);
+    op.variants.length > 1 &&
+    op.variants.every((v) => !v.before && v.after === op.variants[0].after);
   return (
     <section className="examples">
-      <h2>Examples</h2>
+      <h2>Illustrative examples</h2>
       <Requirement text={op.requirement} />
       {shared && <Comparison before={op.before} after={op.variants[0].after} />}
       <h2 className="variations">Variations</h2>
@@ -59,10 +61,13 @@ function ExampleDiagram({
   const [missing, setMissing] = useState(false);
   const label = original ? 'Original model' : 'Modified model';
   const file = '/api/examples/' + id + (original ? '-before' : '-after') + '.svg';
-  if (showSource || missing) {
+  const diagram = useDiagram(file);
+  if (showSource || missing || diagram?.error) {
     return (
       <div className="example-code">
-        {missing && !showSource && <p role="alert">Diagram unavailable. Showing PlantUML source.</p>}
+        {missing && !showSource && (
+          <p role="alert">Diagram unavailable. Showing PlantUML source.</p>
+        )}
         <pre aria-label={label + ' for ' + id}>{`@startuml\n${source}\n@enduml`}</pre>
       </div>
     );
@@ -75,7 +80,17 @@ function ExampleDiagram({
       rel="noreferrer"
       title="Open diagram in a new tab"
     >
-      <img src={file} alt={label + ' for ' + id} onError={() => setMissing(true)} />
+      {diagram?.src ? (
+        <img
+          src={diagram.src}
+          width={diagram.width}
+          height={diagram.height}
+          alt={label + ' for ' + id}
+          onError={() => setMissing(true)}
+        />
+      ) : (
+        <span role="status">Loading diagram…</span>
+      )}
       <ArrowUpRight size={16} />
     </a>
   );
@@ -90,7 +105,7 @@ function PlantUmlExamples({ op }: { op: Operation }) {
   return (
     <section className="examples">
       <div className="row">
-        <h2>Examples</h2>
+        <h2>Illustrative examples</h2>
         <button className="source-switch" onClick={() => setShowSource(!showSource)}>
           {showSource ? (
             <>

@@ -31,7 +31,7 @@ function App() {
     window.scrollTo(0, 0);
   }, [title, params]);
   return (
-    <>
+    <div className={page === 'catalogue' || page === 'models' ? 'research-shell' : undefined}>
       <header className="masthead">
         <div className="container-width">
           <Link className="brand" to="/">
@@ -55,7 +55,7 @@ function App() {
       <main>
         <Page />
       </main>
-    </>
+    </div>
   );
 }
 createRoot(document.getElementById('root')!).render(

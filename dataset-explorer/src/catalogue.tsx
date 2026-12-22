@@ -1,7 +1,8 @@
+import { useState } from 'react';
 import { Examples } from './examples';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, ChevronDown, ChevronRight } from 'lucide-react';
-import { url, useData, type Catalogue, type Operation, type Cell } from './data';
+import { url, useData, sentenceCase, type Catalogue, type Operation, type Cell } from './data';
 import { Loading, SearchBox } from '../../ui-shared/ui';
 import { FamilySymbol } from './FamilySymbol';
 
@@ -31,14 +32,26 @@ function groupsFor(data: Catalogue, rows: Operation[], byConstruct: boolean) {
           if (!sections.has(heading)) sections.set(heading, []);
           sections.get(heading)!.push(op);
         }
-        return { id, name, key: kind + '-' + id, members, sections: [...sections] };
+        return {
+          id,
+          name,
+          key: kind + '-' + id,
+          members,
+          sections: [...sections],
+        };
       })
       .filter((group) => group.members.length);
     return { kind, label, groups, total: ops.length };
   });
 }
 
-function ViewSwitch({ byConstruct, change }: { byConstruct: boolean; change: (value: string) => void }) {
+function ViewSwitch({
+  byConstruct,
+  change,
+}: {
+  byConstruct: boolean;
+  change: (value: string) => void;
+}) {
   return (
     <div className="catalogue-switch" role="group" aria-label="Group operations">
       <button aria-pressed={!byConstruct} onClick={() => change('family')}>
@@ -69,10 +82,14 @@ export function CataloguePage() {
     op: active?.id ?? '',
   };
   function route(changes: Partial<typeof state>) {
-    return new URLSearchParams(Object.entries({ ...state, ...changes }).filter(([, value]) => value));
+    return new URLSearchParams(
+      Object.entries({ ...state, ...changes }).filter(([, value]) => value),
+    );
   }
   const link = (op = '') => '?' + route({ op });
-  const switcher = <ViewSwitch byConstruct={byConstruct} change={(view) => setParams(route({ view }))} />;
+  const switcher = (
+    <ViewSwitch byConstruct={byConstruct} change={(view) => setParams(route({ view }))} />
+  );
   const groups = groupsFor(data, rows, byConstruct);
   if (active) {
     return (
@@ -82,7 +99,13 @@ export function CataloguePage() {
           active={active}
           link={link}
           byConstruct={byConstruct}
-          back={search ? 'Search results' : byConstruct ? 'All constructs' : 'All families'}
+          back={
+            search
+              ? 'Back to search results'
+              : byConstruct
+                ? 'Back to all constructs'
+                : 'Back to all families'
+          }
         >
           {switcher}
         </OperationMenu>
@@ -118,8 +141,13 @@ export function CataloguePage() {
         {switcher}
         <div className="catalogue-switch" role="group" aria-label="Scope">
           {(['core', 'extended'] as const).map((s) => (
-            <button key={s} aria-pressed={scope === s} onClick={() => setParams(route({ scope: s }))}>
-              {s === 'core' ? 'Core' : 'Extended'} <span>{all.filter((o) => o.scope === s).length}</span>
+            <button
+              key={s}
+              aria-pressed={scope === s}
+              onClick={() => setParams(route({ scope: s }))}
+            >
+              {s === 'core' ? 'Core' : 'Extended'}{' '}
+              <span>{all.filter((o) => o.scope === s).length}</span>
             </button>
           ))}
         </div>
@@ -133,7 +161,7 @@ export function CataloguePage() {
           {matches.map((o) => (
             <Link key={o.id} to={link(o.id)} className="search-result">
               <div>
-                <strong>{o.name}</strong> <code>{o.id}</code>
+                <strong>{sentenceCase(o.name)}</strong> <code>{o.id}</code>
                 <p>{o.definition}</p>
               </div>
               <ChevronRight size={16} />
@@ -158,7 +186,7 @@ export function CataloguePage() {
                           <dd>
                             {ops.map((op) => (
                               <Link key={op.id} to={link(op.id)}>
-                                {op.name}
+                                {sentenceCase(op.name)}
                               </Link>
                             ))}
                           </dd>
@@ -174,9 +202,10 @@ export function CataloguePage() {
                   <Link key={id} className="family-link" to={link(members[0].id)}>
                     <FamilySymbol id={id} />
                     <div>
-                      <strong>{name}</strong>
+                      <strong>{sentenceCase(name)}</strong>
                       <span>
-                        {quantity(members.length, 'operation')}, {quantity(count(members), 'example')}
+                        {quantity(members.length, 'operation')},{' '}
+                        {quantity(count(members), 'example')}
                       </span>
                     </div>
                     <ChevronRight size={16} />
@@ -207,8 +236,19 @@ function OperationMenu({
   children: React.ReactNode;
 }) {
   const navigate = useNavigate();
+  const [query, setQuery] = useState('');
   const all = groups.flatMap((section) => section.groups);
   const current = all.find((group) => group.members.includes(active))!;
+  const sections: [string, Operation[]][] = query
+    ? [
+        [
+          '',
+          all
+            .flatMap((g) => g.members)
+            .filter((o) => `${o.id} ${o.name}`.toLowerCase().includes(query.toLowerCase())),
+        ],
+      ]
+    : current.sections;
   return (
     <aside className="operation-menu" aria-label="Browse operations">
       <Link to={link()} className="return-link">
@@ -234,13 +274,17 @@ function OperationMenu({
         </select>
         <ChevronDown size={16} />
       </label>
+      <SearchBox label="Filter operations" value={query} onChange={setQuery} />
       <div className="operation-list">
-        {current.sections.map(([heading, ops]) => (
+        {query && !sections[0][1].length && (
+          <p className="empty-results">No matching operations.</p>
+        )}
+        {sections.map(([heading, ops]) => (
           <div key={heading}>
             {heading && <h3>{heading}</h3>}
             {ops.map((o) => (
               <Link key={o.id} to={link(o.id)} aria-current={active === o ? 'page' : undefined}>
-                {o.name}
+                {sentenceCase(o.name)}
               </Link>
             ))}
           </div>
@@ -259,7 +303,7 @@ function OperationMenu({
               <optgroup key={group.key} label={group.name + ' ' + label}>
                 {group.members.map((o) => (
                   <option key={o.id} value={o.id}>
-                    {o.name}
+                    {sentenceCase(o.name)}
                   </option>
                 ))}
               </optgroup>
@@ -281,15 +325,31 @@ function OperationPage({ op, data }: { op: Operation; data: Catalogue }) {
     .filter((c) => c.applications.length);
   return (
     <article className="operation">
-      <div className="op-meta">
+      <div className="operation-title">
+        <h1>{sentenceCase(op.name)}</h1>
         <code>{op.id}</code>
-        <span>{data.families[op.family].kind === 'atomic' ? 'Atomic' : 'Composite'}</span>
-        <span>{data.targets[op.target]}</span>
-        {op.property && <span>{op.property}</span>}
-        <span>{op.scope === 'extended' ? 'Extended' : 'Core'}</span>
       </div>
-      <h1>{op.name}</h1>
       <p className="definition">{op.definition}</p>
+      <dl className="operation-metadata">
+        <div>
+          <dt>Type</dt>
+          <dd>{data.families[op.family].kind === 'atomic' ? 'Atomic' : 'Composite'}</dd>
+        </div>
+        <div>
+          <dt>Construct</dt>
+          <dd>{data.targets[op.target]}</dd>
+        </div>
+        {op.property && (
+          <div>
+            <dt>Property</dt>
+            <dd>{op.property}</dd>
+          </div>
+        )}
+        <div>
+          <dt>Scope</dt>
+          <dd>{op.scope === 'extended' ? 'Extended' : 'Core'}</dd>
+        </div>
+      </dl>
       <details className="conditions">
         <summary>
           <ChevronRight size={14} />
@@ -300,7 +360,7 @@ function OperationPage({ op, data }: { op: Operation; data: Catalogue }) {
       <Examples op={op} />
       <section className="model-links">
         <div className="row">
-          {cases.length > 0 && <h2>Model Examples</h2>}
+          {cases.length > 0 && <h2>Model examples</h2>}
           <Link to={url('coverage', { family: op.family, op: op.id })}>
             View family coverage <ArrowRight size={15} />
           </Link>
@@ -325,9 +385,13 @@ function OperationPage({ op, data }: { op: Operation; data: Catalogue }) {
                         <Link
                           key={a.model_id}
                           title={a.variant_id}
-                          to={url('models', { case: c.name, id: a.model_id, compare: c.baseline })}
+                          to={url('models', {
+                            case: c.name,
+                            id: a.model_id,
+                            compare: c.baseline,
+                          })}
                         >
-                          {a.display_id}
+                          <code>{a.display_id}</code>
                         </Link>
                       ));
                     return <td key={label}>{links.length ? links : '—'}</td>;
