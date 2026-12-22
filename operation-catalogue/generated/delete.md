@@ -1,6 +1,6 @@
 # Delete
 
-[All families](coverage.md) / [Tree](../diagrams/delete.svg) / [YAML files](../operations/delete/)
+[All families](coverage.md) / [Tree](../diagrams/delete.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Delete class
 
-[`DEL-CLS`](../operations/delete/class.yaml) (Class, Presence, atomic, core)
+[`DEL-CLS`](../core/atomic/class/presence/del-cls.yaml) (Class, Presence, atomic, core)
 
 Remove a class and record all dependent removals.
 
@@ -34,7 +34,7 @@ The bank can no longer represent an account or its owner.
 
 ## Delete attribute
 
-[`DEL-ATTR`](../operations/delete/attribute.yaml) (Attribute, Presence, atomic, core)
+[`DEL-ATTR`](../core/atomic/attribute/presence/del-attr.yaml) (Attribute, Presence, atomic, core)
 
 Remove a declared attribute.
 
@@ -60,7 +60,7 @@ An email address cannot establish the customer’s last name.
 
 ## Delete association
 
-[`DEL-ASSOC`](../operations/delete/association.yaml) (Binary association, Presence, atomic, core)
+[`DEL-ASSOC`](../core/atomic/binary-association/presence/del-assoc.yaml) (Binary association, Presence, atomic, core)
 
 Remove a binary association including both ends.
 
@@ -86,7 +86,7 @@ Following a school gives no evidence that the student attends it.
 
 ## Delete association name
 
-[`DEL-NAME`](../operations/delete/association-name.yaml) (Binary association, Name, atomic, core)
+[`DEL-NAME`](../core/atomic/binary-association/name/del-name.yaml) (Binary association, Name, atomic, core)
 
 Delete the name while retaining the association.
 
@@ -112,7 +112,7 @@ After the last distinguishing name is removed, the two ends cannot be told apart
 
 ## Delete role name
 
-[`DEL-ROLE`](../operations/delete/role.yaml) (Association end, Role name, atomic, core)
+[`DEL-ROLE`](../core/atomic/association-end/role-name/del-role.yaml) (Association end, Role name, atomic, core)
 
 Delete the role name while retaining the end.
 
@@ -138,7 +138,7 @@ With equal bounds and no other labels, either person could be the parent.
 
 ## Delete association class
 
-[`DEL-ACL`](../operations/delete/association-class.yaml) (Association class, Presence, atomic, core)
+[`DEL-ACL`](../core/atomic/association-class/presence/del-acl.yaml) (Association class, Presence, atomic, core)
 
 Remove the association class including its link.
 
@@ -164,7 +164,7 @@ There is no longer a place for hours per teacher and school.
 
 ## Delete generalization
 
-[`DEL-GEN`](../operations/delete/generalization.yaml) (Generalization, Presence, atomic, core)
+[`DEL-GEN`](../core/atomic/generalization/presence/del-gen.yaml) (Generalization, Presence, atomic, core)
 
 Remove one subtype edge.
 
@@ -190,7 +190,7 @@ A student loses the inherited name.
 
 ## Delete enumeration
 
-[`DEL-ENUM`](../operations/delete/enumeration.yaml) (Enumeration, Presence, atomic, core)
+[`DEL-ENUM`](../core/atomic/enumeration/presence/del-enum.yaml) (Enumeration, Presence, atomic, core)
 
 Remove an enumeration and account for all typed uses.
 
@@ -216,7 +216,7 @@ The exchange no longer publishes a currency domain.
 
 ## Delete literal
 
-[`DEL-LIT`](../operations/delete/literal.yaml) (Enumeration literal, Presence, atomic, core)
+[`DEL-LIT`](../core/atomic/enumeration-literal/presence/del-lit.yaml) (Enumeration literal, Presence, atomic, core)
 
 Remove one literal from the domain.
 
@@ -242,7 +242,7 @@ A horror film can no longer be classified correctly.
 
 ## Remove generalization from set
 
-[`DEL-MEMBER`](../operations/delete/set-member.yaml) (Generalization set, Membership, atomic, extended)
+[`DEL-MEMBER`](../extended/atomic/generalization-set/membership/del-member.yaml) (Generalization set, Membership, atomic, extended)
 
 Exclude a generalization from a set but retain the edge.
 
@@ -268,7 +268,7 @@ Savings is no longer subject to the exclusion.
 
 ## Delete generalization set
 
-[`DEL-SET`](../operations/delete/generalization-set.yaml) (Generalization set, Presence, atomic, extended)
+[`DEL-SET`](../extended/atomic/generalization-set/presence/del-set.yaml) (Generalization set, Presence, atomic, extended)
 
 Dissolve a set while retaining its subtype edges.
 
@@ -294,7 +294,7 @@ Both types can now apply to a single account.
 
 ## Delete set name
 
-[`DEL-SET-NAME`](../operations/delete/set-name.yaml) (Generalization set, Name, atomic, extended)
+[`DEL-SET-NAME`](../extended/atomic/generalization-set/name/del-set-name.yaml) (Generalization set, Name, atomic, extended)
 
 Clear the name while retaining the set.
 
@@ -316,7 +316,7 @@ Only the name changes. The set still requires exactly one account type.
 
 ## Delete invariant
 
-[`DEL-INV`](../operations/delete/invariant.yaml) (Invariant, Presence, atomic, extended)
+[`DEL-INV`](../extended/atomic/invariant/presence/del-inv.yaml) (Invariant, Presence, atomic, extended)
 
 Remove an invariant from its context.
 
@@ -342,7 +342,7 @@ A customer can now own six accounts.
 
 ## Delete invariant name
 
-[`DEL-INV-NAME`](../operations/delete/invariant-name.yaml) (Invariant, Name, atomic, extended)
+[`DEL-INV-NAME`](../extended/atomic/invariant/name/del-inv-name.yaml) (Invariant, Name, atomic, extended)
 
 Clear the name while retaining the predicate.
 

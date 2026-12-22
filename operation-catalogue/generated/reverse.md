@@ -1,6 +1,6 @@
 # Reverse
 
-[All families](coverage.md) / [Tree](../diagrams/reverse.svg) / [YAML files](../operations/reverse/)
+[All families](coverage.md) / [Tree](../diagrams/reverse.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Reverse navigation
 
-[`REV-NAV`](../operations/reverse/navigation.yaml) (Binary association, Reverse, composite, core)
+[`REV-NAV`](../core/composite/binary-association/reverse/rev-nav.yaml) (Binary association, Reverse, composite, core)
 
 Swap the navigability of two ends with opposite known settings.
 
@@ -34,7 +34,7 @@ A ticket no longer leads to its passenger.
 
 ## Exchange participant roles
 
-[`REV-ROLES`](../operations/reverse/roles.yaml) (Binary association, Reverse, composite, core)
+[`REV-ROLES`](../core/composite/binary-association/reverse/rev-roles.yaml) (Binary association, Reverse, composite, core)
 
 Exchange the domain roles of two participants while retaining association identity.
 
@@ -60,7 +60,7 @@ The model now says the bank owes money to the customer.
 
 ## Reverse whole and part
 
-[`REV-WHOLE`](../operations/reverse/whole.yaml) (Binary association, Reverse, composite, core)
+[`REV-WHOLE`](../core/composite/binary-association/reverse/rev-whole.yaml) (Binary association, Reverse, composite, core)
 
 Transfer the whole designation to the opposite end.
 
@@ -86,7 +86,7 @@ Removing the plate could now destroy the device.
 
 ## Reverse generalization
 
-[`REV-GEN`](../operations/reverse/generalization.yaml) (Generalization, Reverse, composite, core)
+[`REV-GEN`](../core/composite/generalization/reverse/rev-gen.yaml) (Generalization, Reverse, composite, core)
 
 Exchange the general and specific classifiers.
 

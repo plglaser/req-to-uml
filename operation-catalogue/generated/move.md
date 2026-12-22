@@ -1,6 +1,6 @@
 # Move
 
-[All families](coverage.md) / [Tree](../diagrams/move.svg) / [YAML files](../operations/move/)
+[All families](coverage.md) / [Tree](../diagrams/move.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Move attribute
 
-[`MOV-ATTR`](../operations/move/attribute.yaml) (Attribute, Owner, atomic, core)
+[`MOV-ATTR`](../core/atomic/attribute/owner/mov-attr.yaml) (Attribute, Owner, atomic, core)
 
 Change the owner of an attribute while retaining its name and type.
 
@@ -34,7 +34,7 @@ Checking accounts lose their balance.
 
 ## Move literal
 
-[`MOV-LIT`](../operations/move/literal.yaml) (Enumeration literal, Owner, atomic, core)
+[`MOV-LIT`](../core/atomic/enumeration-literal/owner/mov-lit.yaml) (Enumeration literal, Owner, atomic, core)
 
 Transfer a literal between enumeration domains.
 
@@ -60,7 +60,7 @@ A warning may be red but a traffic signal no longer can.
 
 ## Move invariant
 
-[`MOV-INV`](../operations/move/invariant.yaml) (Invariant, Context, atomic, extended)
+[`MOV-INV`](../extended/atomic/invariant/context/mov-inv.yaml) (Invariant, Context, atomic, extended)
 
 Change the context of a predicate that remains well typed.
 

@@ -1,4 +1,5 @@
-# Registry only. Each family loads operations from its folder under operations/.
+# Construct and property registry for definitions under core/ and extended/.
+# Family folder values name generated family pages and diagrams.
 targets:
   CLS: Class
   ATT: Attribute

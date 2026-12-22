@@ -1,6 +1,6 @@
 # Change multiplicity
 
-[All families](coverage.md) / [Tree](../diagrams/multiplicity.svg) / [YAML files](../operations/multiplicity/)
+[All families](coverage.md) / [Tree](../diagrams/multiplicity.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Decrease attribute maximum
 
-[`MUL-ATTR-HIGH-DOWN`](../operations/multiplicity/attribute-upper-down.yaml) (Attribute, Multiplicity, atomic, core)
+[`MUL-ATTR-HIGH-DOWN`](../core/atomic/attribute/multiplicity/mul-attr-high-down.yaml) (Attribute, Multiplicity, atomic, core)
 
 Lower the maximum number of values.
 
@@ -34,7 +34,7 @@ The new maximum rejects a contact with three addresses, which the directory must
 
 ## Increase attribute maximum
 
-[`MUL-ATTR-HIGH-UP`](../operations/multiplicity/attribute-upper-up.yaml) (Attribute, Multiplicity, atomic, core)
+[`MUL-ATTR-HIGH-UP`](../core/atomic/attribute/multiplicity/mul-attr-high-up.yaml) (Attribute, Multiplicity, atomic, core)
 
 Raise the maximum number of values or make it unlimited.
 
@@ -60,7 +60,7 @@ A contact can now have five addresses, exceeding the limit of four.
 
 ## Decrease attribute minimum
 
-[`MUL-ATTR-LOW-DOWN`](../operations/multiplicity/attribute-lower-down.yaml) (Attribute, Multiplicity, atomic, core)
+[`MUL-ATTR-LOW-DOWN`](../core/atomic/attribute/multiplicity/mul-attr-low-down.yaml) (Attribute, Multiplicity, atomic, core)
 
 Lower the minimum number of values.
 
@@ -86,7 +86,7 @@ A contact can now have no email address.
 
 ## Increase attribute minimum
 
-[`MUL-ATTR-LOW-UP`](../operations/multiplicity/attribute-lower-up.yaml) (Attribute, Multiplicity, atomic, core)
+[`MUL-ATTR-LOW-UP`](../core/atomic/attribute/multiplicity/mul-attr-low-up.yaml) (Attribute, Multiplicity, atomic, core)
 
 Raise the minimum number of values.
 
@@ -112,7 +112,7 @@ The new minimum rejects a contact with two addresses, which the directory must s
 
 ## Decrease end maximum
 
-[`MUL-END-HIGH-DOWN`](../operations/multiplicity/association-end-upper-down.yaml) (Association end, Multiplicity, atomic, core)
+[`MUL-END-HIGH-DOWN`](../core/atomic/association-end/multiplicity/mul-end-high-down.yaml) (Association end, Multiplicity, atomic, core)
 
 Lower the maximum number of linked instances at one end.
 
@@ -138,7 +138,7 @@ Three participants can no longer share a booking because the new maximum is two.
 
 ## Increase end maximum
 
-[`MUL-END-HIGH-UP`](../operations/multiplicity/association-end-upper-up.yaml) (Association end, Multiplicity, atomic, core)
+[`MUL-END-HIGH-UP`](../core/atomic/association-end/multiplicity/mul-end-high-up.yaml) (Association end, Multiplicity, atomic, core)
 
 Raise the maximum number of linked instances or make it unlimited.
 
@@ -164,7 +164,7 @@ A group of five can now book despite the four-person limit.
 
 ## Decrease end minimum
 
-[`MUL-END-LOW-DOWN`](../operations/multiplicity/association-end-lower-down.yaml) (Association end, Multiplicity, atomic, core)
+[`MUL-END-LOW-DOWN`](../core/atomic/association-end/multiplicity/mul-end-low-down.yaml) (Association end, Multiplicity, atomic, core)
 
 Lower the minimum number of linked instances at one end.
 
@@ -190,7 +190,7 @@ A booking can now exist without any participants.
 
 ## Increase end minimum
 
-[`MUL-END-LOW-UP`](../operations/multiplicity/association-end-lower-up.yaml) (Association end, Multiplicity, atomic, core)
+[`MUL-END-LOW-UP`](../core/atomic/association-end/multiplicity/mul-end-low-up.yaml) (Association end, Multiplicity, atomic, core)
 
 Raise the minimum number of linked instances at one end.
 

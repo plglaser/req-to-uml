@@ -1,6 +1,6 @@
 # Change aggregation
 
-[All families](coverage.md) / [Tree](../diagrams/aggregation.svg) / [YAML files](../operations/aggregation/)
+[All families](coverage.md) / [Tree](../diagrams/aggregation.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Change aggregation kind
 
-[`REL-KIND`](../operations/aggregation/kind.yaml) (Association end, Aggregation, atomic, core)
+[`REL-KIND`](../core/atomic/association-end/aggregation/rel-kind.yaml) (Association end, Aggregation, atomic, core)
 
 Set aggregation at one end to none, shared or composite.
 

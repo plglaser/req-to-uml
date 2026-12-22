@@ -1,6 +1,6 @@
 # Change type
 
-[All families](coverage.md) / [Tree](../diagrams/type.svg) / [YAML files](../operations/type/)
+[All families](coverage.md) / [Tree](../diagrams/type.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Change attribute type
 
-[`TYP-ATTR`](../operations/type/attribute.yaml) (Attribute, Type, atomic, core)
+[`TYP-ATTR`](../core/atomic/attribute/type/typ-attr.yaml) (Attribute, Type, atomic, core)
 
 Substitute the declared value type of one attribute.
 

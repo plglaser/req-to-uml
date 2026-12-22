@@ -1,6 +1,6 @@
 # Redirect endpoint
 
-[All families](coverage.md) / [Tree](../diagrams/endpoint.svg) / [YAML files](../operations/endpoint/)
+[All families](coverage.md) / [Tree](../diagrams/endpoint.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Retarget association end
 
-[`END-RETARGET`](../operations/endpoint/retarget.yaml) (Association end, Participant, atomic, core)
+[`END-RETARGET`](../core/atomic/association-end/participant/end-retarget.yaml) (Association end, Participant, atomic, core)
 
 Replace the classifier at one identified association end.
 

@@ -1,6 +1,6 @@
 # Add
 
-[All families](coverage.md) / [Tree](../diagrams/add.svg) / [YAML files](../operations/add/)
+[All families](coverage.md) / [Tree](../diagrams/add.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Add class
 
-[`ADD-CLS`](../operations/add/class.yaml) (Class, Presence, atomic, core)
+[`ADD-CLS`](../core/atomic/class/presence/add-cls.yaml) (Class, Presence, atomic, core)
 
 Introduce a distinct class with a name that is available in the model.
 
@@ -34,7 +34,7 @@ Even an unused profile class violates the explicit ban.
 
 ## Add attribute
 
-[`ADD-ATTR`](../operations/add/attribute.yaml) (Attribute, Presence, atomic, core)
+[`ADD-ATTR`](../core/atomic/attribute/presence/add-attr.yaml) (Attribute, Presence, atomic, core)
 
 Declare a new attribute on a class and specify its type and multiplicity.
 
@@ -60,7 +60,7 @@ Even an optional field allows the bank to record a prohibited birth date.
 
 ## Add association
 
-[`ADD-ASSOC`](../operations/add/association.yaml) (Binary association, Presence, atomic, core)
+[`ADD-ASSOC`](../core/atomic/binary-association/presence/add-assoc.yaml) (Binary association, Presence, atomic, core)
 
 Introduce a relationship with both ends and their bounds.
 
@@ -86,7 +86,7 @@ A single link identifies a student who rated a particular course.
 
 ## Add association name
 
-[`ADD-NAME`](../operations/add/association-name.yaml) (Binary association, Name, atomic, core)
+[`ADD-NAME`](../core/atomic/binary-association/name/add-name.yaml) (Binary association, Name, atomic, core)
 
 Name a previously unnamed association.
 
@@ -112,7 +112,7 @@ An audit does not establish who owns the account.
 
 ## Add role name
 
-[`ADD-ROLE`](../operations/add/role.yaml) (Association end, Role name, atomic, core)
+[`ADD-ROLE`](../core/atomic/association-end/role-name/add-role.yaml) (Association end, Role name, atomic, core)
 
 Name a previously unnamed end.
 
@@ -138,7 +138,7 @@ Someone may apply without being employed.
 
 ## Add association class
 
-[`ADD-ACL`](../operations/add/association-class.yaml) (Association class, Presence, atomic, core)
+[`ADD-ACL`](../core/atomic/association-class/presence/add-acl.yaml) (Association class, Presence, atomic, core)
 
 Create an association class with its two ends.
 
@@ -164,7 +164,7 @@ A completion with only the comment “passed” leaves its date unknown.
 
 ## Add generalization
 
-[`ADD-GEN`](../operations/add/generalization.yaml) (Generalization, Presence, atomic, core)
+[`ADD-GEN`](../core/atomic/generalization/presence/add-gen.yaml) (Generalization, Presence, atomic, core)
 
 Make one class a subtype of another so that it inherits the parent’s features.
 
@@ -190,7 +190,7 @@ An unemployed student would now count as an employee.
 
 ## Add enumeration
 
-[`ADD-ENUM`](../operations/add/enumeration.yaml) (Enumeration, Presence, atomic, core)
+[`ADD-ENUM`](../core/atomic/enumeration/presence/add-enum.yaml) (Enumeration, Presence, atomic, core)
 
 Declare a new enumeration.
 
@@ -216,7 +216,7 @@ DOCX is outside the approved formats, even in a newly declared enumeration.
 
 ## Add literal
 
-[`ADD-LIT`](../operations/add/literal.yaml) (Enumeration literal, Presence, atomic, core)
+[`ADD-LIT`](../core/atomic/enumeration-literal/presence/add-lit.yaml) (Enumeration literal, Presence, atomic, core)
 
 Introduce a distinct literal in an enumeration.
 
@@ -242,7 +242,7 @@ Pending introduces a third state where exactly two are allowed.
 
 ## Add generalization to set
 
-[`ADD-MEMBER`](../operations/add/set-member.yaml) (Generalization set, Membership, atomic, extended)
+[`ADD-MEMBER`](../extended/atomic/generalization-set/membership/add-member.yaml) (Generalization set, Membership, atomic, extended)
 
 Include a generalization in an existing set.
 
@@ -268,7 +268,7 @@ Tutors can no longer enroll as students.
 
 ## Add generalization set
 
-[`ADD-SET`](../operations/add/generalization-set.yaml) (Generalization set, Presence, atomic, extended)
+[`ADD-SET`](../extended/atomic/generalization-set/presence/add-set.yaml) (Generalization set, Presence, atomic, extended)
 
 Group existing generalizations sharing a general classifier.
 
@@ -294,7 +294,7 @@ A working student cannot hold both roles.
 
 ## Add set name
 
-[`ADD-SET-NAME`](../operations/add/set-name.yaml) (Generalization set, Name, atomic, extended)
+[`ADD-SET-NAME`](../extended/atomic/generalization-set/name/add-set-name.yaml) (Generalization set, Name, atomic, extended)
 
 Name a previously unnamed set.
 
@@ -316,7 +316,7 @@ Only the name changes. The set still requires exactly one account type.
 
 ## Add invariant
 
-[`ADD-INV`](../operations/add/invariant.yaml) (Invariant, Presence, atomic, extended)
+[`ADD-INV`](../extended/atomic/invariant/presence/add-inv.yaml) (Invariant, Presence, atomic, extended)
 
 State a predicate over a specified context.
 
@@ -342,7 +342,7 @@ A customer with five accounts is wrongly excluded.
 
 ## Add invariant name
 
-[`ADD-INV-NAME`](../operations/add/invariant-name.yaml) (Invariant, Name, atomic, extended)
+[`ADD-INV-NAME`](../extended/atomic/invariant/name/add-inv-name.yaml) (Invariant, Name, atomic, extended)
 
 Name a previously unnamed invariant.
 

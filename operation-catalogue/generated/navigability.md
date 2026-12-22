@@ -1,6 +1,6 @@
 # Change navigability
 
-[All families](coverage.md) / [Tree](../diagrams/navigability.svg) / [YAML files](../operations/navigability/)
+[All families](coverage.md) / [Tree](../diagrams/navigability.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Disable navigation
 
-[`NAV-DISABLE`](../operations/navigability/disable.yaml) (Association end, Navigability, atomic, core)
+[`NAV-DISABLE`](../core/atomic/association-end/navigability/nav-disable.yaml) (Association end, Navigability, atomic, core)
 
 Make a known navigable end non-navigable.
 
@@ -34,7 +34,7 @@ Starting at a ticket no longer leads to its passenger.
 
 ## Enable navigation
 
-[`NAV-ENABLE`](../operations/navigability/enable.yaml) (Association end, Navigability, atomic, core)
+[`NAV-ENABLE`](../core/atomic/association-end/navigability/nav-enable.yaml) (Association end, Navigability, atomic, core)
 
 Make a known non-navigable end navigable.
 

@@ -127,7 +127,7 @@ def example_outputs(families, base, jar):
     return outputs
 
 
-def example_markdown(op):
+def example_markdown(op, directory="examples"):
     separate = any("before" in v for v in op["variants"])
     requirements = any("requirement" in v for v in op["variants"])
     out = []
@@ -135,7 +135,7 @@ def example_markdown(op):
         out += [
             "**Original model**",
             "",
-            f"![Original model](examples/{op['id']}-before.svg)",
+            f"![Original model]({directory}/{op['id']}-before.svg)",
             "",
         ]
     for v in op["variants"]:
@@ -143,13 +143,13 @@ def example_markdown(op):
         out += [f"### {effect} — {v['name']} (`{v['id']}`)", ""]
         if requirements:
             out += ["**Requirement** " + v.get("requirement", op["requirement"]), ""]
-        after = f"![Modified model](examples/{v['id']}-after.svg)"
+        after = f"![Modified model]({directory}/{v['id']}-after.svg)"
         if separate:
             before = v["id"] if "before" in v else op["id"]
             out += [
                 "| Original | Modified |",
                 "|---|---|",
-                f"| ![Original model](examples/{before}-before.svg) | {after} |",
+                f"| ![Original model]({directory}/{before}-before.svg) | {after} |",
             ]
         else:
             out.append(after)

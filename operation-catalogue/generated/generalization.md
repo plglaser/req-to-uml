@@ -1,6 +1,6 @@
 # Change generalization
 
-[All families](coverage.md) / [Tree](../diagrams/generalization.svg) / [YAML files](../operations/generalization/)
+[All families](coverage.md) / [Tree](../diagrams/generalization.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Change subclass
 
-[`GEN-CHILD`](../operations/generalization/child.yaml) (Generalization, Child, atomic, core)
+[`GEN-CHILD`](../core/atomic/generalization/child/gen-child.yaml) (Generalization, Child, atomic, core)
 
 Change which class inherits from the parent in an existing generalization.
 
@@ -34,7 +34,7 @@ A student is no longer guaranteed to be a person.
 
 ## Change superclass
 
-[`GEN-PARENT`](../operations/generalization/parent.yaml) (Generalization, Parent, atomic, core)
+[`GEN-PARENT`](../core/atomic/generalization/parent/gen-parent.yaml) (Generalization, Parent, atomic, core)
 
 Change the superclass of an existing generalization while keeping the subclass.
 
@@ -60,7 +60,7 @@ Record has no connection to Person, so students lose that ancestry.
 
 ## Change set coverage
 
-[`GEN-COVER`](../operations/generalization/covering.yaml) (Generalization set, Coverage, atomic, extended)
+[`GEN-COVER`](../extended/atomic/generalization-set/coverage/gen-cover.yaml) (Generalization set, Coverage, atomic, extended)
 
 Change whether every instance of the parent must belong to at least one subtype in the set.
 
@@ -86,7 +86,7 @@ An account can now belong to neither type.
 
 ## Change set disjointness
 
-[`GEN-DISJOINT`](../operations/generalization/disjointness.yaml) (Generalization set, Disjointness, atomic, extended)
+[`GEN-DISJOINT`](../extended/atomic/generalization-set/disjointness/gen-disjoint.yaml) (Generalization set, Disjointness, atomic, extended)
 
 Change whether an instance may belong to several subtypes in the same set.
 

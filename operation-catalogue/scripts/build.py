@@ -1,6 +1,7 @@
-"""Build the operation catalogue from the family registry and individual YAML files."""
+"""Build the catalogue from scope, construct and property directories."""
 
 import argparse
+import os
 import re
 from collections import Counter
 from pathlib import Path
@@ -122,6 +123,22 @@ def index_properties(families, targets, properties):
         )
 
 
+def slug(label):
+    return label.lower().replace(" ", "-")
+
+
+def operation_path(op, families, targets):
+    family = families[op["family"]]
+    group = slug(op["property"]) if family["kind"] == "atomic" else family["folder"]
+    return Path(
+        op.get("scope", "core"),
+        family["kind"],
+        slug(targets[op["target"]]),
+        group,
+        op["id"].lower() + ".yaml",
+    )
+
+
 def load(base=BASE):
     data = read(base / "taxonomy.yaml")
     families, targets = data["families"], data["targets"]
@@ -132,16 +149,17 @@ def load(base=BASE):
             raise ValueError(f"Invalid family {key}")
         folders[folder] = key
         f["operations"] = []
-    for path in sorted((base / "operations").rglob("*")):
-        if not path.is_file() or path.suffix not in (".yaml", ".yml"):
-            continue
-        if path.parent.parent != base / "operations" or path.parent.name not in folders:
-            raise ValueError(f"Unknown family folder at {path}")
-        prefix = folders[path.parent.name]
-        op = read(path)
-        validate(op, prefix, targets, seen, path)
-        op["source"] = path.relative_to(base).as_posix()
-        families[prefix]["operations"].append(op)
+    if (base / "operations").exists():
+        raise ValueError("Operation definitions belong under core/ or extended/")
+    for scope in ("core", "extended"):
+        for path in sorted((base / scope).rglob("*.yaml")):
+            op = read(path)
+            prefix = op.get("family")
+            if prefix not in families:
+                raise ValueError(f"Unknown family at {path}")
+            validate(op, prefix, targets, seen, path)
+            op["source"] = path.relative_to(base).as_posix()
+            families[prefix]["operations"].append(op)
     for key, f in families.items():
         if not f["operations"]:
             raise ValueError(f"Empty family {key}")
@@ -153,6 +171,11 @@ def load(base=BASE):
             )
         )
     index_properties(families, targets, data["properties"])
+    for family in families.values():
+        for op in family["operations"]:
+            expected = operation_path(op, families, targets).as_posix()
+            if op["source"] != expected:
+                raise ValueError(f"Misplaced {op['id']}: expected {expected}")
     return families, targets
 
 
@@ -193,9 +216,8 @@ def constructs(families, targets):
                 for op in sorted(entries, key=lambda o: o.get("property_order", ())):
                     family = families[op["family"]]
                     label = op.get("property", family["name"])
-                    anchor = op["name"].lower().replace(" ", "-")
                     rows.setdefault(label, []).append(
-                        f"[{op['name']}]({family['folder']}.md#{anchor})"
+                        f"[{op['name']}](../{Path(op['source']).with_suffix('.md').as_posix()})"
                     )
                 for label, links in rows.items():
                     out.append(f"| {name} | {label} | {' · '.join(links)} |")
@@ -256,7 +278,7 @@ def family_page(f, targets):
     out = [
         f"# {f['name']}",
         "",
-        f"[All families](coverage.md) / [Tree](../diagrams/{folder}.svg) / [YAML files](../operations/{folder}/)",
+        f"[All families](coverage.md) / [Tree](../diagrams/{folder}.svg)",
         "",
         "Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.",
         "",
@@ -264,42 +286,110 @@ def family_page(f, targets):
         "",
     ]
     for op in f["operations"]:
+        out += operation_markdown(op, f, targets)
+    return "\n".join(out)
+
+
+def operation_markdown(op, f, targets, level=2, source=None, examples="examples"):
+    source = source or "../" + op["source"]
+    out = []
+    out += [
+        f"{'#' * level} {op['name']}",
+        "",
+        f"[`{op['id']}`]({source}) ({targets[op['target']]}, {op.get('property', f['name'])}, {f['kind']}, {op.get('scope', 'core')})",
+        "",
+        op["definition"],
+        "",
+    ]
+    if not any("requirement" in v for v in op["variants"]):
+        out += ["**Requirement** " + op["requirement"], ""]
+    out += ["**Applicability** " + op["applies_when"], ""]
+    if op.get("format") == "plantuml":
+        out += example_markdown(op, examples)
+    else:
         out += [
-            f"## {op['name']}",
-            "",
-            f"[`{op['id']}`](../{op['source']}) ({targets[op['target']]}, {op.get('property', f['name'])}, {f['kind']}, {op.get('scope', 'core')})",
-            "",
-            op["definition"],
+            "| Outcome | Variant | Original | Modified | Reason |",
+            "|---|---|---|---|---|",
+        ]
+        for v in op["variants"]:
+            cells = [
+                "Valid" if v["effect"] == "preserving" else "Invalid",
+                f"{v['name']} (`{v['id']}`)",
+                v.get("before", op["before"]),
+                v["after"],
+                v["rationale"],
+            ]
+            out.append("| " + " | ".join(s.replace("|", r"\|") for s in cells) + " |")
+        out.append("")
+    for effect, reason in op.get("limitations", {}).items():
+        out += [
+            f"**{'Valid' if effect == 'preserving' else 'Invalid'} — N/A.** {reason}",
             "",
         ]
-        if not any("requirement" in v for v in op["variants"]):
-            out += ["**Requirement** " + op["requirement"], ""]
-        out += ["**Applicability** " + op["applies_when"], ""]
-        if op.get("format") == "plantuml":
-            out += example_markdown(op)
-        else:
-            out += [
-                "| Outcome | Variant | Original | Modified | Reason |",
-                "|---|---|---|---|---|",
-            ]
-            for v in op["variants"]:
-                cells = [
-                    "Valid" if v["effect"] == "preserving" else "Invalid",
-                    f"{v['name']} (`{v['id']}`)",
-                    v.get("before", op["before"]),
-                    v["after"],
-                    v["rationale"],
+    return out
+
+
+def relative_link(destination, directory):
+    return Path(os.path.relpath(destination, directory)).as_posix()
+
+
+def hierarchy(families, targets):
+    outputs, directories = {}, {}
+    ops = [op for f in families.values() for op in f["operations"]]
+    for scope in ("core", "extended"):
+        directories[Path(scope)] = scope.title()
+        for kind in ("atomic", "composite"):
+            for target, label in targets.items():
+                members = [
+                    op
+                    for op in ops
+                    if op.get("scope", "core") == scope
+                    and families[op["family"]]["kind"] == kind
+                    and op["target"] == target
                 ]
-                out.append(
-                    "| " + " | ".join(s.replace("|", r"\|") for s in cells) + " |"
-                )
-            out.append("")
-        for effect, reason in op.get("limitations", {}).items():
-            out += [
-                f"**{'Valid' if effect == 'preserving' else 'Invalid'} — N/A.** {reason}",
-                "",
-            ]
-    return "\n".join(out)
+                for op in sorted(members, key=lambda o: o.get("property_order", ())):
+                    path = Path(op["source"])
+                    group = op.get("property", families[op["family"]]["name"])
+                    directories[path.parents[2]] = kind.title() + " operations"
+                    directories[path.parents[1]] = label
+                    directories[path.parent] = group
+                    out = operation_markdown(
+                        op,
+                        families[op["family"]],
+                        targets,
+                        level=1,
+                        source=path.name,
+                        examples=relative_link(Path("generated/examples"), path.parent),
+                    )
+                    # Each operation page sits beside its source definition.
+                    out[0:0] = [
+                        "["
+                        + group
+                        + "](README.md) · [Catalogue]("
+                        + relative_link(Path("README.md"), path.parent)
+                        + ")",
+                        "",
+                    ]
+                    outputs[path.with_suffix(".md").as_posix()] = "\n".join(out)
+    for directory, title in directories.items():
+        parent = directory.parent / "README.md"
+        out = [f"# {title}", "", f"[Up]({relative_link(parent, directory)})", ""]
+        children = [
+            (p, name) for p, name in directories.items() if p.parent == directory
+        ]
+        if children:
+            out += ["| Section | Operations |", "|---|---:|"]
+            for child, name in children:
+                n = sum(child in Path(op["source"]).parents for op in ops)
+                out.append(f"| [{name}]({child.name}/README.md) | {n} |")
+        else:
+            out += ["| Operation | ID |", "|---|---|"]
+            members = [op for op in ops if Path(op["source"]).parent == directory]
+            for op in sorted(members, key=lambda o: o.get("property_order", ())):
+                page = Path(op["source"]).with_suffix(".md").name
+                out.append(f"| [{op['name']}]({page}) | `{op['id']}` |")
+        outputs[(directory / "README.md").as_posix()] = "\n".join(out) + "\n"
+    return outputs
 
 
 def main():
@@ -324,6 +414,7 @@ def main():
         "generated/coverage.md": coverage(families, targets),
         "generated/constructs.md": constructs(families, targets),
     }
+    outputs.update(hierarchy(families, targets))
     for f in families.values():
         outputs[f"generated/{f['folder']}.md"] = family_page(f, targets)
     if args.check or args.diagrams:

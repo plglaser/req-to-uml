@@ -8,7 +8,7 @@
 |---|---|---|
 | Family | Rename | [Taxonomy](taxonomy.yaml), key `REN` |
 | Operation | Rename attribute | Stable ID `REN-ATTR`, target and edit |
-| Semantic variant | Names the same property or names a different property | [Rename attribute](operations/rename/attribute.yaml), including the condition and reason |
+| Semantic variant | Names the same property or names a different property | [Rename attribute](core/atomic/attribute/name/ren-attr.yaml), including the condition and reason |
 | Application | [BA-M133](../model-variations/BankAccount/models/BA-M133.puml) renames `Account.balance` to `initialBalance` | [BankAccount manifest](../model-variations/BankAccount/manifest.json), requirement BA-R08 |
 
 The opening balance alone cannot tell us the balance after a deposit. [BA-M103](../model-variations/BankAccount/models/BA-M103.puml) uses `accountBalance` for the same current value. Both apply `REN-ATTR`. The [study design](../docs/PROJECT_OVERVIEW.md) explains how reviewers assess the resulting models.

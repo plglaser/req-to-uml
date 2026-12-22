@@ -1,6 +1,6 @@
 # Inline
 
-[All families](coverage.md) / [Tree](../diagrams/inline.svg) / [YAML files](../operations/inline/)
+[All families](coverage.md) / [Tree](../diagrams/inline.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Inline linking class
 
-[`INL-LINK`](../operations/inline/link.yaml) (Class, Inline, composite, core)
+[`INL-LINK`](../core/composite/class/inline/inl-link.yaml) (Class, Inline, composite, core)
 
 Contract a linking class into a direct association.
 
@@ -36,7 +36,7 @@ The direct link shows where a teacher works. It cannot distinguish 10 hours a we
 
 ## Remove intermediate class
 
-[`INL-MIDDLE`](../operations/inline/intermediate.yaml) (Class, Inline, composite, core)
+[`INL-MIDDLE`](../core/composite/class/inline/inl-middle.yaml) (Class, Inline, composite, core)
 
 Bypass an intermediate superclass and redistribute its features.
 
@@ -62,7 +62,7 @@ The number of awards for an artist is lost.
 
 ## Inline superclass
 
-[`INL-SUPER`](../operations/inline/superclass.yaml) (Class, Inline, composite, core)
+[`INL-SUPER`](../core/composite/class/inline/inl-super.yaml) (Class, Inline, composite, core)
 
 Distribute inherited features and remove the superclass.
 
@@ -88,7 +88,7 @@ The student’s name disappears with the superclass.
 
 ## Inline value class
 
-[`INL-VALUE`](../operations/inline/value.yaml) (Class, Inline, composite, core)
+[`INL-VALUE`](../core/composite/class/inline/inl-value.yaml) (Class, Inline, composite, core)
 
 Absorb a value object into its owner.
 

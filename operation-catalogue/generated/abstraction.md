@@ -1,6 +1,6 @@
 # Change abstraction
 
-[All families](coverage.md) / [Tree](../diagrams/abstraction.svg) / [YAML files](../operations/abstraction/)
+[All families](coverage.md) / [Tree](../diagrams/abstraction.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Make class abstract
 
-[`ABS-ABSTRACT`](../operations/abstraction/abstract.yaml) (Class, Abstractness, atomic, core)
+[`ABS-ABSTRACT`](../core/atomic/class/abstractness/abs-abstract.yaml) (Class, Abstractness, atomic, core)
 
 Prohibit direct instantiation of a concrete class.
 
@@ -34,7 +34,7 @@ Savings is abstract and has no subclasses. The bank cannot create a savings acco
 
 ## Make class concrete
 
-[`ABS-CONCRETE`](../operations/abstraction/concrete.yaml) (Class, Abstractness, atomic, core)
+[`ABS-CONCRETE`](../core/atomic/class/abstractness/abs-concrete.yaml) (Class, Abstractness, atomic, core)
 
 Permit direct instantiation of an abstract class.
 

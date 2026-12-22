@@ -1,6 +1,6 @@
 # Change invariant
 
-[All families](coverage.md) / [Tree](../diagrams/invariant.svg) / [YAML files](../operations/invariant/)
+[All families](coverage.md) / [Tree](../diagrams/invariant.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Change invariant predicate
 
-[`CON-EDIT`](../operations/invariant/predicate.yaml) (Invariant, Predicate, atomic, extended)
+[`CON-EDIT`](../extended/atomic/invariant/predicate/con-edit.yaml) (Invariant, Predicate, atomic, extended)
 
 Replace a predicate in the same context and compare its truth conditions.
 

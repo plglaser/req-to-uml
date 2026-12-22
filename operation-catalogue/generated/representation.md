@@ -1,6 +1,6 @@
 # Change representation
 
-[All families](coverage.md) / [Tree](../diagrams/representation.svg) / [YAML files](../operations/representation/)
+[All families](coverage.md) / [Tree](../diagrams/representation.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Hierarchy to enumeration
 
-[`REP-HIER-ENUM`](../operations/representation/hierarchy-to-enumeration.yaml) (Class, Change representation, composite, core)
+[`REP-HIER-ENUM`](../core/composite/class/representation/rep-hier-enum.yaml) (Class, Change representation, composite, core)
 
 Encode subtype choices as an enumeration.
 
@@ -34,7 +34,7 @@ There is no choice for a working student.
 
 ## Linking class to association class
 
-[`REP-LINK-ACL`](../operations/representation/link-to-association-class.yaml) (Class, Change representation, composite, core)
+[`REP-LINK-ACL`](../core/composite/class/representation/rep-link-acl.yaml) (Class, Change representation, composite, core)
 
 Convert an ordinary linking class to an association class.
 
@@ -62,7 +62,7 @@ A second period cannot be recorded for the same pair.
 
 ## Attribute to association
 
-[`REP-ATTR-ASSOC`](../operations/representation/attribute-to-association.yaml) (Attribute, Change representation, composite, core)
+[`REP-ATTR-ASSOC`](../core/composite/attribute/representation/rep-attr-assoc.yaml) (Attribute, Change representation, composite, core)
 
 Replace a typed attribute by an explicit association.
 
@@ -88,7 +88,7 @@ A department could have no manager.
 
 ## Association to association class
 
-[`REP-ASSOC-ACL`](../operations/representation/association-to-association-class.yaml) (Binary association, Change representation, composite, core)
+[`REP-ASSOC-ACL`](../core/composite/binary-association/representation/rep-assoc-acl.yaml) (Binary association, Change representation, composite, core)
 
 Reify an existing association as an association class.
 
@@ -114,7 +114,7 @@ A new student with no courses is excluded.
 
 ## Association to attribute
 
-[`REP-ASSOC-ATTR`](../operations/representation/association-to-attribute.yaml) (Binary association, Change representation, composite, core)
+[`REP-ASSOC-ATTR`](../core/composite/binary-association/representation/rep-assoc-attr.yaml) (Binary association, Change representation, composite, core)
 
 Encode an association as a typed attribute.
 
@@ -142,7 +142,7 @@ Six accounts could refer to the same customer.
 
 ## Association class to association
 
-[`REP-ACL-ASSOC`](../operations/representation/association-class-to-association.yaml) (Association class, Change representation, composite, core)
+[`REP-ACL-ASSOC`](../core/composite/association-class/representation/rep-acl-assoc.yaml) (Association class, Change representation, composite, core)
 
 Replace an association class by an ordinary association.
 
@@ -170,7 +170,7 @@ The school can no longer recover the hours for each teacher.
 
 ## Association class to linking class
 
-[`REP-ACL-LINK`](../operations/representation/association-class-to-link.yaml) (Association class, Change representation, composite, core)
+[`REP-ACL-LINK`](../core/composite/association-class/representation/rep-acl-link.yaml) (Association class, Change representation, composite, core)
 
 Replace an association class by an ordinary linking class.
 
@@ -196,7 +196,7 @@ Two records can enroll the same student in two courses.
 
 ## Enumeration to hierarchy
 
-[`REP-ENUM-HIER`](../operations/representation/enumeration-to-hierarchy.yaml) (Enumeration, Change representation, composite, core)
+[`REP-ENUM-HIER`](../core/composite/enumeration/representation/rep-enum-hier.yaml) (Enumeration, Change representation, composite, core)
 
 Represent literal choices as specializations.
 
@@ -222,7 +222,7 @@ A person who neither works nor studies has no concrete type.
 
 ## End bound to invariant
 
-[`REP-BOUND-INV`](../operations/representation/bound-to-invariant.yaml) (Association end, Change representation, composite, extended)
+[`REP-BOUND-INV`](../extended/composite/association-end/representation/rep-bound-inv.yaml) (Association end, Change representation, composite, extended)
 
 Replace an end bound with a predicate over linked instances.
 
@@ -248,7 +248,7 @@ Zero accounts now satisfies the rule.
 
 ## Invariant to end bound
 
-[`REP-INV-BOUND`](../operations/representation/invariant-to-bound.yaml) (Invariant, Change representation, composite, extended)
+[`REP-INV-BOUND`](../extended/composite/invariant/representation/rep-inv-bound.yaml) (Invariant, Change representation, composite, extended)
 
 Encode a cardinality predicate as an end bound.
 

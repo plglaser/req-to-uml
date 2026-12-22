@@ -1,6 +1,6 @@
 # Merge
 
-[All families](coverage.md) / [Tree](../diagrams/merge.svg) / [YAML files](../operations/merge/)
+[All families](coverage.md) / [Tree](../diagrams/merge.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Merge classes
 
-[`MRG-CLS`](../operations/merge/class.yaml) (Class, Merge, composite, core)
+[`MRG-CLS`](../core/composite/class/merge/mrg-cls.yaml) (Class, Merge, composite, core)
 
 Combine concepts and reconcile identities and references.
 
@@ -34,7 +34,7 @@ A second account cannot be recorded separately.
 
 ## Merge attributes
 
-[`MRG-ATTR`](../operations/merge/attribute.yaml) (Attribute, Merge, composite, core)
+[`MRG-ATTR`](../core/composite/attribute/merge/mrg-attr.yaml) (Attribute, Merge, composite, core)
 
 Combine properties into a single encoding.
 
@@ -60,7 +60,7 @@ Visits at noon and midnight on the same day become indistinguishable.
 
 ## Merge associations
 
-[`MRG-ASSOC`](../operations/merge/association.yaml) (Binary association, Merge, composite, core)
+[`MRG-ASSOC`](../core/composite/binary-association/merge/mrg-assoc.yaml) (Binary association, Merge, composite, core)
 
 Combine multiple relationships into one.
 
@@ -88,7 +88,7 @@ The link cannot tell an online attendee from an in-person attendee.
 
 ## Merge enumerations
 
-[`MRG-ENUM`](../operations/merge/enumeration.yaml) (Enumeration, Merge, composite, core)
+[`MRG-ENUM`](../core/composite/enumeration/merge/mrg-enum.yaml) (Enumeration, Merge, composite, core)
 
 Unify value domains and update typed uses.
 
@@ -114,7 +114,7 @@ An order sent before payment cannot be recorded.
 
 ## Merge invariants
 
-[`MRG-INV`](../operations/merge/invariant.yaml) (Invariant, Merge, composite, extended)
+[`MRG-INV`](../extended/composite/invariant/merge/mrg-inv.yaml) (Invariant, Merge, composite, extended)
 
 Combine multiple obligations into a single predicate.
 

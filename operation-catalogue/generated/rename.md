@@ -1,6 +1,6 @@
 # Rename
 
-[All families](coverage.md) / [Tree](../diagrams/rename.svg) / [YAML files](../operations/rename/)
+[All families](coverage.md) / [Tree](../diagrams/rename.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Rename class
 
-[`REN-CLS`](../operations/rename/class.yaml) (Class, Name, atomic, core)
+[`REN-CLS`](../core/atomic/class/name/ren-cls.yaml) (Class, Name, atomic, core)
 
 Give an existing class a new name. Update every reference to it without changing its attributes or relationships.
 
@@ -34,7 +34,7 @@ A supplier provides goods or services. The bank has lost its only way to represe
 
 ## Rename attribute
 
-[`REN-ATTR`](../operations/rename/attribute.yaml) (Attribute, Name, atomic, core)
+[`REN-ATTR`](../core/atomic/attribute/name/ren-attr.yaml) (Attribute, Name, atomic, core)
 
 Rename an attribute within its owner.
 
@@ -60,7 +60,7 @@ Two accounts open with 100 each. Only one receives a deposit of 20. Both record 
 
 ## Rename association
 
-[`REN-ASSOC`](../operations/rename/association.yaml) (Binary association, Name, atomic, core)
+[`REN-ASSOC`](../core/atomic/binary-association/name/ren-assoc.yaml) (Binary association, Name, atomic, core)
 
 Rename the whole association.
 
@@ -86,7 +86,7 @@ An auditor can inspect an account without owning it.
 
 ## Rename role
 
-[`REN-ROLE`](../operations/rename/role.yaml) (Association end, Role name, atomic, core)
+[`REN-ROLE`](../core/atomic/association-end/role-name/ren-role.yaml) (Association end, Role name, atomic, core)
 
 Rename the role at one identified end.
 
@@ -112,7 +112,7 @@ The first enemy encountered may be different from the boss.
 
 ## Rename association class
 
-[`REN-ACL`](../operations/rename/association-class.yaml) (Association class, Name, atomic, core)
+[`REN-ACL`](../core/atomic/association-class/name/ren-acl.yaml) (Association class, Name, atomic, core)
 
 Change the name shared by the association and its class, updating all references.
 
@@ -138,7 +138,7 @@ Applying for a job does not mean the teacher has been assigned hours.
 
 ## Rename enumeration
 
-[`REN-ENUM`](../operations/rename/enumeration.yaml) (Enumeration, Name, atomic, core)
+[`REN-ENUM`](../core/atomic/enumeration/name/ren-enum.yaml) (Enumeration, Name, atomic, core)
 
 Rename the enumeration and update its type references.
 
@@ -164,7 +164,7 @@ What a viewer likes is a different fact from the genre of a film.
 
 ## Rename literal
 
-[`REN-LIT`](../operations/rename/literal.yaml) (Enumeration literal, Name, atomic, core)
+[`REN-LIT`](../core/atomic/enumeration-literal/name/ren-lit.yaml) (Enumeration literal, Name, atomic, core)
 
 Rename one literal and update references within its domain.
 
@@ -190,7 +190,7 @@ Horror can no longer be selected.
 
 ## Rename generalization set
 
-[`REN-SET`](../operations/rename/generalization-set.yaml) (Generalization set, Name, atomic, extended)
+[`REN-SET`](../extended/atomic/generalization-set/name/ren-set.yaml) (Generalization set, Name, atomic, extended)
 
 Rename a named generalization set.
 
@@ -212,7 +212,7 @@ The set still covers both types and excludes overlap.
 
 ## Rename invariant
 
-[`REN-INV`](../operations/rename/invariant.yaml) (Invariant, Name, atomic, extended)
+[`REN-INV`](../extended/atomic/invariant/name/ren-inv.yaml) (Invariant, Name, atomic, extended)
 
 Rename a named invariant without editing its predicate.
 

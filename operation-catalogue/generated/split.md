@@ -1,6 +1,6 @@
 # Split
 
-[All families](coverage.md) / [Tree](../diagrams/split.svg) / [YAML files](../operations/split/)
+[All families](coverage.md) / [Tree](../diagrams/split.svg)
 
 Each original satisfies its stated requirement. Extended operations use generalization sets or explicit predicates.
 
@@ -8,7 +8,7 @@ Each original satisfies its stated requirement. Extended operations use generali
 
 ## Split class
 
-[`SPL-CLS`](../operations/split/class.yaml) (Class, Split, composite, core)
+[`SPL-CLS`](../core/composite/class/split/spl-cls.yaml) (Class, Split, composite, core)
 
 Partition a concept into separately related concepts.
 
@@ -34,7 +34,7 @@ The same membership can now name two people.
 
 ## Split attribute
 
-[`SPL-ATTR`](../operations/split/attribute.yaml) (Attribute, Split, composite, core)
+[`SPL-ATTR`](../core/composite/attribute/split/spl-attr.yaml) (Attribute, Split, composite, core)
 
 Decompose one property into multiple coordinated properties.
 
@@ -60,7 +60,7 @@ The original minute can be reconstructed.
 
 ## Split association
 
-[`SPL-ASSOC`](../operations/split/association.yaml) (Binary association, Split, composite, core)
+[`SPL-ASSOC`](../core/composite/binary-association/split/spl-assoc.yaml) (Binary association, Split, composite, core)
 
 Partition a relationship into several distinct relationships.
 
@@ -88,7 +88,7 @@ Three online and three different in-person events exceed the limit of five.
 
 ## Split enumeration
 
-[`SPL-ENUM`](../operations/split/enumeration.yaml) (Enumeration, Split, composite, core)
+[`SPL-ENUM`](../core/composite/enumeration/split/spl-enum.yaml) (Enumeration, Split, composite, core)
 
 Partition a value domain into separately typed domains.
 
@@ -114,7 +114,7 @@ Neither road nor rail shipments can use express service.
 
 ## Split invariant
 
-[`SPL-INV`](../operations/split/invariant.yaml) (Invariant, Split, composite, extended)
+[`SPL-INV`](../extended/composite/invariant/split/spl-inv.yaml) (Invariant, Split, composite, extended)
 
 Replace a single predicate with multiple obligations.
 
